@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { buildApp } from "@api/app/build-app";
-import { type LogEvent, addEventFields } from "@api/app/request-event";
+import { type LogEvent, addEventCount } from "@api/app/request-event";
 
 const events: LogEvent[] = [];
 const app = buildApp({
@@ -10,11 +10,11 @@ const app = buildApp({
   },
 })
   .get("/fields", (c) => {
-    addEventFields(c, { piece_count: 7 });
+    addEventCount(c, "piece_count", 7);
     return c.text("ok");
   })
-  .get("/crash", () => {
-    throw new TypeError("secret detail");
+  .post("/crash/:id", async (c) => {
+    throw new TypeError(await c.req.text(), { cause: new Error("SELECT secret FROM table") });
   });
 
 const eventFor = (requestId: string) => events.find((event) => event.request_id === requestId);
@@ -52,13 +52,23 @@ test.each([
 });
 
 test("an unexpected error is a bare 500 with the request ID, logged by class, never its message", async () => {
-  const response = await app.request("/crash", { headers: { "x-request-id": "crash" } });
+  const response = await app.request("/crash/secret-id?filter=secret-filter", {
+    method: "POST",
+    headers: { "x-request-id": "crash" },
+    body: "secret upload",
+  });
 
   expect(response.status).toBe(500);
   expect(response.headers.get("x-request-id")).toBe("crash");
   expect(await response.json()).toEqual({ detail: "Internal Server Error" });
   const event = eventFor("crash");
-  expect(event).toMatchObject({ level: "error", status: 500, error: "TypeError" });
+  expect(event).toMatchObject({
+    level: "error",
+    status: 500,
+    path: "/crash/:id",
+    error: "TypeError",
+    cause: "Error",
+  });
   expect(JSON.stringify(event)).not.toContain("secret");
 });
 
