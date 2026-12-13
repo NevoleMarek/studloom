@@ -3,6 +3,8 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   root: "../..",
+  publicDir: "apps/web/public",
+  envDir: "apps/web",
   resolve: { tsconfigPaths: true },
   plugins: [react()],
   test: {
