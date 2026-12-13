@@ -1,0 +1,11 @@
+# Runtime notices
+
+In the production image, the original software license is at `/app/LICENSE` and third-party notices are at `/app/third-party`.
+
+- The app's interface incorporates shadcn/ui. Its API documentation uses FastAPI's Swagger UI and ReDoc templates, including Swagger UI's OAuth redirect page. [shadcn/ui license](shadcn-ui-LICENSE.txt) · [FastAPI license](FastAPI-LICENSE.txt) · [Swagger UI license](Swagger-UI-LICENSE.txt) · [Swagger UI notice](Swagger-UI-NOTICE.txt)
+- The web build places the notices for bundled packages in `/app/web/dependency-licenses.md` and `/app/web/supplemental-dependency-notices.txt`. The Open Font License texts and credits for Allura, Archivo Black, Geist, Geist Mono and Liberation accompany the fonts in `/app/web/fonts`. Server packages retain their distribution files under `/app/node_modules`.
+- The offline BrickLink mapping credits the LDraw Parts Library and individual authors for part identifiers. Its color crosswalk derives from TabOtter. The image includes the complete mapping and per-part source records in `/app/third-party/bricklink-mappings.json`. [LDraw Parts Library](https://library.ldraw.org/) · [TabOtter](https://tabotter.com/lego-color-names/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Studloom's offline starter catalog uses Rebrickable part and color facts for 101 observed combinations across eight designs and 21 colors. [Rebrickable downloads](https://rebrickable.com/downloads/) · [Rebrickable terms](https://rebrickable.com/terms/)
+- The palette combines Rebrickable catalog colors with selected values from LDraw.org's LDConfig.ldr. For color ID mappings, TabOtter declares its crosswalk under CC BY 4.0 and credits its Rebrickable and LDraw inputs under CC BY 4.0 and CC BY 2.0 respectively. [LDraw color definitions](https://library.ldraw.org/library/official/LDConfig.ldr) · [TabOtter crosswalk](https://tabotter.com/lego-color-names/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+
+For development fixtures, catalog import manifests, the palette audit and mapping review notes, see `THIRD_PARTY_NOTICES.md` at the root of the corresponding source checkout.

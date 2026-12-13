@@ -1,0 +1,373 @@
+{
+  "archive_url": "https://library.ldraw.org/library/updates/complete.zip",
+  "archive_snapshot": "2026-11-16",
+  "files": {
+    "parts/11212.dat": {
+      "sha256": "c527adbbc5db2983cdc9d0b28481d57a248fd0125d8aa00c13aebd7c32b6633f"
+    },
+    "parts/3005.dat": {
+      "sha256": "f86e5f3aed432cab8f5dffcf2e41a9f2ee8c3bd4dcad1732da9630837849a4f8"
+    },
+    "p/box4t.dat": {
+      "sha256": "9e85c281fff9c33ce26931d772310c8faeeaba4dca1036acf1e6ac578dc50c00"
+    },
+    "p/box5.dat": {
+      "sha256": "ccb7b8a1d36692335b10ea6aa196849afcad4b15331683ed8112a10b50977318"
+    },
+    "p/4-4cyli.dat": {
+      "sha256": "4a742c2765b6ebf98245baaf8a160a4ff587fc93d36c8ee2b9074712a2f968c4",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/stug-3x3.dat": {
+      "sha256": "ec81497656a4a77a32cc09b131026c9882ab2da35944f701aa7575d43667d7f0"
+    },
+    "p/4-4edge.dat": {
+      "sha256": "54a52196e421fd1717d291ff52ea57553b1fb238907c1678cc1f1a84c698b1da",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/stud4.dat": {
+      "sha256": "871cdcab26e7f5113488a24c453d6fabda75b275b06de592e0bfaad4292c12a3",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/4-4ring3.dat": {
+      "sha256": "1f2835ac308154edc2d6f479d8e742a55be981f6167b20bfa100c195bc0731dd",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/4-4disc.dat": {
+      "sha256": "a00b5547776f61a7389d303616987c76b3c4de86ad8ec32f22857e1bd5e5e40f",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/stud.dat": {
+      "sha256": "db037d518d7c08bcdc1f0e7497f4f98e97d99850531dd62d602965520f3bf8f4",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/stug4-2x2.dat": {
+      "sha256": "cf6e68b84d37562ed1a035015c23f804157ce6a80a7632a179e4def8ddcacfcb"
+    },
+    "parts/s/3005s01.dat": {
+      "sha256": "ed6218c566690622fed39b8fb3dac9ae9a36df66cac106e2e1d4b5862567841a"
+    },
+    "parts/3069b.dat": {
+      "sha256": "31203056de061c115b007f68a564bb2383761844b9373098df0c94cc4b18046a",
+      "author": "Santeri Piippo [arezey]",
+      "license": "CC BY 4.0"
+    },
+    "parts/3069bph.dat": {
+      "sha256": "fad3eca863273cb50940f3e0466429a149a398d2775de8a2f7874051c9f0ce6e",
+      "author": "Massimo Maso [Sirio]",
+      "license": "CC BY 4.0"
+    },
+    "parts/3069bpi.dat": {
+      "sha256": "c5340f7d6e3e41f8a1c8169f2d88a7da87e7c3cf7f2632db4cdb54743df85f4b",
+      "author": "Massimo Maso [Sirio]",
+      "license": "CC BY 4.0"
+    },
+    "parts/s/3069bphs01.dat": {
+      "sha256": "75339c2c102edefef7f2fc3cb716259c5ec5d2b87f3a7055dd90bec0a67c22c7",
+      "author": "Massimo Maso [Sirio]",
+      "license": "CC BY 4.0"
+    },
+    "parts/s/3069bs01.dat": {
+      "sha256": "e910d77b65118a7fc941e846f05b46d8c5a7aa3cf5706d5479533a35423c9498",
+      "author": "Santeri Piippo [arezey]",
+      "license": "CC BY 4.0"
+    },
+    "p/box4.dat": {
+      "sha256": "2cbfcf075ef5c87c6a5f543f837972a78d43274ac7771b92229b5fe5da797c1e",
+      "author": "James Jessiman",
+      "license": "CC BY 4.0"
+    },
+    "parts/3062a.dat": {
+      "sha256": "2811cb996c809482a981bfe0a76c98203aff1282aeae0039e25151c803b5c584",
+      "author": "0 Author: Tore Eriksson [Tore_Eriksson]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/stud4a.dat": {
+      "sha256": "29e414ab757f2a79073aa0d5d10c4c925da1fc239d20019d7615c06db612e2f6",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/4-4cylc.dat": {
+      "sha256": "0183cffc7f56a2f3e5e3511f0d07ac484d3039c2d41bee802a94344ec95ec8bd",
+      "author": "0 Author: Alex Taylor [anathema]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/4-4ring4.dat": {
+      "sha256": "e046737f05ca843c7fc32bbfe9f5b26f3409c5b42b786d8809aa789faf761154",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/6141.dat": {
+      "sha256": "fb2cd4fad207392508bd2ca8b5469b1c351b692e111aa06b55da55d53fd44dd7",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/4-4cylo.dat": {
+      "sha256": "d6ca97ee2e75918b3309a5c88aafcd2455b3a316f7cef8963517c19f1d86b38f",
+      "author": "0 Author: Mark Kennedy [mkennedy]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/98138.dat": {
+      "sha256": "1d506f39ea2bf69757206009498025381bbf28d9fa0b79385a30f4c5fa37f111",
+      "author": "0 Author: Magnus Forsberg [MagFors]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/s/98138s01.dat": {
+      "sha256": "dff4bf55eb5b4d6a8f3889fc208b5946a8f7b139e297a1edb67e2f976fc165b9",
+      "author": "0 Author: Magnus Forsberg [MagFors]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/s/98138s02.dat": {
+      "sha256": "5bda194e7fcb4eaac3211f712ec73a18988f4312fc94aade40722b1e9da00548",
+      "author": "0 Author: Magnus Forsberg [MagFors]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/stud4o.dat": {
+      "sha256": "827edfc93ece0c6898443bf247207e0a5182fcdaf30e1efb85285c9ab586e884",
+      "author": "0 Author: Magnus Forsberg [MagFors]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/4-4ring8.dat": {
+      "sha256": "4d7ae146c56385df78fb08391c29f72a106355ffe4b7be472461899ebff840ca",
+      "author": "0 Author: Steffen [Steffen]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/4-4ring9.dat": {
+      "sha256": "f1b98f891616369b58e4ff5d25ba9598ff7ef71b63e72cf3c500e72540390efb",
+      "author": "0 Author: Magnus Forsberg [MagFors]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/2357.dat": {
+      "sha256": "9a398ede6ad8392cd9d07302e6d8e7d19894c4c67ca9f943c1920be0b61d2bae",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/stud3.dat": {
+      "sha256": "d29e9160faeaf85b2b72a098e89a81f41e0082517a82065d7b1f149b5fd2addd",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/box2-5.dat": {
+      "sha256": "8f297b754f87da1dbe19eec8704a5ce03a23b794ccd7cd015508e3758a206174",
+      "author": "0 Author: Steffen [Steffen]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/box3u2p.dat": {
+      "sha256": "df73118b95f23d693c3b7d25c57c483db3bf61ae017d757848119955d28d59e0",
+      "author": "0 Author: Niels Karsdorp [nielsk]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/2420.dat": {
+      "sha256": "ded452d47f31f69b4c3128674ee851f7ae05205230c4e414ce2823b3b014d384",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/15535.dat": {
+      "sha256": "b4866080c6c7e9b2e525c4b8ae17a589a98f6c320afa64f605974ef914cd091d",
+      "author": "0 Author: Max Martin Richter [MMR1988]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/s/15535s01.dat": {
+      "sha256": "645c58e841efaec59ef35f9eb5ef9b5aeec4b6e2a10c539e0502577b004f5889",
+      "author": "0 Author: Max Martin Richter [MMR1988]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/s/15535s02.dat": {
+      "sha256": "4df4b43c8a74657711da3890d0a242eca23298bd153312b2de8793f3203d33d0",
+      "author": "0 Author: Max Martin Richter [MMR1988]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/rect2p.dat": {
+      "sha256": "faac2b36241a9de0c0108471e59c45734df6c79813332d9cacf97f6391886acc",
+      "author": "0 Author: Donald Sutter [technog]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/rect3.dat": {
+      "sha256": "07ac46908b6668d993b6de0fb001a34cd996542106b80ebc7de63317d8dde865",
+      "author": "0 Author: Mark Kennedy [mkennedy]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/1-8cylo.dat": {
+      "sha256": "870bbbf6052e075598de7dce7efe7a139ea5189820e7a296442fe2b3318c18bf",
+      "author": "0 Author: Tim Gould [timgould]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/1-8edge.dat": {
+      "sha256": "50436a0bce461198c342dccbccb658a1bffae13e44b7c48689b158c946c2c2ab",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/1-8cyli.dat": {
+      "sha256": "46def63dc8293ad9a2dd1d1a5cb720b9ba883850e65d3280d2093c664a6140c4",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/rect1.dat": {
+      "sha256": "48fdcd3181587b4bdc89d356a5aee21268688f3f2fcdd4d6f5c1a3d49b1a1ceb",
+      "author": "0 Author: Chris Dee [cwdee]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/1-8ring8.dat": {
+      "sha256": "6166b3c447f674cfb20d21eb4fcaa5e3c0ab20d9aee25a1c6d981f38ec09e496",
+      "author": "0 Author: Paul Easter [pneaster]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/1-8ring18.dat": {
+      "sha256": "bb03cb6a1df637953544d4721509130eefdbd76b49eae2673031fc7ca5e970fa",
+      "author": "0 Author: Willy Tschager [Holly-Wood]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/1-8ring19.dat": {
+      "sha256": "3e960324d4741e841725a81b8be1efa24b72460f12d50c0ecaa9578a11c05641",
+      "author": "0 Author: Willy Tschager [Holly-Wood]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/1-4edge.dat": {
+      "sha256": "9ce2de7e67bbac575d52cfdc771b9d00856efc9b88002d97db8e665e50f4d467",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/1-4ndis.dat": {
+      "sha256": "ff6685838636e7ab6152356d8f09e4f00a38af0d878b0881423f5c45fb868f0c",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/stud4h.dat": {
+      "sha256": "ad758cd52c58cadc5ed16cc8d2248e22ef159d3529f25ca8312ce0ba8d131a92",
+      "author": "0 Author: Tim Gould [timgould]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/4-4ring1.dat": {
+      "sha256": "4ae21061a6d0c9c80c608decb750f16fe1d113d84e08ef2f6082bcbb0f55194c",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/4-4ring2.dat": {
+      "sha256": "6fb38804b1f5e9bee8c0b80caf1397b09454fc58b048dc19045b6f37c8762ab0",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/3039.dat": {
+      "sha256": "301b762e26166a9629c143c83611619e1a12f5530f912cb3759973ab4f6c983d",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/s/3039s01.dat": {
+      "sha256": "febe4e468e966574084aac811cbf5321670d940736fe3ab748276fa585ac9962",
+      "author": "0 Author: Willy Tschager [Holly-Wood]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/stug-1x2.dat": {
+      "sha256": "5842fa1baf6ea7f18fe4e355238cd733ff9bdbdc3d722be5cf8988f1c5fce414",
+      "author": "0 Author: Steffen [Steffen]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/2-4cyli.dat": {
+      "sha256": "d486780f0f84893899d9eadcd13150f13a42e15e77a3cda38cdf24ded98862c6",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/1-4cyls.dat": {
+      "sha256": "aaee6ffe6e4a191d6cad4496677132eb0349303d6e48c13c7a2240dcea1db621",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/2-4edge.dat": {
+      "sha256": "665400f76566b161c28303cdadce40d17d979a8ff9a8a133675af2d17fbe6763",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/2-4chrd.dat": {
+      "sha256": "3b0dfcf2cb881fae0acfe1e53b703104768878636477e540d0c893fc3fd87f8f",
+      "author": "0 Author: Philippe Hurbain [Philo]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/2-4ndis.dat": {
+      "sha256": "7557eae598be3f530b840471535198e6b07b03486ffbcc18a00e862c3d25d925",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/box3u4a.dat": {
+      "sha256": "15463f41f9947dd75486dc7af3231b1037704f1b654c2555e3ba705817a2db75",
+      "author": "0 Author: Niels Karsdorp [nielsk]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/rect.dat": {
+      "sha256": "ffeb2dd3d9b83c38841f18f1f74800fbba9e90c5fb6badfff2a795f08a96cb71",
+      "author": "0 Author: James Jessiman",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/box4-4a.dat": {
+      "sha256": "58c69e00462c0a74c1bd6d75d757d826ae13e98bd3928b0e685209003bfbee54",
+      "author": "0 Author: Willy Tschager [Holly-Wood]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/11477.dat": {
+      "sha256": "fed74af9f56bcb149a7f67af4b427c261b41d24d15ed7a3466e24170377a0ba6",
+      "author": "0 Author: Owen Burgoyne [C3POwen]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/s/11477s01.dat": {
+      "sha256": "bc00e46f3d79f0569d3952eb20b91ae2402121d483945fce7e51f3322fdaea21",
+      "author": "0 Author: Owen Burgoyne [C3POwen]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/box2-7.dat": {
+      "sha256": "e0474c5ad7fb9ff77b67883a5b1e327d028e3eb4e59921a626b4215632dd9f00",
+      "author": "0 Author: Willy Tschager [Holly-Wood]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/recte3.dat": {
+      "sha256": "e7f5ccbb040191aaa4cd469a25b086299cba4a3eaa8d3b0fbf71240e3de0359a",
+      "author": "0 Author: Steffen [Steffen]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/1-4cyls2.dat": {
+      "sha256": "77a3bf3859fa972a5d047721ef18603694f1a6f83543f955240990be9c9ee9bd",
+      "author": "0 Author: Chris Dee [cwdee]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/box2-9.dat": {
+      "sha256": "4ebaa1a0a59a2e219b61d376e86cad06dbd36845a3c15bcde3e3d44cd3be473d",
+      "author": "0 Author: Mark Kennedy [mkennedy]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/box4-1.dat": {
+      "sha256": "2ed58df5da841827dfc5f9ac11c0bd7ffd8a455e46f166638e635f61a014b44d",
+      "author": "0 Author: Tore Eriksson [Tore_Eriksson]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/48/1-8chrd.dat": {
+      "sha256": "282b0d7dd4e73d273b9cbcce88e30889cce3b44aa8574a25382fe526248d5426",
+      "author": "0 Author: Willy Tschager [Holly-Wood]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/48/1-8edge.dat": {
+      "sha256": "eec30153f06bac336ca71ae16b31c5d0c7ae432acb5e91befe37fdb7b6bb1c8e",
+      "author": "0 Author: [PTadmin]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/48/1-8cyli.dat": {
+      "sha256": "494069ca353e41885bf8f5b6b3ddc9b62aabeca3eedfe6aa5597ac8f12ca12b9",
+      "author": "0 Author: Steve Bliss [sbliss]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "parts/26601.dat": {
+      "sha256": "76154f150a645a5e78f1ddf838cef722e8355f2bdfd67885660e31d5ae7399eb",
+      "author": "0 Author: Magnus Forsberg [MagFors]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    },
+    "p/tri3a4.dat": {
+      "sha256": "8c1cf47d85e2d2b429c0ac404108a9e91048fe7c9501b527dda55e75ad11bc4e",
+      "author": "0 Author: Magnus Forsberg [MagFors]",
+      "license": "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt"
+    }
+  },
+  "archive_sha256": "023083918da2d3697c794fb4267975509584f3611b993095874206a803fa610f"
+}

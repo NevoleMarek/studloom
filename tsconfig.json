@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "apps/api" },
+    { "path": "apps/web" },
+    { "path": "apps/web/tsconfig.mosaic.json" },
+    { "path": "apps/pipeline" },
+    { "path": "packages/shared" },
+    { "path": "e2e" }
+  ]
+}

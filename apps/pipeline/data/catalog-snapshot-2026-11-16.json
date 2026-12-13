@@ -1,0 +1,149 @@
+{
+  "revision": "rebrickable-2026-11-16",
+  "snapshot_created_at": "2026-11-16T00:32:56.173973+00:00",
+  "sources": {
+    "part_categories.csv.gz": {
+      "url": "https://cdn.rebrickable.com/media/downloads/part_categories.csv.gz",
+      "sha256": "3b655c40e09a29a2ca8113079cbea07cee25fc0b73291632deecfc86127e17c0",
+      "bytes": 856,
+      "downloaded_at": "2026-11-16T00:32:56.267510+00:00",
+      "etag": "\"6af95b40-358\"",
+      "last_modified": "Sun, 15 Nov 2026 07:12:00 GMT"
+    },
+    "parts.csv.gz": {
+      "url": "https://cdn.rebrickable.com/media/downloads/parts.csv.gz",
+      "sha256": "1b4fdafa80ca2264d355de41c68339f27fad09c93cd985ddd79b19379c8f4c01",
+      "bytes": 1060912,
+      "downloaded_at": "2026-11-16T00:32:56.417726+00:00",
+      "etag": "\"6af95b41-103030\"",
+      "last_modified": "Sun, 15 Nov 2026 07:12:01 GMT"
+    },
+    "colors.csv.gz": {
+      "url": "https://cdn.rebrickable.com/media/downloads/colors.csv.gz",
+      "sha256": "3eb7dbb76409f8234d321cfc767ffa31fd54f1b01c6ad4f199e5baf4bdf66095",
+      "bytes": 4892,
+      "downloaded_at": "2026-11-16T00:32:56.474848+00:00",
+      "etag": "\"6af95b40-131c\"",
+      "last_modified": "Sun, 15 Nov 2026 07:12:00 GMT"
+    },
+    "elements.csv.gz": {
+      "url": "https://cdn.rebrickable.com/media/downloads/elements.csv.gz",
+      "sha256": "712331a1d1fbcb86ba386885a36be9f88a992466f4215a31e6a851c2ae3009f2",
+      "bytes": 1137155,
+      "downloaded_at": "2026-11-16T00:32:56.633429+00:00",
+      "etag": "\"6af95b42-115a03\"",
+      "last_modified": "Sun, 15 Nov 2026 07:12:02 GMT"
+    },
+    "inventory_parts.csv.gz": {
+      "url": "https://cdn.rebrickable.com/media/downloads/inventory_parts.csv.gz",
+      "sha256": "0a3a96a017d0202027a0750baeb401e49b0c3ae20cb18c1137945aaf36fddb25",
+      "bytes": 14257400,
+      "downloaded_at": "2026-11-16T00:32:57.024892+00:00",
+      "etag": "\"6af809de-d98cf8\"",
+      "last_modified": "Sat, 14 Nov 2026 07:12:30 GMT"
+    },
+    "inventories.csv.gz": {
+      "url": "https://cdn.rebrickable.com/media/downloads/inventories.csv.gz",
+      "sha256": "8b9051881773cfdbf85949083884cf36e55f16ea3aaeb433310eca2366b311ac",
+      "bytes": 267729,
+      "downloaded_at": "2026-11-16T00:32:57.146029+00:00",
+      "etag": "\"6af809c4-415d1\"",
+      "last_modified": "Sat, 14 Nov 2026 07:12:04 GMT"
+    },
+    "sets.csv.gz": {
+      "url": "https://cdn.rebrickable.com/media/downloads/sets.csv.gz",
+      "sha256": "2c7415bb349066fe34f78c84cff3f24f113c18723f02f1da9ca22d622b9e2739",
+      "bytes": 523513,
+      "downloaded_at": "2026-11-16T00:32:57.273338+00:00",
+      "etag": "\"6af95b44-7fcf9\"",
+      "last_modified": "Sun, 15 Nov 2026 07:12:04 GMT"
+    },
+    "part_relationships.csv.gz": {
+      "url": "https://cdn.rebrickable.com/media/downloads/part_relationships.csv.gz",
+      "sha256": "02c3a6f88e8b744531ad316fa191c317e8d7657e8e60c4d8a6c6eea0237e6301",
+      "bytes": 197170,
+      "downloaded_at": "2026-11-16T00:32:57.375702+00:00",
+      "etag": "\"6af95b63-30232\"",
+      "last_modified": "Sun, 15 Nov 2026 07:12:35 GMT"
+    },
+    "complete.zip": {
+      "url": "https://library.ldraw.org/library/updates/complete.zip",
+      "sha256": "023083918da2d3697c794fb4267975509584f3611b993095874206a803fa610f",
+      "bytes": 146853687,
+      "downloaded_at": "2026-11-16T00:32:59.947526+00:00",
+      "etag": "\"6af135f5-8c0cf37\"",
+      "last_modified": "Mon, 09 Nov 2026 02:54:45 GMT"
+    }
+  },
+  "coverage": {
+    "part_color_pairs": 110258,
+    "parts_by_compatibility": {
+      "review": 56063,
+      "supported": 16,
+      "unsupported": 8956
+    },
+    "pairs_by_compatibility": {
+      "review": 96078,
+      "supported": 1056,
+      "unsupported": 13124
+    },
+    "unique_parts": 65035,
+    "element_ids": 114794,
+    "relationships": 37606,
+    "observed_years": "Observed set years; not manufacture or retirement dates",
+    "parts_by_geometry_status": {
+      "review": 7354,
+      "unknown": 54596,
+      "verified": 3085
+    },
+    "pairs_by_geometry_status": {
+      "review": 13406,
+      "unknown": 92597,
+      "verified": 4255
+    },
+    "pair_evidence": {
+      "elements_only": 5611,
+      "inventory_only": 21124,
+      "both": 83526,
+      "unresolved_part_or_color": 3
+    }
+  },
+  "import_profile": {
+    "database_bytes": 52203520,
+    "elapsed_import_seconds": 442.271359,
+    "observed_rss_kib": 41264,
+    "download_and_extraction_included": false,
+    "ldraw_referenced_files": 14877,
+    "unpaired_designs": 1461
+  },
+  "geometry_notes": [
+    "LDraw keyword cross-references are candidate mappings retained for review; measured candidate bounds do not approve geometry or placement.",
+    "Verified geometry counts include printed parts inheriting base geometry bounds; this does not verify their printed appearance or grant placement support.",
+    "Placement compatibility is separate from geometry status. Only explicitly reviewed rectangular footprints and attachment contracts are supported.",
+    "Current geometry eligibility uses a horizontal envelope of at most 80 x 80 LDU with no height cap; supported placements use nominal heights of 8 or 24 LDU in one baseplate-attached layer. Original coverage above predates the geometry refresh below."
+  ],
+  "rights": {
+    "rebrickable_terms": "https://rebrickable.com/terms/",
+    "redistribution_license": "Unverified; local snapshot only. No image rights assumed.",
+    "scope": "Public source metadata and local import measurements only. Rebrickable terms and redistribution rights remain unverified; local import does not establish data or image redistribution rights.",
+    "ldraw_attribution": "Referenced LDraw file hashes, author lines, and license headers remain in the local database sources table; preserve per-file attribution and licenses for derived assets."
+  },
+  "geometry_refresh": {
+    "revision": "rebrickable-2026-11-16-collections-v3-4x4",
+    "method": "New copy of the collections v2 catalog; reuse measured envelopes and existing artwork, remeasure reviewed regular parts and newly eligible print models, validate/render new printed derivatives. Inventory, colors, relationships, and theme evidence preserved.",
+    "ready_pairs": 2376,
+    "ready_solid_pairs": 1542,
+    "ready_printed_pairs": 834,
+    "ready_printed_designs": 753,
+    "ready_pair_delta": 660,
+    "solid_pair_delta": 486,
+    "printed_pair_delta": 174,
+    "new_regular_part_ids": ["2431", "87079", "1751", "3710", "3020", "3031", "3010", "3001"],
+    "limitations": [
+      "No reviewed regular 3 x 4 model in this official source snapshot.",
+      "No unambiguous explicit LDraw mapping for the 35 printed descendants of 4 x 4 tile 1751; none made selectable.",
+      "Printed models retain exact Rebrickable keyword identities; no equal-number or print-suffix inference."
+    ],
+    "source_catalog_sha256": "2f41eb4f68caef18df2ab35faf29096b9e9c3f641e5664bd11ddc936f89840cd"
+  }
+}

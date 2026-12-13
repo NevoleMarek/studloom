@@ -1,0 +1,10 @@
+name: Set up Bun
+description: Install the Bun build that package.json pins.
+runs:
+  using: composite
+  steps:
+    # oven-sh/setup-bun cannot install a versioned canary build, so this installs it from npm.
+    - shell: bash
+      run: | # zizmor: ignore[adhoc-packages] bun pins its platform packages exactly
+        npm install --global --no-audit --no-fund bun@1.4.5-canary.20261120.1
+        bun --revision

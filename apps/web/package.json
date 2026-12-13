@@ -1,0 +1,59 @@
+{
+  "name": "@lego-art/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "routes": "tsr generate",
+    "test": "vitest run",
+    "lint:editor": "eslint --config src/features/mosaic/eslint.config.mjs --max-warnings 0 src/features/mosaic scripts/benchmark-build-guide.mjs",
+    "format:editor": "prettier src/features/mosaic scripts/benchmark-build-guide.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "@lego-art/shared": "workspace:*",
+    "@pdf-lib/fontkit": "1.1.1",
+    "@radix-ui/react-dialog": "1.1.15",
+    "@tanstack/react-query": "5.108.2",
+    "@tanstack/react-router": "1.170.46",
+    "bidi-js": "1.1.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "hono": "4.13.19",
+    "pdf-lib": "1.17.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.0"
+  },
+  "devDependencies": {
+    "@lego-art/api": "workspace:*",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/router-cli": "1.168.0",
+    "@tanstack/router-plugin": "1.169.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "9.39.4",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "jsdom": "29.0.1",
+    "prettier": "3.8.1",
+    "prettier-plugin-tailwindcss": "0.7.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.57.2",
+    "vite": "8.3.8",
+    "vitest": "4.1.1"
+  },
+  "browserslist": [
+    "baseline widely available"
+  ]
+}

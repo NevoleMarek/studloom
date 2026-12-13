@@ -1,0 +1,16 @@
+services:
+  app:
+    image: ${IMAGE:-${COMPOSE_PROJECT_NAME}-app}
+    build:
+      context: .
+      args:
+        GIT_SHA: ${GIT_SHA:-dev}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+        NEXT_PUBLIC_ASSET_BASE_URL: ${NEXT_PUBLIC_ASSET_BASE_URL:-}
+    restart: unless-stopped
+    environment:
+      LEGO_ART_PUBLIC_ASSET_BASE_URL: ${LEGO_ART_PUBLIC_ASSET_BASE_URL:-}
+      LEGO_ART_CATALOG_DB: ${LEGO_ART_CATALOG_DB:+/catalog/catalog.sqlite}
+    ports:
+      - 127.0.0.1:${APP_PORT:-3000}:8080
+      - 127.0.0.1:${PORT:-8000}:8080

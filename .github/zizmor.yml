@@ -1,0 +1,5 @@
+rules:
+  # actionlint rejects the `$/` self-repository syntax.
+  self-repository:
+    ignore:
+      - ci.yml

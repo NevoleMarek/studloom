@@ -1,0 +1,1380 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Studloom API", "version": "1" },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["health"],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": { "type": "string" },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mosaics/selections": {
+      "post": {
+        "tags": ["mosaics"],
+        "summary": "Create Selection",
+        "operationId": "create_selection_v1_mosaics_selections_post",
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/MosaicSelectionResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mosaics": {
+      "post": {
+        "tags": ["mosaics"],
+        "summary": "Create Mosaic",
+        "description": "Upload image bytes, or multipart image with an optional piece_type_mask JSON field.",
+        "operationId": "create_mosaic_v1_mosaics_post",
+        "parameters": [
+          {
+            "name": "width",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "integer", "maximum": 144, "minimum": 1, "title": "Width" }
+          },
+          {
+            "name": "height",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "integer", "maximum": 144, "minimum": 1, "title": "Height" }
+          },
+          {
+            "name": "fill_strategy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": ["balanced", "fewer_pieces", "fewer_1x1_tiles"],
+              "type": "string",
+              "default": "balanced",
+              "title": "Fill Strategy"
+            }
+          },
+          {
+            "name": "selection_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "maxLength": 32 }, { "type": "null" }],
+              "title": "Selection Id"
+            }
+          },
+          {
+            "name": "max_copies_per_part",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "integer", "maximum": 20736, "minimum": 1 }, { "type": "null" }],
+              "title": "Max Copies Per Part"
+            }
+          },
+          {
+            "name": "baseplate_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "integer" }, { "type": "null" }],
+              "title": "Baseplate Size"
+            }
+          },
+          {
+            "name": "baseplate_color_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "integer" }, { "type": "null" }],
+              "title": "Baseplate Color Id"
+            }
+          },
+          {
+            "name": "collections",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 32,
+                    "pattern": "^(basic|printed|theme:[0-9]+)$"
+                  },
+                  "maxItems": 500
+                },
+                { "type": "null" }
+              ],
+              "title": "Collections"
+            }
+          },
+          {
+            "name": "crop_x",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "number" }, { "type": "null" }], "title": "Crop X" }
+          },
+          {
+            "name": "crop_y",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "number" }, { "type": "null" }], "title": "Crop Y" }
+          },
+          {
+            "name": "crop_width",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "number" }, { "type": "null" }], "title": "Crop Width" }
+          },
+          {
+            "name": "crop_height",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "number" }, { "type": "null" }],
+              "title": "Crop Height"
+            }
+          },
+          {
+            "name": "allowed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": { "type": "string", "maxLength": 128 },
+                  "minItems": 1,
+                  "maxItems": 256
+                },
+                { "type": "null" }
+              ],
+              "title": "Allowed"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/MosaicResponse" } }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mosaics/restore": {
+      "post": {
+        "tags": ["mosaics"],
+        "summary": "Restore Mosaic",
+        "operationId": "restore_mosaic_v1_mosaics_restore_post",
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/MosaicResponse" } }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mosaics/{mosaic_id}": {
+      "get": {
+        "tags": ["mosaics"],
+        "summary": "Get Mosaic",
+        "operationId": "get_mosaic_v1_mosaics__mosaic_id__get",
+        "parameters": [
+          {
+            "name": "mosaic_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Mosaic Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/MosaicResponse" } }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mosaics/{mosaic_id}/bricklink": {
+      "post": {
+        "tags": ["mosaics"],
+        "summary": "Get Bricklink Export",
+        "operationId": "get_bricklink_export_v1_mosaics__mosaic_id__bricklink_post",
+        "parameters": [
+          {
+            "name": "mosaic_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Mosaic Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/BrickLinkExport" } }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["mosaics"],
+        "summary": "Get Bricklink Export",
+        "operationId": "get_bricklink_export_v1_mosaics__mosaic_id__bricklink_get",
+        "parameters": [
+          {
+            "name": "mosaic_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Mosaic Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/BrickLinkExport" } }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mosaics/{mosaic_id}/bricklink.xml": {
+      "post": {
+        "tags": ["mosaics"],
+        "summary": "Download Bricklink Xml",
+        "operationId": "download_bricklink_xml_v1_mosaics__mosaic_id__bricklink_xml_post",
+        "parameters": [
+          {
+            "name": "mosaic_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Mosaic Id" }
+          },
+          {
+            "name": "allow_partial",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean", "default": false, "title": "Allow Partial" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["mosaics"],
+        "summary": "Download Bricklink Xml",
+        "operationId": "download_bricklink_xml_v1_mosaics__mosaic_id__bricklink_xml_get",
+        "parameters": [
+          {
+            "name": "mosaic_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Mosaic Id" }
+          },
+          {
+            "name": "allow_partial",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean", "default": false, "title": "Allow Partial" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mosaics/{mosaic_id}/bricklink-omissions.csv": {
+      "post": {
+        "tags": ["mosaics"],
+        "summary": "Download Bricklink Omissions",
+        "operationId": "download_bricklink_omissions_v1_mosaics__mosaic_id__bricklink_omissions_csv_post",
+        "parameters": [
+          {
+            "name": "mosaic_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Mosaic Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["mosaics"],
+        "summary": "Download Bricklink Omissions",
+        "operationId": "download_bricklink_omissions_v1_mosaics__mosaic_id__bricklink_omissions_csv_get",
+        "parameters": [
+          {
+            "name": "mosaic_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Mosaic Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/designs": {
+      "get": {
+        "tags": ["catalog"],
+        "summary": "List Designs",
+        "operationId": "list_designs_v1_catalog_designs_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "maxLength": 200, "default": "", "title": "Q" }
+          },
+          {
+            "name": "unpaired",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean", "default": false, "title": "Unpaired" }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 0, "default": 0, "title": "Offset" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DesignCatalogResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/tiles": {
+      "get": {
+        "tags": ["catalog"],
+        "summary": "List Tile Catalog",
+        "operationId": "list_tile_catalog_v1_catalog_tiles_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TileCatalogResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/parts": {
+      "get": {
+        "tags": ["catalog"],
+        "summary": "List Parts",
+        "operationId": "list_parts_v1_catalog_parts_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "maxLength": 200, "default": "", "title": "Q" }
+          },
+          {
+            "name": "compatibility",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                { "enum": ["supported", "unsupported", "review"], "type": "string" },
+                { "type": "null" }
+              ],
+              "title": "Compatibility"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "integer" }, { "type": "null" }],
+              "title": "Category Id"
+            }
+          },
+          {
+            "name": "brick_family",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "bricks",
+                    "round-bricks",
+                    "modified-bricks",
+                    "plates",
+                    "round-plates",
+                    "modified-plates",
+                    "tiles",
+                    "round-tiles",
+                    "modified-tiles",
+                    "slopes",
+                    "curved-slopes"
+                  ],
+                  "type": "string"
+                },
+                { "type": "null" }
+              ],
+              "title": "Brick Family"
+            }
+          },
+          {
+            "name": "footprint_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(1x(?:[1-9]|1[0-2])|2x(?:[2-9]|1[0-2])|3x[3-4]|4x4)$"
+                },
+                { "type": "null" }
+              ],
+              "title": "Footprint Size"
+            }
+          },
+          {
+            "name": "include_facets",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean", "default": true, "title": "Include Facets" }
+          },
+          {
+            "name": "decorated",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean", "default": false, "title": "Decorated" }
+          },
+          {
+            "name": "collections",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 32,
+                    "pattern": "^(basic|printed|theme:[0-9]+)$"
+                  },
+                  "maxItems": 500
+                },
+                { "type": "null" }
+              ],
+              "title": "Collections"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 0, "default": 0, "title": "Offset" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PartCatalogResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/themes": {
+      "get": {
+        "tags": ["catalog"],
+        "summary": "List Themes",
+        "operationId": "list_themes_v1_catalog_themes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ThemeCatalogResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/artwork/{digest}/{part_id}/{color_id}.png": {
+      "get": {
+        "tags": ["catalog"],
+        "summary": "Artwork Image",
+        "operationId": "artwork_image_v1_catalog_artwork__digest___part_id___color_id__png_get",
+        "parameters": [
+          {
+            "name": "digest",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Digest" }
+          },
+          {
+            "name": "part_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Part Id" }
+          },
+          {
+            "name": "color_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "title": "Color Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ArtworkSource": {
+        "properties": {
+          "path": { "type": "string", "title": "Path" },
+          "sha256": { "type": "string", "title": "Sha256" },
+          "author": { "type": "string", "title": "Author" },
+          "license": { "type": "string", "title": "License" }
+        },
+        "type": "object",
+        "required": ["path", "sha256", "author", "license"],
+        "title": "ArtworkSource"
+      },
+      "BrickFamilyCount": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "bricks",
+              "round-bricks",
+              "modified-bricks",
+              "plates",
+              "round-plates",
+              "modified-plates",
+              "tiles",
+              "round-tiles",
+              "modified-tiles",
+              "slopes",
+              "curved-slopes"
+            ],
+            "title": "Key"
+          },
+          "label": { "type": "string", "title": "Label" },
+          "ready_count": { "type": "integer", "title": "Ready Count" }
+        },
+        "type": "object",
+        "required": ["key", "label", "ready_count"],
+        "title": "BrickFamilyCount"
+      },
+      "BrickLinkExport": {
+        "properties": {
+          "mosaic_id": { "type": "string", "title": "Mosaic Id" },
+          "mapping_version": { "type": "string", "title": "Mapping Version" },
+          "sources": {
+            "items": { "$ref": "#/components/schemas/MappingSource" },
+            "type": "array",
+            "title": "Sources"
+          },
+          "total_pieces": { "type": "integer", "title": "Total Pieces" },
+          "mapped_pieces": { "type": "integer", "title": "Mapped Pieces" },
+          "total_rows": { "type": "integer", "title": "Total Rows" },
+          "mapped_rows": { "type": "integer", "title": "Mapped Rows" },
+          "items": {
+            "items": { "$ref": "#/components/schemas/BrickLinkItem" },
+            "type": "array",
+            "title": "Items"
+          },
+          "omissions": {
+            "items": { "$ref": "#/components/schemas/BrickLinkOmission" },
+            "type": "array",
+            "title": "Omissions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mosaic_id",
+          "mapping_version",
+          "sources",
+          "total_pieces",
+          "mapped_pieces",
+          "total_rows",
+          "mapped_rows",
+          "items",
+          "omissions"
+        ],
+        "title": "BrickLinkExport"
+      },
+      "BrickLinkItem": {
+        "properties": {
+          "part_id": { "type": "string", "title": "Part Id" },
+          "color_id": { "type": "integer", "title": "Color Id" },
+          "quantity": { "type": "integer", "minimum": 1.0, "title": "Quantity" }
+        },
+        "type": "object",
+        "required": ["part_id", "color_id", "quantity"],
+        "title": "BrickLinkItem"
+      },
+      "BrickLinkOmission": {
+        "properties": {
+          "part_id": { "type": "string", "title": "Part Id" },
+          "color_id": { "type": "integer", "title": "Color Id" },
+          "quantity": { "type": "integer", "minimum": 1.0, "title": "Quantity" },
+          "reasons": { "items": { "type": "string" }, "type": "array", "title": "Reasons" }
+        },
+        "type": "object",
+        "required": ["part_id", "color_id", "quantity", "reasons"],
+        "title": "BrickLinkOmission"
+      },
+      "DesignCatalogEntry": {
+        "properties": {
+          "part_id": { "type": "string", "title": "Part Id" },
+          "part_name": { "type": "string", "title": "Part Name" },
+          "category_id": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Category Id"
+          },
+          "category_name": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Category Name"
+          },
+          "observed_color_count": { "type": "integer", "title": "Observed Color Count" },
+          "color_status": {
+            "type": "string",
+            "enum": ["unknown", "observed"],
+            "title": "Color Status"
+          },
+          "selectable": {
+            "type": "boolean",
+            "const": false,
+            "title": "Selectable",
+            "default": false
+          },
+          "geometry_status": { "type": "string", "title": "Geometry Status", "default": "unknown" },
+          "geometry_reason": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Geometry Reason",
+            "default": "No verified geometry"
+          },
+          "dimensions_studs": {
+            "anyOf": [
+              {
+                "prefixItems": [{ "type": "integer" }, { "type": "integer" }],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              { "type": "null" }
+            ],
+            "title": "Dimensions Studs"
+          },
+          "height_ldu": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "title": "Height Ldu"
+          }
+        },
+        "type": "object",
+        "required": ["part_id", "part_name", "observed_color_count", "color_status"],
+        "title": "DesignCatalogEntry"
+      },
+      "DesignCatalogResponse": {
+        "properties": {
+          "revision": { "type": "string", "title": "Revision" },
+          "entries": {
+            "items": { "$ref": "#/components/schemas/DesignCatalogEntry" },
+            "type": "array",
+            "title": "Entries"
+          },
+          "total_designs": { "type": "integer", "title": "Total Designs" },
+          "total": { "type": "integer", "title": "Total" },
+          "offset": { "type": "integer", "title": "Offset" },
+          "limit": { "type": "integer", "title": "Limit" }
+        },
+        "type": "object",
+        "required": ["revision", "entries", "total_designs", "total", "offset", "limit"],
+        "title": "DesignCatalogResponse"
+      },
+      "FillStrategy": { "type": "string", "enum": ["balanced", "fewer_pieces", "fewer_1x1_tiles"] },
+      "FootprintSizeCount": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^(1x(?:[1-9]|1[0-2])|2x(?:[2-9]|1[0-2])|3x[3-4]|4x4)$",
+            "title": "Key"
+          },
+          "ready_count": { "type": "integer", "title": "Ready Count" }
+        },
+        "type": "object",
+        "required": ["key", "ready_count"],
+        "title": "FootprintSizeCount"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": { "$ref": "#/components/schemas/ValidationError" },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MappingSource": {
+        "properties": {
+          "name": { "type": "string", "title": "Name" },
+          "url": { "type": "string", "title": "Url" },
+          "license": { "type": "string", "title": "License" }
+        },
+        "type": "object",
+        "required": ["name", "url", "license"],
+        "title": "MappingSource"
+      },
+      "MosaicCell": {
+        "properties": {
+          "p": { "type": "string", "title": "P" },
+          "c": { "type": "integer", "title": "C" },
+          "placement_id": { "type": "string", "title": "Placement Id" }
+        },
+        "type": "object",
+        "required": ["p", "c", "placement_id"],
+        "title": "MosaicCell",
+        "description": "A stud cell refers to the placement reserving its rectangular envelope."
+      },
+      "MosaicPlacement": {
+        "properties": {
+          "id": { "type": "string", "title": "Id" },
+          "p": { "type": "string", "title": "P" },
+          "c": { "type": "integer", "title": "C" },
+          "x": { "type": "integer", "minimum": 0.0, "title": "X" },
+          "y": { "type": "integer", "minimum": 0.0, "title": "Y" },
+          "width": { "type": "integer", "maximum": 12.0, "minimum": 1.0, "title": "Width" },
+          "height": { "type": "integer", "maximum": 12.0, "minimum": 1.0, "title": "Height" },
+          "rotation": { "type": "integer", "enum": [0, 90, 180, 270], "title": "Rotation" },
+          "z": { "type": "integer", "const": 0, "title": "Z", "default": 0 },
+          "height_ldu": { "type": "number", "exclusiveMinimum": 0.0, "title": "Height Ldu" },
+          "top_connection": {
+            "type": "string",
+            "enum": ["stud", "flat"],
+            "title": "Top Connection"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "p",
+          "c",
+          "x",
+          "y",
+          "width",
+          "height",
+          "rotation",
+          "height_ldu",
+          "top_connection"
+        ],
+        "title": "MosaicPlacement"
+      },
+      "MosaicResponse": {
+        "properties": {
+          "color_swatches": { "$ref": "#/components/schemas/ColorSwatches" },
+          "id": { "type": "string", "title": "Id" },
+          "width": { "type": "integer", "maximum": 144.0, "minimum": 1.0, "title": "Width" },
+          "height": { "type": "integer", "maximum": 144.0, "minimum": 1.0, "title": "Height" },
+          "baseplate_size": {
+            "anyOf": [{ "type": "integer", "enum": [32, 48] }, { "type": "null" }],
+            "title": "Baseplate Size"
+          },
+          "fill_strategy": { "$ref": "#/components/schemas/FillStrategy", "default": "balanced" },
+          "render_revision": { "type": "string", "title": "Render Revision" },
+          "asset_base_url": { "type": "string", "title": "Asset Base Url", "default": "" },
+          "baseplate_color_id": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Baseplate Color Id"
+          },
+          "baseplate_rgb": {
+            "type": "string",
+            "pattern": "^[0-9A-F]{6}$",
+            "title": "Baseplate Rgb",
+            "default": "F4F4F5"
+          },
+          "coverage": {
+            "type": "string",
+            "const": "reserved-envelope",
+            "title": "Coverage",
+            "default": "reserved-envelope"
+          },
+          "cells": {
+            "items": { "$ref": "#/components/schemas/MosaicCell" },
+            "type": "array",
+            "title": "Cells"
+          },
+          "placements": {
+            "items": { "$ref": "#/components/schemas/MosaicPlacement" },
+            "type": "array",
+            "title": "Placements"
+          },
+          "catalog_entries": {
+            "items": { "$ref": "#/components/schemas/TileCatalogEntry" },
+            "type": "array",
+            "title": "Catalog Entries"
+          },
+          "piece_count": { "type": "integer", "title": "Piece Count", "readOnly": true }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "width",
+          "height",
+          "render_revision",
+          "cells",
+          "placements",
+          "piece_count"
+        ],
+        "title": "MosaicResponse"
+      },
+      "MosaicSelectionResponse": {
+        "properties": {
+          "id": { "type": "string", "title": "Id" },
+          "entry_count": { "type": "integer", "title": "Entry Count" }
+        },
+        "type": "object",
+        "required": ["id", "entry_count"],
+        "title": "MosaicSelectionResponse"
+      },
+      "PartCatalogResponse": {
+        "properties": {
+          "revision": { "type": "string", "title": "Revision" },
+          "entries": {
+            "items": { "$ref": "#/components/schemas/TileCatalogEntry" },
+            "type": "array",
+            "title": "Entries"
+          },
+          "families": {
+            "items": { "$ref": "#/components/schemas/BrickFamilyCount" },
+            "type": "array",
+            "title": "Families"
+          },
+          "sizes": {
+            "items": { "$ref": "#/components/schemas/FootprintSizeCount" },
+            "type": "array",
+            "title": "Sizes"
+          },
+          "total": { "type": "integer", "title": "Total" },
+          "offset": { "type": "integer", "title": "Offset" },
+          "limit": { "type": "integer", "title": "Limit" }
+        },
+        "type": "object",
+        "required": ["revision", "entries", "total", "offset", "limit"],
+        "title": "PartCatalogResponse"
+      },
+      "ShapeProfile": {
+        "properties": {
+          "outline": {
+            "items": {
+              "prefixItems": [{ "type": "number" }, { "type": "number" }],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "minItems": 3,
+            "title": "Outline"
+          },
+          "holes": {
+            "items": {
+              "items": {
+                "prefixItems": [{ "type": "number" }, { "type": "number" }],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Holes"
+          },
+          "studs": {
+            "items": {
+              "prefixItems": [{ "type": "number" }, { "type": "number" }],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Studs"
+          },
+          "surface": {
+            "type": "string",
+            "enum": ["flat", "slope", "curved"],
+            "title": "Surface",
+            "default": "flat"
+          },
+          "slope_axis": {
+            "anyOf": [{ "type": "string", "const": "y" }, { "type": "null" }],
+            "title": "Slope Axis"
+          },
+          "low_height_ldu": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "title": "Low Height Ldu"
+          }
+        },
+        "type": "object",
+        "required": ["outline"],
+        "title": "ShapeProfile",
+        "description": "Reviewed physical top view inside an exclusive rectangular attachment envelope."
+      },
+      "ThemeCatalogEntry": {
+        "properties": {
+          "theme_id": { "type": "integer", "title": "Theme Id" },
+          "name": { "type": "string", "title": "Name" },
+          "parent_id": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Parent Id"
+          },
+          "path": { "type": "string", "title": "Path" },
+          "ready_count": { "type": "integer", "title": "Ready Count" }
+        },
+        "type": "object",
+        "required": ["theme_id", "name", "parent_id", "path", "ready_count"],
+        "title": "ThemeCatalogEntry"
+      },
+      "ColorSwatches": {
+        "type": "object",
+        "additionalProperties": { "type": "string", "pattern": "^[A-F0-9]{6}$" }
+      },
+      "ThemeCatalogResponse": {
+        "properties": {
+          "color_swatches": { "$ref": "#/components/schemas/ColorSwatches" },
+          "revision": { "type": "string", "title": "Revision" },
+          "entries": {
+            "items": { "$ref": "#/components/schemas/ThemeCatalogEntry" },
+            "type": "array",
+            "title": "Entries"
+          },
+          "basic_families": {
+            "items": { "$ref": "#/components/schemas/BrickFamilyCount" },
+            "type": "array",
+            "title": "Basic Families"
+          }
+        },
+        "type": "object",
+        "required": ["revision", "entries", "basic_families"],
+        "title": "ThemeCatalogResponse"
+      },
+      "TileArtwork": {
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "maxLength": 2000000,
+            "pattern": "^(?:data:image/png;base64,[A-Za-z0-9+/=]+|/v1/catalog/artwork/[a-f0-9]{64}/[^/]+/\\d+\\.png)$",
+            "title": "Image Url"
+          },
+          "width": { "type": "integer", "maximum": 4.0, "minimum": 1.0, "title": "Width" },
+          "height": { "type": "integer", "maximum": 4.0, "minimum": 1.0, "title": "Height" },
+          "sample_width": { "type": "integer", "title": "Sample Width" },
+          "sample_height": { "type": "integer", "title": "Sample Height" },
+          "samples": { "items": { "type": "string" }, "type": "array", "title": "Samples" },
+          "orientation": {
+            "type": "string",
+            "const": "ldraw-x-right-z-up",
+            "title": "Orientation"
+          },
+          "license": { "type": "string", "const": "CC BY 4.0", "title": "License" },
+          "sources": {
+            "items": { "$ref": "#/components/schemas/ArtworkSource" },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "image_url",
+          "width",
+          "height",
+          "sample_width",
+          "sample_height",
+          "samples",
+          "orientation",
+          "license",
+          "sources"
+        ],
+        "title": "TileArtwork"
+      },
+      "TileCatalogEntry": {
+        "properties": {
+          "shape_profile": {
+            "anyOf": [{ "$ref": "#/components/schemas/ShapeProfile" }, { "type": "null" }]
+          },
+          "part_id": { "type": "string", "title": "Part Id" },
+          "color_id": { "type": "integer", "title": "Color Id" },
+          "part_name": { "type": "string", "title": "Part Name" },
+          "color_name": { "type": "string", "title": "Color Name" },
+          "element_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Element Id",
+            "description": "First known LEGO element id"
+          },
+          "element_ids": { "items": { "type": "string" }, "type": "array", "title": "Element Ids" },
+          "rgb": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Rgb",
+            "description": "RRGGBB hex without #"
+          },
+          "ldraw_color_id": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Ldraw Color Id"
+          },
+          "category_id": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Category Id"
+          },
+          "category_name": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Category Name"
+          },
+          "brick_family": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "bricks",
+                  "round-bricks",
+                  "modified-bricks",
+                  "plates",
+                  "round-plates",
+                  "modified-plates",
+                  "tiles",
+                  "round-tiles",
+                  "modified-tiles",
+                  "slopes",
+                  "curved-slopes"
+                ]
+              },
+              { "type": "null" }
+            ],
+            "title": "Brick Family"
+          },
+          "dimensions_studs": {
+            "anyOf": [
+              {
+                "prefixItems": [{ "type": "integer" }, { "type": "integer" }],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              { "type": "null" }
+            ],
+            "title": "Dimensions Studs"
+          },
+          "height_ldu": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "title": "Height Ldu"
+          },
+          "geometry_mapping_source": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Geometry Mapping Source"
+          },
+          "geometry_inherited_from": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Geometry Inherited From"
+          },
+          "geometry_orientation": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Geometry Orientation"
+          },
+          "geometry_bounds_ldu": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "prefixItems": [
+                      { "type": "number" },
+                      { "type": "number" },
+                      { "type": "number" }
+                    ],
+                    "type": "array",
+                    "maxItems": 3,
+                    "minItems": 3
+                  },
+                  {
+                    "prefixItems": [
+                      { "type": "number" },
+                      { "type": "number" },
+                      { "type": "number" }
+                    ],
+                    "type": "array",
+                    "maxItems": 3,
+                    "minItems": 3
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              { "type": "null" }
+            ],
+            "title": "Geometry Bounds Ldu"
+          },
+          "geometry_bbox_ldu": {
+            "anyOf": [
+              {
+                "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }],
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              { "type": "null" }
+            ],
+            "title": "Geometry Bbox Ldu"
+          },
+          "geometry_status": { "type": "string", "title": "Geometry Status", "default": "unknown" },
+          "geometry_reason": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Geometry Reason",
+            "default": "No verified geometry"
+          },
+          "ldraw_part_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Ldraw Part Id"
+          },
+          "placement_compatibility": {
+            "type": "string",
+            "title": "Placement Compatibility",
+            "default": "review"
+          },
+          "placement_reason": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Placement Reason",
+            "default": "No verified attachment and footprint"
+          },
+          "bottom_connection": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Bottom Connection"
+          },
+          "top_connection": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Top Connection"
+          },
+          "observed_first_year": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Observed First Year"
+          },
+          "observed_last_year": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Observed Last Year"
+          },
+          "evidence": { "items": { "type": "string" }, "type": "array", "title": "Evidence" },
+          "artwork": {
+            "anyOf": [{ "$ref": "#/components/schemas/TileArtwork" }, { "type": "null" }]
+          },
+          "artwork_reason": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Artwork Reason"
+          },
+          "decorated": { "type": "boolean", "title": "Decorated", "default": false }
+        },
+        "type": "object",
+        "required": ["part_id", "color_id", "part_name", "color_name"],
+        "title": "TileCatalogEntry"
+      },
+      "TileCatalogResponse": {
+        "properties": {
+          "revision": { "type": "string", "title": "Revision" },
+          "entries": {
+            "items": { "$ref": "#/components/schemas/TileCatalogEntry" },
+            "type": "array",
+            "title": "Entries"
+          }
+        },
+        "type": "object",
+        "required": ["revision", "entries"],
+        "title": "TileCatalogResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": { "type": "string", "title": "Message" },
+          "type": { "type": "string", "title": "Error Type" },
+          "input": { "title": "Input" },
+          "ctx": { "type": "object", "title": "Context" }
+        },
+        "type": "object",
+        "required": ["loc", "msg", "type"],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

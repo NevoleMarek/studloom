@@ -1,0 +1,4 @@
+node_modules
+*.test.ts
+data/*
+!data/ldraw_palette.json

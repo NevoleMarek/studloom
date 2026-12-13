@@ -1,0 +1,125 @@
+Color,Rebrickable color ID,LDraw color code,LEGO color ID,Rebrickable hex,LDraw hex,LEGO 2016 hex,Rebrickable RGB distance,LDraw RGB distance,LDraw Delta E 76,Rebrickable Delta E 76,Closer by Delta E 76,Selected hex,Selected source,Selection basis
+Aqua,118,118,118,#B3D7D1,#9CD6CC,,,,,,,#B3D7D1,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Black,0,0,26,#05131D,#1B2A34,#000000,35.0286,72.0902,18.5193,10.0462,Rebrickable,#05131D,Rebrickable,Closer to LEGO 2016 by RGB
+Blue,1,1,23,#0055BF,#1E5AA8,#006CB7,24.3516,38.0657,9.4052,24.1486,LDraw,#0055BF,Rebrickable,Closer to LEGO 2016 by RGB
+Blue Violet,1147,431,431,#A3A9FF,#665EA7,,,,,,,#A3A9FF,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Bright Green,10,10,37,#4B9F4A,#58AB41,#00AF4D,76.7463,88.9044,15.2674,16.7652,LDraw,#4B9F4A,Rebrickable,Closer to LEGO 2016 by RGB
+Bright Light Blue,212,212,212,#9FC3E9,#9DC3F7,#78BFEA,39.2173,39.4208,11.23,9.9036,Rebrickable,#9FC3E9,Rebrickable,Closer to LEGO 2016 by RGB
+Bright Light Orange,191,191,191,#F8BB3D,#FCAC00,#FBAB18,40.4228,24.0416,3.5129,12.1804,LDraw,#FCAC00,LDraw,Closer to LEGO 2016 by RGB
+Bright Light Yellow,226,226,226,#FFF03A,#FFEC6C,#FFF579,63.1981,15.8114,5.1944,22.3696,LDraw,#FFEC6C,LDraw,Closer to LEGO 2016 by RGB
+Bright Pink,29,29,222,#E4ADC8,#FF9ECD,#F6ADCD,18.6815,17.4929,11.5748,7.3427,Rebrickable,#FF9ECD,LDraw,Closer to LEGO 2016 by RGB
+Brown,6,6,25,#583927,#543324,,,,,,,#583927,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Chrome Antique Brass,60,,,#645A4C,,,,,,,,#645A4C,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Chrome Gold,334,334,310,#BBA53D,#DFC176,,,,,,,#BBA53D,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Chrome Silver,383,383,309,#E0E0E0,#CECECE,,,,,,,#E0E0E0,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Coral,1050,353,353,#FF698F,#FF6D77,,,,,,,#FF698F,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Dark Azure,321,321,321,#078BC9,#469BC3,#00A3DA,30.2324,74.1148,10.0368,11.2141,LDraw,#078BC9,Rebrickable,Closer to LEGO 2016 by RGB
+Dark Blue,272,272,140,#0A3463,#19325A,#00395E,12.2474,26.2679,6.6735,8.4695,LDraw,#0A3463,Rebrickable,Closer to LEGO 2016 by RGB
+Dark Blue-Violet,23,23,196,#2032B0,#0E3E9A,,,,,,,#2032B0,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Dark Bluish Gray,72,72,199,#6C6E68,#646464,#646765,11.0454,3.1623,1.9604,3.6886,LDraw,#646464,LDraw,Closer to LEGO 2016 by RGB
+Dark Brown,308,308,308,#352100,#352100,#3B180D,16.9115,16.9115,12.3019,12.3019,Tie,#352100,Rebrickable,2016 RGB comparison tie
+Dark Gray,8,8,27,#6D6E5C,#545955,,,,,,,#6D6E5C,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Dark Green,288,288,141,#184632,#00451A,#004A2D,24.8395,19.6469,9.1656,8.4935,Rebrickable,#00451A,LDraw,Closer to LEGO 2016 by RGB
+Dark Orange,484,484,38,#A95500,#91501C,#A65322,34.1906,22.0454,8.734,12.1582,LDraw,#91501C,LDraw,Closer to LEGO 2016 by RGB
+Dark Pink,5,5,221,#C870A0,#D3359D,#E95DA2,38.1314,45.9239,16.82,19.9579,LDraw,#C870A0,Rebrickable,Closer to LEGO 2016 by RGB
+Dark Purple,85,85,268,#3F3691,#441A91,#4C2F92,14.7986,22.4944,12.5532,7.1648,Rebrickable,#3F3691,Rebrickable,Closer to LEGO 2016 by RGB
+Dark Red,320,320,154,#720E0F,#720012,#7F131B,18.3848,24.7184,4.5207,5.4143,LDraw,#720E0F,Rebrickable,Closer to LEGO 2016 by RGB
+Dark Tan,28,28,138,#958A73,#897D62,#947E5F,23.3452,11.4455,5.2809,8.0703,LDraw,#897D62,LDraw,Closer to LEGO 2016 by RGB
+Dark Turquoise,3,3,107,#008F9B,#069D9F,,,,,,,#008F9B,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Earth Orange,366,366,12,#FA9C1C,#D86D2C,,,,,,,#FA9C1C,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Flat Silver,179,315,315,#898788,#8C8C8C,,,,,,,#898788,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Glitter Milky White,1143,,122,#FFFFFF,,,,,,,,#FFFFFF,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Glitter Trans-Clear,117,117,117,#FFFFFF,#EEEEEE,,,,,,,#FFFFFF,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Glitter Trans-Dark Pink,114,114,114,#DF6695,#DF6695,,,,,,,#DF6695,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Glitter Trans-Light Blue,1003,302,302,#68BCC5,#AEE9EF,,,,,,,#68BCC5,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Glitter Trans-Purple,129,129,129,#A5A5CB,#640061,,,,,,,#A5A5CB,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Glow In Dark Opaque,21,21,50,#D4D5C9,#E0FFB0,,,,,,,#D4D5C9,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Glow In Dark Trans,294,294,294,#BDC6AD,#BDC6AD,,,,,,,#BDC6AD,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Glow in Dark White,1000,329,329,#D9D9D9,#F5F3D7,,,,,,,#D9D9D9,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Green,2,2,28,#237841,#00852B,#009247,44.0114,30.8707,9.4577,16.6614,LDraw,#00852B,LDraw,Closer to LEGO 2016 by RGB
+Lavender,31,31,325,#E1D5ED,#CDA4DE,#BCA6D0,66.4756,22.1133,10.923,19.1215,LDraw,#CDA4DE,LDraw,Closer to LEGO 2016 by RGB
+Light Aqua,323,323,323,#ADC3C0,#D3F2EA,#C1E4DA,46.5296,27.8568,5.5583,12.2194,LDraw,#D3F2EA,LDraw,Closer to LEGO 2016 by RGB
+Light Blue,9,9,45,#B4D2E3,#97CBD9,,,,,,,#B4D2E3,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Light Bluish Gray,71,71,194,#A0A5A9,#969696,#A0A19F,10.7703,17.3781,4.1958,3.8497,Rebrickable,#A0A5A9,Rebrickable,Closer to LEGO 2016 by RGB
+Light Brown,86,86,217,#7C503A,#7B5D41,,,,,,,#7C503A,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Light Gray,7,7,2,#9BA19D,#8A928D,,,,,,,#9BA19D,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Light Nougat,78,78,283,#F6D7B3,#FFC995,#FCC39E,29.6142,11.2250,7.6282,12.0804,LDraw,#FFC995,LDraw,Closer to LEGO 2016 by RGB
+Light Orange,125,121,121,#F9BA61,#F89A39,,,,,,,#F9BA61,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Light Pink,77,77,223,#FECCCF,#FECCCF,,,,,,,#FECCCF,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Light Purple,69,69,198,#CD6298,#8A12A8,,,,,,,#CD6298,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Light Salmon,100,100,100,#FEBABD,#F9B7A5,,,,,,,#FEBABD,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Light Turquoise,11,11,116,#55A5AF,#00AAA4,,,,,,,#55A5AF,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Light Violet,20,20,39,#C9CAE2,#AFBED6,,,,,,,#C9CAE2,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Light Yellow,18,18,3,#FBE696,#FFD67F,,,,,,,#FBE696,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Lime,27,27,119,#BBE90B,#A5CA18,#9ACA3C,66.7158,37.6431,11.1568,23.842,LDraw,#A5CA18,LDraw,Closer to LEGO 2016 by RGB
+Maersk Blue,313,313,11,#3592C3,#ABD9FF,,,,,,,#3592C3,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Magenta,26,26,124,#923978,#901F76,#B51C7D,45.7275,37.7757,14.3777,20.1036,LDraw,#901F76,LDraw,Closer to LEGO 2016 by RGB
+Medium Azure,322,322,322,#36AEBF,#68C3E2,#00BED3,59.7662,105.1951,14.0386,7.901,Rebrickable,#36AEBF,Rebrickable,Closer to LEGO 2016 by RGB
+Medium Blue,73,73,102,#5A93DB,#7396C8,#489ECE,24.7790,44.1475,12.2916,17.1986,LDraw,#5A93DB,Rebrickable,Closer to LEGO 2016 by RGB
+Medium Bluish Violet,112,112,112,#6874CA,#4861AC,,,,,,,#6874CA,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Medium Brown,1088,370,370,#755945,#755945,,,,,,,#755945,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Medium Dark Pink,351,10022,22,#F785B1,#D05098,,,,,,,#F785B1,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Medium Green,74,74,29,#73DCA1,#7FC475,,,,,,,#73DCA1,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Medium Lavender,30,30,324,#AC78BA,#A06EB9,#9675B4,23.0000,13.1909,8.9239,7.5554,Rebrickable,#A06EB9,LDraw,Closer to LEGO 2016 by RGB
+Medium Lime,115,115,115,#C7D23C,#B7D425,,,,,,,#C7D23C,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Medium Nougat,84,84,312,#AA7D55,#AA7D55,#AF7446,18.1934,18.1934,8.6295,8.6295,Tie,#AA7D55,Rebrickable,2016 RGB comparison tie
+Medium Orange,462,462,105,#FFA70B,#F58624,,,,,,,#FFA70B,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Medium Violet,1001,219,219,#9391E4,#564E9D,,,,,,,#9391E4,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Metallic Gold,82,82,335,#DBAC34,#DBAC34,,,,,,,#DBAC34,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Metallic Silver,80,80,336,#A5A9B4,#767676,,,,,,,#A5A9B4,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Milky White,79,79,20,#FFFFFF,#EEEEEE,,,,,,,#FFFFFF,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Nougat,92,92,18,#D09168,#BB805A,#DE8B5F,17.6918,37.0270,13.094,9.7519,Rebrickable,#D09168,Rebrickable,Closer to LEGO 2016 by RGB
+Olive Green,326,330,330,#9B9A5A,#77774E,#828353,34.6843,17.0294,5.7264,11.7792,LDraw,#77774E,LDraw,Closer to LEGO 2016 by RGB
+Opal Trans-Bright Green,1060,367,367,#84B68D,#56E646,,,,,,,#84B68D,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Opal Trans-Brown,1056,363,363,#583927,#635F52,,,,,,,#583927,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Opal Trans-Clear,1055,360,360,#FCFCFC,#FCFCFC,,,,,,,#FCFCFC,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Opal Trans-Dark Blue,1061,10366,366,#0020A0,#0020A0,,,,,,,#0020A0,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Opal Trans-Light Blue,1053,362,362,#68BCC5,#AEE9EF,,,,,,,#68BCC5,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Opal Trans-Purple,1059,365,365,#8320B7,#671F81,,,,,,,#8320B7,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Orange,25,25,106,#FE8A18,#D67923,#F57D20,17.7200,31.4006,13.5016,7.5372,Rebrickable,#FE8A18,Rebrickable,Closer to LEGO 2016 by RGB
+Pastel Blue,1051,313,11,#5AC4DA,#ABD9FF,,,,,,,#5AC4DA,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Pearl Gold,297,297,297,#AA7F2E,#AA7F2E,,,,,,,#AA7F2E,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Pearl Light Gray,135,296,296,#9CA3A8,#ADADAD,,,,,,,#9CA3A8,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Pearl Titanium,1103,316,316,#3E3C39,#3E3C39,,,,,,,#3E3C39,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Pink,13,13,9,#FC97AC,#F6A9BB,,,,,,,#FC97AC,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Purple,22,22,104,#81007B,#671F81,,,,,,,#81007B,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Red,4,4,21,#C91A09,#B40000,#DD1A21,31.2410,58.7026,12.962,8.5612,Rebrickable,#C91A09,Rebrickable,Closer to LEGO 2016 by RGB
+Reddish Brown,70,70,192,#582A12,#5F3109,#692E14,17.5784,15.1658,7.8133,7.6501,Rebrickable,#5F3109,LDraw,Closer to LEGO 2016 by RGB
+Reddish Orange,1136,402,402,#CA4C0B,#CA4C0B,,,,,,,#CA4C0B,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Royal Blue,89,89,195,#4C61DB,#1C58A7,,,,,,,#4C61DB,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Rust,216,216,216,#B31004,#872B17,,,,,,,#B31004,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Salmon,12,12,101,#F2705E,#F06D61,,,,,,,#F2705E,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Sand Blue,379,379,135,#6074A1,#70819A,#678297,18.5742,9.5394,4.3113,15.6206,LDraw,#70819A,LDraw,Closer to LEGO 2016 by RGB
+Sand Green,378,378,151,#A0BCAC,#708E7C,#6F947A,80.6288,6.4031,5.5317,17.4554,LDraw,#708E7C,LDraw,Closer to LEGO 2016 by RGB
+Sand Purple,373,373,136,#845E84,#75657D,,,,,,,#845E84,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Sand Red,335,335,153,#D67572,#88605E,,,,,,,#D67572,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Sky Blue,232,232,232,#7DBFDD,#77C9D8,,,,,,,#7DBFDD,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Tan,19,19,5,#E4CD9E,#D7BA8C,#DDC48E,19.6469,11.8322,5.1967,5.1078,Rebrickable,#D7BA8C,LDraw,Closer to LEGO 2016 by RGB
+Trans-Black,1095,10375,375,#635F52,#212121,,,,,,,#635F52,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Bright Green,35,35,311,#D9E4A7,#56E646,,,,,,,#D9E4A7,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Brown,40,40,111,#635F52,#635F52,,,,,,,#635F52,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Clear,47,47,40,#FCFCFC,#FCFCFC,,,,,,,#FCFCFC,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Dark Blue,33,33,43,#0020A0,#0020A0,,,,,,,#0020A0,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Dark Pink,45,37,113,#DF6695,#DF6695,,,,,,,#DF6695,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Green,34,34,48,#84B68D,#237841,,,,,,,#84B68D,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Light Blue,41,43,42,#AEEFEC,#AEE9EF,,,,,,,#AEEFEC,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Medium Blue,143,41,143,#CFE2F7,#559AB7,,,,,,,#CFE2F7,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Neon Green,42,42,49,#F8F184,#C0FF00,,,,,,,#F8F184,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Neon Orange,57,38,47,#FF800D,#FF800D,,,,,,,#FF800D,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Neon Yellow,54,54,157,#DAB000,#DAB000,,,,,,,#DAB000,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Orange,182,57,182,#F08F1C,#F08F1C,,,,,,,#F08F1C,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Purple,52,52,126,#A5A5CB,#A5A5CB,,,,,,,#A5A5CB,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Red,36,36,41,#C91A09,#C91A09,,,,,,,#C91A09,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Trans-Yellow,46,46,44,#F5CD2F,#F5CD2F,,,,,,,#F5CD2F,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Umber Brown,1138,423,423,#5E3F33,#543F33,,,,,,,#5E3F33,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Very Light Bluish Gray,151,151,208,#E6E3E0,#C8C8C8,,,,,,,#E6E3E0,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Very Light Gray,503,503,103,#E6E3DA,#BCB4A5,,,,,,,#E6E3DA,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Very Light Orange,68,68,36,#F3CF9B,#FDC383,,,,,,,#F3CF9B,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Vibrant Yellow,1062,368,368,#EBD800,#EDFF21,,,,,,,#EBD800,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Violet,110,110,110,#4354A3,#26469A,,,,,,,#4354A3,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Warm Pink,1146,430,430,#F6B7BF,#F79B9B,,,,,,,#F6B7BF,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Warm Tan,1089,371,371,#CCA373,#CCA373,,,,,,,#CCA373,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+Warm Yellowish Orange,1091,225,225,#FFCB78,#FAA964,,,,,,,#FFCB78,Rebrickable,"Current swatch fallback, no matched LEGO 2016 reference"
+White,15,15,1,#FFFFFF,#F4F4F4,#F4F4F4,19.0526,0.0000,0.0,3.8102,LDraw,#F4F4F4,LDraw,Closer to LEGO 2016 by RGB
+Yellow,14,14,24,#F2CD37,#FAC80A,#FFCD03,53.6004,9.9499,2.7438,12.2821,LDraw,#FAC80A,LDraw,Closer to LEGO 2016 by RGB
+Yellowish Green,158,326,326,#DFEEA5,#E2F99A,#CCE197,26.9444,32.6956,12.5204,5.5891,Rebrickable,#DFEEA5,Rebrickable,Closer to LEGO 2016 by RGB

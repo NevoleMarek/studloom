@@ -1,0 +1,41 @@
+{
+  "name": "studloom",
+  "private": true,
+  "license": "0BSD",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "setup": "sh scripts/setup.sh",
+    "dev": "bun --env-file=.env run --parallel --filter './apps/*' dev",
+    "up": "GIT_SHA=${GIT_SHA-$(git rev-parse HEAD)} docker compose up --build",
+    "down": "docker compose down",
+    "generate": "bun run --filter @lego-art/web routes",
+    "fix": "bun lint --no-script --no-inline-config --fix && bun fmt --no-script && bun run --cwd apps/web lint:editor --fix && bun run --cwd apps/web format:editor --write",
+    "lint": "bun run --parallel --no-exit-on-error lint-format lint-code",
+    "lint-format": "bun fmt --no-script --check && bun run --cwd apps/web format:editor --check",
+    "lint-code": "bun lint --no-script --no-inline-config --max-warnings=0 && bun run --cwd apps/web lint:editor",
+    "typecheck": "bun check --no-script",
+    "build": "bun run --filter '*' build",
+    "test": "bun run --parallel --no-exit-on-error test-bun test-web",
+    "test-changed": "scripts/test-changed.sh",
+    "e2e": "bunx --bun playwright install chromium && bun run build && bun --env-file=.env x --bun playwright test",
+    "check": "bun run --parallel --no-exit-on-error lint-format lint-code typecheck build test-changed",
+    "test-bun": "bun test --parallel",
+    "test-web": "bun run --filter @lego-art/web test",
+    "benchmark": "bun run --cwd apps/api benchmark-generation --entries-json scripts/benchmark-palette.json --size 32 --runs 5 --expect-signature e55a13e468304b0de03982353afa08a0dbee74966bebe0864aab9798802ea850"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@shadcn/lint": "0.2.5",
+    "@types/bun": "1.4.5",
+    "lefthook": "2.2.2",
+    "pdf-lib": "1.17.1"
+  },
+  "engines": {
+    "bun": "1.4.5-canary.20261120.1"
+  },
+  "packageManager": "bun@1.4.5-canary.20261120.1"
+}

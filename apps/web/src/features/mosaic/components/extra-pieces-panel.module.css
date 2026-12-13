@@ -1,0 +1,103 @@
+.panel,
+.dialog {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.panel {
+  align-self: start;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid oklch(var(--gray-4));
+  border-radius: 12px;
+  background: oklch(var(--gray-1));
+}
+.panel h2,
+.dialog h2 {
+  font-size: 18px;
+  font-weight: 650;
+}
+.panel > p {
+  margin-top: -8px;
+}
+.header,
+.controls,
+.quantity,
+.piece,
+.result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header,
+.result,
+.controls {
+  justify-content: space-between;
+}
+.controls {
+  flex-wrap: wrap;
+}
+.quantity input {
+  width: 6rem;
+}
+.quantity,
+.piece {
+  font-size: 14px;
+}
+.piece {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.preview {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  padding: 4px;
+  background: oklch(var(--gray-2));
+  border-radius: 4px;
+}
+.preview > span {
+  display: block;
+  position: relative;
+}
+.results:empty {
+  display: none;
+}
+.result {
+  width: 100%;
+  padding: 8px 4px;
+}
+.result {
+  min-height: 44px;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .result:enabled:hover {
+    background: oklch(var(--gray-2));
+  }
+}
+.result:enabled:active {
+  background: oklch(var(--gray-3));
+}
+.result:focus-visible {
+  outline-offset: -2px;
+}
+.result > span:last-child {
+  font-size: 20px;
+}
+.extras > li {
+  display: grid;
+  gap: 8px;
+  padding-block: 12px;
+}
+.extras > li,
+.results > li + li {
+  border-top: 1px solid oklch(var(--gray-4));
+}
+.resultArea {
+  block-size: clamp(8rem, 40dvh, 24rem);
+  overflow-y: auto;
+}

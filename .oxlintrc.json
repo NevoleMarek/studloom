@@ -1,0 +1,504 @@
+{
+  "jsPlugins": ["@shadcn/lint"],
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "react",
+    "react-perf",
+    "jsx-a11y",
+    "promise",
+    "node"
+  ],
+  // Every category but nursery.
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error",
+    "style": "error",
+    "restriction": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "settings": {
+    "shadcn": {
+      "ui": "@/components/ui",
+      "note": "See apps/web/design-system.md."
+    }
+  },
+  "rules": {
+    // Contradicts import/no-default-export, as does import/prefer-default-export.
+    "import/no-named-export": "off",
+    "import/prefer-default-export": "off",
+    // Allows one style; the code writes `import type` for type-only imports, inline `type` in mixed.
+    "import/consistent-type-specifier-style": "off",
+    // Contradicts promise/prefer-await-to-then.
+    "oxc/no-async-await": "off",
+    // Contradicts typescript/prefer-optional-chain.
+    "oxc/no-optional-chaining": "off",
+    // Contradicts prefer-object-spread.
+    "oxc/no-rest-spread-properties": "off",
+    // Contradicts unicorn/prefer-ternary.
+    "no-ternary": "off",
+    // typescript/promise-function-async makes Promise-returning functions async without await.
+    "require-await": "off",
+    "typescript/require-await": "off",
+    // Contradicts no-undef-init and unicorn/no-useless-undefined.
+    "init-declarations": "off",
+    // bun fmt lowercases hex digits.
+    "unicorn/number-literal-case": "off",
+    // Separate declarations read better.
+    "one-var": "off",
+    // Key order is the order of JSON and log fields.
+    "sort-keys": "off",
+    // undefined is an absent optional value, null is JSON's and React's empty value.
+    "no-undefined": "off",
+    "unicorn/no-null": "off",
+    // HTTP statuses, schema bounds and test data are named by their call.
+    "no-magic-numbers": "off",
+    // Hono's and React's types are mutable.
+    "typescript/prefer-readonly-parameter-types": "off",
+    // Hono's RPC types and components are inferred.
+    "typescript/explicit-function-return-type": "off",
+    "typescript/explicit-module-boundary-types": "off",
+    // An export stays at its declaration.
+    "import/group-exports": "off",
+    "import/exports-last": "off",
+    // No translations.
+    "react/jsx-no-literals": "off",
+    // Components pass their props on to the element.
+    "react/jsx-props-no-spreading": "off",
+    // Every inline handler would need useCallback.
+    "react-perf/jsx-no-new-function-as-prop": "off",
+    "react-perf/jsx-no-new-object-as-prop": "off",
+    "sort-imports": [
+      "error",
+      {
+        "ignoreDeclarationSort": true
+      }
+    ],
+    "func-style": [
+      "error",
+      "declaration",
+      {
+        "allowArrowFunctions": true
+      }
+    ],
+    "no-use-before-define": [
+      "error",
+      {
+        "functions": false,
+        "variables": false
+      }
+    ],
+    "no-empty-function": [
+      "error",
+      {
+        "allow": ["arrowFunctions"]
+      }
+    ],
+    "no-void": [
+      "error",
+      {
+        "allowAsStatement": true
+      }
+    ],
+    "id-length": [
+      "error",
+      {
+        "checkGeneric": false
+      }
+    ],
+    "react/jsx-filename-extension": [
+      "error",
+      {
+        "extensions": [".tsx"]
+      }
+    ],
+    "react/jsx-max-depth": [
+      "error",
+      {
+        "max": 3
+      }
+    ],
+    // The JSX transform imports React.
+    "react/react-in-jsx-scope": "off",
+    "react/forbid-elements": [
+      "error",
+      {
+        "forbid": [
+          {
+            "element": "button",
+            "message": "Use Button from @/components/ui/button."
+          },
+          {
+            "element": "input",
+            "message": "Use Input from @/components/ui/input."
+          },
+          {
+            "element": "a",
+            "message": "Use TextLink from @/components/ui/text-link."
+          }
+        ]
+      }
+    ],
+    // A page places a component with className, which shadcn/no-restyle checks.
+    "react/forbid-component-props": [
+      "error",
+      {
+        "forbid": ["style"]
+      }
+    ],
+    "unicorn/filename-case": [
+      "error",
+      {
+        "case": "kebabCase"
+      }
+    ],
+    "max-lines": [
+      "error",
+      {
+        "max": 500
+      }
+    ],
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css"]
+      }
+    ],
+    "shadcn/no-restyle": [
+      "error",
+      {
+        "allow": ["layout"],
+        "deny": ["h-*", "min-h-*", "max-h-*", "size-*"],
+        "message": {
+          "layout": "\"{{className}}\" is not allowed on <{{component}}>: <{{component}}> owns its height. Use a size, or add one to the component in components/ui."
+        }
+      }
+    ],
+    "shadcn/no-raw-colors": [
+      "error",
+      {
+        "allow": [],
+        "deny": ["*-white", "*-black"]
+      }
+    ],
+    "shadcn/no-arbitrary-values": "error",
+    "shadcn/no-inline-styles": "error",
+    "shadcn/no-unknown-classes": "error",
+    "shadcn/require-static-classes": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.config.ts", "apps/api/src/index.ts"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["apps/web/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@api/**", "@lego-art/api"],
+                "allowTypeImports": true,
+                "message": "The web app uses the API only as types (import type)."
+              },
+              {
+                "group": ["@/features/*/**"],
+                "message": "Import a feature through its index, @/features/<name>."
+              },
+              {
+                "group": ["*.css", "**/*.css"],
+                "message": "Only the entry files (main.tsx and the gallery's main.tsx) import CSS, and only src/index.css; style with the components in components/ui."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/components/ui/**", "apps/web/src/lib/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@api/**", "@lego-art/api"],
+                "allowTypeImports": true,
+                "message": "The web app uses the API only as types (import type)."
+              },
+              {
+                "group": ["@/features", "@/features/**", "@/app/**"],
+                "message": "components/ui and lib must not import features or the app."
+              },
+              {
+                "group": ["*.css", "**/*.css"],
+                "message": "Only the entry files (main.tsx and the gallery's main.tsx) import CSS, and only src/index.css; style with the components in components/ui."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/features/**"],
+      "rules": {
+        "import/no-relative-parent-imports": "off",
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@api/**", "@lego-art/api"],
+                "allowTypeImports": true,
+                "message": "The web app uses the API only as types (import type)."
+              },
+              {
+                "group": ["@/app/**", "@/features/*/**"],
+                "message": "A feature imports no app file, its own files relatively and other features through their index."
+              },
+              {
+                "group": ["../**", "!../api/**", "!../components/**", "!../hooks/**"],
+                "message": "A relative import must stay inside the feature."
+              },
+              {
+                "group": ["*.css", "**/*.css"],
+                "message": "Only the entry files (main.tsx and the gallery's main.tsx) import CSS, and only src/index.css; style with the components in components/ui."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/api/src/app/**", "apps/api/src/domains/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@api/domains/**", "@api/main"],
+                "message": "app/ imports no domain; a domain imports its own files with ./ and no other domain."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@api/**", "@/**", "@lego-art/*"],
+                "message": "packages/shared imports no app."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // Bun's test API is Jest's.
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "plugins": ["jest"],
+      "rules": {}
+    },
+    {
+      // Requests whose order matters await in loops; expect.any() is typed any.
+      "files": ["apps/api/**/*.test.ts"],
+      "rules": {
+        "no-await-in-loop": "off",
+        "typescript/no-unsafe-argument": "off",
+        "typescript/no-unsafe-assignment": "off"
+      }
+    },
+    {
+      "files": ["apps/web/src/components/ui/**"],
+      "rules": {
+        "react/forbid-elements": "off"
+      }
+    },
+    {
+      // Passes `type` through, `button` by default.
+      "files": ["apps/web/src/components/ui/button.tsx"],
+      "rules": {
+        "react/button-has-type": "off"
+      }
+    },
+    {
+      // Exports createLink's result.
+      "files": ["apps/web/src/components/ui/text-link.tsx"],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    },
+    {
+      // ListItem and Heading stay with their parent.
+      "files": ["apps/web/src/components/ui/list.tsx", "apps/web/src/components/ui/text.tsx"],
+      "rules": {
+        "react/no-multi-comp": "off"
+      }
+    },
+    {
+      // Renders every component, with its panels beside it.
+      "files": ["apps/web/src/components/ui/gallery/gallery.tsx"],
+      "rules": {
+        "import/max-dependencies": "off",
+        "max-lines-per-function": "off",
+        "react/jsx-max-depth": "off",
+        "react/no-multi-comp": "off"
+      }
+    },
+    {
+      // Route files export Route.
+      "files": ["apps/web/src/app/routes/**"],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    },
+    {
+      // The one config module and the Vite and Playwright configs read the environment.
+      "files": ["apps/api/src/app/config.ts", "apps/web/vite.config.ts", "playwright.config.ts"],
+      "rules": {
+        "node/no-process-env": "off"
+      }
+    },
+    {
+      // Vite resolves font directories from the installed packages on the host filesystem.
+      "files": ["apps/web/vite.config.ts"],
+      "rules": {
+        "import/no-nodejs-modules": ["error", { "allow": ["node:module", "node:path"] }]
+      }
+    },
+    {
+      // A Bun server; Hono's context is c and its next is not a callback.
+      "files": ["apps/api/**"],
+      "rules": {
+        "import/no-nodejs-modules": "off",
+        "id-length": [
+          "error",
+          {
+            "checkGeneric": false,
+            "exceptions": ["c"]
+          }
+        ],
+        "node/callback-return": ["error", ["callback", "cb"]]
+      }
+    },
+    {
+      // The public mosaic JSON contract specifies these abbreviated placement and cell fields.
+      "files": [
+        "packages/shared/src/mosaic.ts",
+        "packages/shared/src/mosaic.test.ts",
+        "apps/api/src/main.test.ts",
+        "apps/api/src/domains/bricklink/service.test.ts",
+        "apps/api/src/domains/mosaics/demo.ts",
+        "apps/api/src/domains/mosaics/restore.ts",
+        "apps/api/src/domains/generation/*.ts"
+      ],
+      "rules": {
+        "id-length": ["error", { "checkGeneric": false, "exceptions": ["p", "c", "x", "y", "z"] }]
+      }
+    },
+    {
+      // The offline CLI reads files, creates temporary directories and parses command-line flags.
+      "files": ["apps/pipeline/**/*.ts"],
+      "rules": { "import/no-nodejs-modules": "off" }
+    },
+    {
+      // These Bun CLI entry points finish their asynchronous operations before process exit.
+      "files": [
+        "apps/api/src/domains/bricklink/build-mappings.ts",
+        "apps/api/src/domains/ingest/*-cli.ts",
+        "apps/api/scripts/benchmark-generation.ts"
+      ],
+      "rules": { "node/no-top-level-await": "off" }
+    },
+    {
+      // Independent timing samples run sequentially to avoid contention within the benchmark.
+      "files": ["apps/api/scripts/benchmark-generation.ts"],
+      "rules": { "no-await-in-loop": "off" }
+    },
+    {
+      // DuckDB exposes synchronous close and disconnect for deterministic resource cleanup.
+      "files": ["apps/pipeline/parquet.ts"],
+      "rules": { "node/no-sync": "off" }
+    },
+    {
+      // request-event.ts writes the log lines to the console.
+      "files": ["apps/api/src/app/request-event.ts"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      // Renaming an error class changes the logged class name.
+      "files": ["apps/api/src/app/errors.ts", "apps/api/src/domains/*/errors.ts"],
+      "rules": {
+        "unicorn/custom-error-definition": "off"
+      }
+    },
+    {
+      "files": ["apps/web/src/main.tsx"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@api/**", "@lego-art/api"],
+                "allowTypeImports": true,
+                "message": "The web app uses the API only as types (import type)."
+              },
+              {
+                "group": ["@/features/*/**"],
+                "message": "Import a feature through its index, @/features/<name>."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/components/ui/gallery/main.tsx"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@api/**", "@lego-art/api"],
+                "allowTypeImports": true,
+                "message": "The web app uses the API only as types (import type)."
+              },
+              {
+                "group": ["@/features", "@/features/**", "@/app/**"],
+                "message": "components/ui and lib must not import features or the app."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/routeTree.gen.ts",
+    "apps/web/src/features/mosaic/**",
+    "apps/web/scripts/benchmark-build-guide.mjs"
+  ]
+}

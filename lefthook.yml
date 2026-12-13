@@ -1,0 +1,22 @@
+glob_matcher: doublestar
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: format
+      glob: "**/*.{js,jsx,ts,tsx,json,css,html,md,yml,yaml}"
+      run: bun fmt --no-script --check {push_files}
+      fail_text: run bun run fix and commit
+    - name: lint
+      glob: "**/*.{js,jsx,ts,tsx}"
+      run: bun lint --no-script --no-inline-config --max-warnings=0 {push_files}
+      fail_text: run bun run fix, fix what is left and commit
+    - name: mosaic-format
+      glob: "{apps/web/src/features/mosaic/**,apps/web/scripts/benchmark-build-guide.mjs}"
+      run: bun run --cwd apps/web format:editor --check
+    - name: mosaic-lint
+      glob: "{apps/web/src/features/mosaic/**,apps/web/scripts/benchmark-build-guide.mjs}"
+      run: bun run --cwd apps/web lint:editor
+    - name: typecheck
+      glob: "**/*.{ts,tsx}"
+      run: bun run typecheck

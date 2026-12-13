@@ -1,0 +1,9 @@
+services:
+  app:
+    volumes:
+      - type: bind
+        source: ${LEGO_ART_CATALOG_DB:?Set LEGO_ART_CATALOG_DB to an existing SQLite file}
+        target: /catalog/catalog.sqlite
+        read_only: true
+        bind:
+          create_host_path: false

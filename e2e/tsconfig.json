@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.base.json",
+  // page.evaluate callbacks run in the browser
+  "compilerOptions": { "lib": ["ES2023", "DOM"] },
+  "include": [".", "../*.ts"]
+}

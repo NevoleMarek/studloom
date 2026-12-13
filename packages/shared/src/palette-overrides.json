@@ -1,0 +1,134 @@
+{
+  "2": {
+    "importedRgb": "237841",
+    "effectiveRgb": "00852B",
+    "ldrawCode": 2,
+    "rule": "2016-rgb"
+  },
+  "14": {
+    "importedRgb": "F2CD37",
+    "effectiveRgb": "FAC80A",
+    "ldrawCode": 14,
+    "rule": "2016-rgb"
+  },
+  "15": {
+    "importedRgb": "FFFFFF",
+    "effectiveRgb": "F4F4F4",
+    "ldrawCode": 15,
+    "rule": "2016-rgb"
+  },
+  "19": {
+    "importedRgb": "E4CD9E",
+    "effectiveRgb": "D7BA8C",
+    "ldrawCode": 19,
+    "rule": "2016-rgb"
+  },
+  "26": {
+    "importedRgb": "923978",
+    "effectiveRgb": "901F76",
+    "ldrawCode": 26,
+    "rule": "2016-rgb"
+  },
+  "27": {
+    "importedRgb": "BBE90B",
+    "effectiveRgb": "A5CA18",
+    "ldrawCode": 27,
+    "rule": "2016-rgb"
+  },
+  "28": {
+    "importedRgb": "958A73",
+    "effectiveRgb": "897D62",
+    "ldrawCode": 28,
+    "rule": "2016-rgb"
+  },
+  "29": {
+    "importedRgb": "E4ADC8",
+    "effectiveRgb": "FF9ECD",
+    "ldrawCode": 29,
+    "rule": "2016-rgb"
+  },
+  "30": {
+    "importedRgb": "AC78BA",
+    "effectiveRgb": "A06EB9",
+    "ldrawCode": 30,
+    "rule": "2016-rgb"
+  },
+  "31": {
+    "importedRgb": "E1D5ED",
+    "effectiveRgb": "CDA4DE",
+    "ldrawCode": 31,
+    "rule": "2016-rgb"
+  },
+  "70": {
+    "importedRgb": "582A12",
+    "effectiveRgb": "5F3109",
+    "ldrawCode": 70,
+    "rule": "2016-rgb"
+  },
+  "72": {
+    "importedRgb": "6C6E68",
+    "effectiveRgb": "646464",
+    "ldrawCode": 72,
+    "rule": "2016-rgb"
+  },
+  "78": {
+    "importedRgb": "F6D7B3",
+    "effectiveRgb": "FFC995",
+    "ldrawCode": 78,
+    "rule": "2016-rgb"
+  },
+  "191": {
+    "importedRgb": "F8BB3D",
+    "effectiveRgb": "FCAC00",
+    "ldrawCode": 191,
+    "rule": "2016-rgb"
+  },
+  "226": {
+    "importedRgb": "FFF03A",
+    "effectiveRgb": "FFEC6C",
+    "ldrawCode": 226,
+    "rule": "2016-rgb"
+  },
+  "288": {
+    "importedRgb": "184632",
+    "effectiveRgb": "00451A",
+    "ldrawCode": 288,
+    "rule": "2016-rgb"
+  },
+  "323": {
+    "importedRgb": "ADC3C0",
+    "effectiveRgb": "D3F2EA",
+    "ldrawCode": 323,
+    "rule": "2016-rgb"
+  },
+  "326": {
+    "importedRgb": "9B9A5A",
+    "effectiveRgb": "77774E",
+    "ldrawCode": 330,
+    "rule": "2016-rgb"
+  },
+  "378": {
+    "importedRgb": "A0BCAC",
+    "effectiveRgb": "708E7C",
+    "ldrawCode": 378,
+    "rule": "2016-rgb"
+  },
+  "379": {
+    "importedRgb": "6074A1",
+    "effectiveRgb": "70819A",
+    "ldrawCode": 379,
+    "rule": "2016-rgb"
+  },
+  "484": {
+    "importedRgb": "A95500",
+    "effectiveRgb": "91501C",
+    "ldrawCode": 484,
+    "rule": "2016-rgb"
+  },
+  "1050": {
+    "importedRgb": "FF698F",
+    "effectiveRgb": "FF6D77",
+    "ldrawCode": 353,
+    "rule": "coral-scan"
+  }
+}

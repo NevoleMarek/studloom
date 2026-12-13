@@ -1,0 +1,42 @@
+.DS_Store
+.env*
+*.pem
+!.env.example
+node_modules/
+apps/*/dist/
+.tanstack/
+test-results/
+playwright-report/
+dist/
+build/
+*.tsbuildinfo
+coverage/
+.nyc_output/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.idea/
+*.swp
+*.swo
+*.log
+
+# Build artifacts retained by checkouts that previously used Next.js.
+apps/web/.next/
+apps/web/next-env.d.ts
+out/
+
+# Local bulk downloads and pipeline caches. Keep audited data under apps/pipeline/data.
+/pipeline-data/
+/catalog-snapshot/
+catalog.sqlite
+catalog.sqlite-shm
+catalog.sqlite-wal
+catalog.coverage.json
+
+# Native full catalog downloads and active snapshot.
+.local-catalog/

@@ -1,0 +1,1639 @@
+{
+  "method": "Curated exact catalog items checked against the existing explicit RB/LDraw regular-part registry, BrickLink item number, stud and packing dimensions, part kind, and mold notes. These are individual reviewed identities, never a general equal-number fallback. BrickLink groups some underside variants under a single purchase ID. Round, corner, wedge, jumper and sloped profiles were individually checked on 2026-11-17 against official catalog Item Nos., dimensions and mold distinctions; catalog axes may differ from attachment-envelope orientation.",
+  "parts": {
+    "11212": {
+      "bricklink_ids": [
+        "11212"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        2.4,
+        2.4,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        3,
+        3
+      ],
+      "dimensions_studs": [
+        3,
+        3
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "11212.dat",
+      "mold_review": "Catalog standard rectangular part; no distinct incompatible mold described in its notes.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=11212"
+    },
+    "11477": {
+      "bricklink_ids": [
+        "11477"
+      ],
+      "bricklink_name": "Slope, Curved 2 x 1 x 2/3",
+      "bricklink_packing_dimensions_cm": [
+        1.7,
+        0.8,
+        0.5
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        1,
+        0.67
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        2
+      ],
+      "height_ldu": 16,
+      "ldraw_part_id": "11477.dat",
+      "mold_review": "Catalog groups minor underside variants under this curved slope ID.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=11477"
+    },
+    "14719": {
+      "bricklink_ids": [
+        "14719"
+      ],
+      "bricklink_name": "Tile 2 x 2 Corner",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "14719.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=14719"
+    },
+    "14769": {
+      "bricklink_ids": [
+        "14769"
+      ],
+      "bricklink_name": "Tile, Round 2 x 2 with Bottom Stud Holder",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "14769.dat",
+      "mold_review": "Preserve the round bottom stud holder identity; cross underside 4150 remains separate.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=14769"
+    },
+    "15068": {
+      "bricklink_ids": [
+        "15068"
+      ],
+      "bricklink_name": "Slope, Curved 2 x 2 x 2/3",
+      "bricklink_packing_dimensions_cm": [
+        1.7,
+        1.6,
+        0.5
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2,
+        0.67
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 16,
+      "ldraw_part_id": "15068.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=15068"
+    },
+    "15535": {
+      "bricklink_ids": [
+        "15535"
+      ],
+      "bricklink_name": "Tile, Round 2 x 2 with Hole",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "15535.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=15535"
+    },
+    "15573": {
+      "bricklink_ids": [
+        "15573"
+      ],
+      "bricklink_name": "Plate, Modified 1 x 2 with 1 Stud with Groove and Bottom Stud Holder (Jumper)",
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        1.6,
+        0.5
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        1
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "15573.dat",
+      "mold_review": "Preserve the bottom stud holder jumper; older 3794a and 3794b remain separate.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=15573"
+    },
+    "1751": {
+      "bricklink_ids": [
+        "1751"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        3.2,
+        3.2,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        4,
+        4
+      ],
+      "dimensions_studs": [
+        4,
+        4
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "1751.dat",
+      "mold_review": "Catalog standard rectangular part; no distinct incompatible mold described in its notes.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=1751"
+    },
+    "2357": {
+      "bricklink_ids": [
+        "2357"
+      ],
+      "bricklink_name": "Brick 2 x 2 Corner",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "2357.dat",
+      "mold_review": "Catalog groups multiple underside pin variants under this corner brick ID.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2357"
+    },
+    "2420": {
+      "bricklink_ids": [
+        "2420"
+      ],
+      "bricklink_name": "Plate 2 x 2 Corner",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "2420.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2420"
+    },
+    "2431": {
+      "bricklink_ids": [
+        "2431"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        3.2,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        4
+      ],
+      "dimensions_studs": [
+        1,
+        4
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "2431.dat",
+      "mold_review": "Catalog groups multiple variants under this standard tile ID.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2431"
+    },
+    "2445": {
+      "bricklink_ids": [
+        "2445"
+      ],
+      "bricklink_name": "Plate 2 x 12",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        12
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "2445.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2445"
+    },
+    "2450": {
+      "bricklink_ids": [
+        "2450"
+      ],
+      "bricklink_name": "Wedge, Plate 3 x 3 Cut Corner",
+      "bricklink_packing_dimensions_cm": [
+        2.4,
+        2.4,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        3,
+        3
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        3,
+        3
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "2450.dat",
+      "mold_review": "Catalog groups underside reinforcement variants under this cut-corner plate ID.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2450"
+    },
+    "2456": {
+      "bricklink_ids": [
+        "2456"
+      ],
+      "bricklink_name": "Brick 2 x 6",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        6
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "2456.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2456"
+    },
+    "26601": {
+      "bricklink_ids": [
+        "26601"
+      ],
+      "bricklink_name": "Wedge, Plate 2 x 2 Cut Corner",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "26601.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=26601"
+    },
+    "26603": {
+      "bricklink_ids": [
+        "26603"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        2.4,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        3
+      ],
+      "dimensions_studs": [
+        2,
+        3
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "26603.dat",
+      "mold_review": "Catalog confirms underside groove.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=26603"
+    },
+    "3001": {
+      "bricklink_ids": [
+        "3001"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        3.2,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        4,
+        1
+      ],
+      "dimensions_studs": [
+        2,
+        4
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3001.dat",
+      "mold_review": "Catalog groups ordinary variants but distinguishes tubeless, slotted and special versions.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3001"
+    },
+    "3002": {
+      "bricklink_ids": [
+        "3002"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        2.4,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        3,
+        1
+      ],
+      "dimensions_studs": [
+        2,
+        3
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3002.dat",
+      "mold_review": "RB 3002a and BL 3002old separately identify the no-cross-support mold; standard RB 3002 maps to standard BL 3002. The selected LDraw model verifies the placement envelope, not this underside detail.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3002"
+    },
+    "3003": {
+      "bricklink_ids": [
+        "3003"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2,
+        1
+      ],
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3003.dat",
+      "mold_review": "Catalog explicitly groups modern opaque supported and transparent unsupported interior molds.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3003"
+    },
+    "3004": {
+      "bricklink_ids": [
+        "3004"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        1.6,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        2,
+        1
+      ],
+      "dimensions_studs": [
+        1,
+        2
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3004.dat",
+      "mold_review": "Catalog groups several underside support and tube variants under this standard brick ID.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3004"
+    },
+    "3005": {
+      "bricklink_ids": [
+        "3005"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        0.8,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        1,
+        1
+      ],
+      "dimensions_studs": [
+        1,
+        1
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3005.dat",
+      "mold_review": "Catalog standard rectangular part; no distinct incompatible mold described in its notes.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3005"
+    },
+    "3006": {
+      "bricklink_ids": [
+        "3006"
+      ],
+      "bricklink_name": "Brick 2 x 10",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        10
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3006.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3006"
+    },
+    "3007": {
+      "bricklink_ids": [
+        "3007"
+      ],
+      "bricklink_name": "Brick 2 x 8",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        8
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3007.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3007"
+    },
+    "3008": {
+      "bricklink_ids": [
+        "3008"
+      ],
+      "bricklink_name": "Brick 1 x 8",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        8
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3008.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3008"
+    },
+    "3009": {
+      "bricklink_ids": [
+        "3009"
+      ],
+      "bricklink_name": "Brick 1 x 6",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        6
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3009.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3009"
+    },
+    "3010": {
+      "bricklink_ids": [
+        "3010"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        3.2,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        4,
+        1
+      ],
+      "dimensions_studs": [
+        1,
+        4
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3010.dat",
+      "mold_review": "Catalog groups four underside variants, including different cross-beam depths.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3010"
+    },
+    "3020": {
+      "bricklink_ids": [
+        "3020"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        3.2,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        4
+      ],
+      "dimensions_studs": [
+        2,
+        4
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3020.dat",
+      "mold_review": "Catalog notes incorrect molded number 30200 on some versions; standard plate has no Technic holes.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3020"
+    },
+    "3021": {
+      "bricklink_ids": [
+        "3021"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        2.4,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        3
+      ],
+      "dimensions_studs": [
+        2,
+        3
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3021.dat",
+      "mold_review": "Catalog standard rectangular part; no distinct incompatible mold described in its notes.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3021"
+    },
+    "3022": {
+      "bricklink_ids": [
+        "3022"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3022.dat",
+      "mold_review": "Catalog standard rectangular part; no distinct incompatible mold described in its notes.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3022"
+    },
+    "3023": {
+      "bricklink_ids": [
+        "3023"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        1.6,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        2
+      ],
+      "dimensions_studs": [
+        1,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3023.dat",
+      "mold_review": "Catalog separates old flat-pin and no-pin molds; this ID is the standard underside-pin plate.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3023"
+    },
+    "3024": {
+      "bricklink_ids": [
+        "3024"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        0.8,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        1
+      ],
+      "dimensions_studs": [
+        1,
+        1
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3024.dat",
+      "mold_review": "Catalog standard rectangular part; no distinct incompatible mold described in its notes.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3024"
+    },
+    "3031": {
+      "bricklink_ids": [
+        "3031"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        3.2,
+        3.2,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        4,
+        4
+      ],
+      "dimensions_studs": [
+        4,
+        4
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3031.dat",
+      "mold_review": "Catalog standard rectangular part; no distinct incompatible mold described in its notes.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3031"
+    },
+    "3034": {
+      "bricklink_ids": [
+        "3034"
+      ],
+      "bricklink_name": "Plate 2 x 8",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        8
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3034.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3034"
+    },
+    "3037": {
+      "bricklink_ids": [
+        "3037"
+      ],
+      "bricklink_name": "Slope 45 2 x 4",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        3.2,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        4,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        4,
+        2
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3037.dat",
+      "mold_review": "Catalog groups at least three underside variants under this roof slope ID.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3037"
+    },
+    "3038": {
+      "bricklink_ids": [
+        "3038"
+      ],
+      "bricklink_name": "Slope 45 2 x 3",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        2.4,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        3
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        3,
+        2
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3038.dat",
+      "mold_review": "Catalog groups at least three underside variants under this roof slope ID.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3038"
+    },
+    "3039": {
+      "bricklink_ids": [
+        "3039"
+      ],
+      "bricklink_name": "Slope 45 2 x 2",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3039.dat",
+      "mold_review": "Catalog groups underside variants under this roof slope ID.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3039"
+    },
+    "3040a": {
+      "bricklink_ids": [
+        "3040old"
+      ],
+      "bricklink_name": "Slope 45 2 x 1 without Bottom Tube",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        0.8,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        1,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        2
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3040a.dat",
+      "mold_review": "Catalog 3040old explicitly lists alternate number 3040a and no bottom tube; preserve this mold separately from 3040. Official change log records the 3040a to 3040old rename on 2026-05-22.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3040old"
+    },
+    "30503": {
+      "bricklink_ids": [
+        "30503"
+      ],
+      "bricklink_name": "Wedge, Plate 4 x 4 Cut Corner",
+      "bricklink_packing_dimensions_cm": [
+        3.2,
+        3.2,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        4,
+        4
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        4,
+        4
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "30503.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=30503"
+    },
+    "3062a": {
+      "bricklink_ids": [
+        "3062a"
+      ],
+      "bricklink_name": "Brick, Round 1 x 1 - Solid Stud, Bottom Lip",
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        0.8,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        1,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        1
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3062a.dat",
+      "mold_review": "Solid stud and lower lip; separate from the hollow-stud 3062 and lipless 3062old molds. Direct fetch returned a general server error; catalog identity and dimensions verified in indexed official catalog results.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3062a"
+    },
+    "3297": {
+      "bricklink_ids": [
+        "3297"
+      ],
+      "bricklink_name": "Slope 33 3 x 4",
+      "bricklink_packing_dimensions_cm": [
+        2.4,
+        3.2,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        3,
+        4,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        4,
+        3
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3297.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3297"
+    },
+    "3298": {
+      "bricklink_ids": [
+        "3298"
+      ],
+      "bricklink_name": "Slope 33 3 x 2",
+      "bricklink_packing_dimensions_cm": [
+        2.4,
+        1.6,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        3,
+        2,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        3
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3298.dat",
+      "mold_review": "Catalog includes split underside tube and smooth finish variants; do not substitute an unrelated slope identity.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3298"
+    },
+    "33909": {
+      "bricklink_ids": [
+        "33909"
+      ],
+      "bricklink_name": "Tile, Modified 2 x 2 with Studs on Edge",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "33909.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=33909"
+    },
+    "34103": {
+      "bricklink_ids": [
+        "34103"
+      ],
+      "bricklink_name": "Plate, Modified 1 x 3 with 2 Studs (Double Jumper)",
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        2.4,
+        0.5
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        3
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        3,
+        1
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "34103.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=34103"
+    },
+    "3460": {
+      "bricklink_ids": [
+        "3460"
+      ],
+      "bricklink_name": "Plate 1 x 8",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        8
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3460.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3460"
+    },
+    "35787": {
+      "bricklink_ids": [
+        "35787"
+      ],
+      "bricklink_name": "Tile, Modified 2 x 2 Wedge Triangular",
+      "bricklink_packing_dimensions_cm": [
+        2,
+        1.1,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "35787.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=35787"
+    },
+    "3622": {
+      "bricklink_ids": [
+        "3622"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        2.4,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        3,
+        1
+      ],
+      "dimensions_studs": [
+        1,
+        3
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3622.dat",
+      "mold_review": "Catalog groups versions with and without internal cross supports.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3622"
+    },
+    "3623": {
+      "bricklink_ids": [
+        "3623"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        2.4,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        3
+      ],
+      "dimensions_studs": [
+        1,
+        3
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3623.dat",
+      "mold_review": "Catalog standard rectangular part; no distinct incompatible mold described in its notes.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3623"
+    },
+    "3666": {
+      "bricklink_ids": [
+        "3666"
+      ],
+      "bricklink_name": "Plate 1 x 6",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        6
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3666.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3666"
+    },
+    "3710": {
+      "bricklink_ids": [
+        "3710"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        3.2,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        4
+      ],
+      "dimensions_studs": [
+        1,
+        4
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3710.dat",
+      "mold_review": "Catalog groups at least three underside variants.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3710"
+    },
+    "3794a": {
+      "bricklink_ids": [
+        "3794a"
+      ],
+      "bricklink_name": "Plate, Modified 1 x 2 with 1 Stud without Groove (Jumper)",
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        1.6,
+        0.5
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        1
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3794a.dat",
+      "mold_review": "Preserve the ungrooved jumper; grooved 3794b and bottom stud holder 15573 remain separate.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3794a"
+    },
+    "3794b": {
+      "bricklink_ids": [
+        "3794b"
+      ],
+      "bricklink_name": "Plate, Modified 1 x 2 with 1 Stud with Groove (Jumper)",
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        1.6,
+        0.5
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        1
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3794b.dat",
+      "mold_review": "Preserve the grooved jumper; ungrooved 3794a and bottom stud holder 15573 remain separate.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3794b"
+    },
+    "3795": {
+      "bricklink_ids": [
+        "3795"
+      ],
+      "bricklink_name": "Plate 2 x 6",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        6
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3795.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3795"
+    },
+    "3832": {
+      "bricklink_ids": [
+        "3832"
+      ],
+      "bricklink_name": "Plate 2 x 10",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        10
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "3832.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3832"
+    },
+    "4150": {
+      "bricklink_ids": [
+        "4150"
+      ],
+      "bricklink_name": "Tile, Round 2 x 2",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "4150.dat",
+      "mold_review": "Preserve the cross underside identity; round bottom stud holder 14769 is a separate catalog mold.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4150"
+    },
+    "4162": {
+      "bricklink_ids": [
+        "4162"
+      ],
+      "bricklink_name": "Tile 1 x 8",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        8
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "4162.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4162"
+    },
+    "4286": {
+      "bricklink_ids": [
+        "4286"
+      ],
+      "bricklink_name": "Slope 33 3 x 1",
+      "bricklink_packing_dimensions_cm": [
+        2.4,
+        0.8,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        3,
+        1,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        3
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "4286.dat",
+      "mold_review": "Catalog groups underside pin variants under this slope ID.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4286"
+    },
+    "4477": {
+      "bricklink_ids": [
+        "4477"
+      ],
+      "bricklink_name": "Plate 1 x 10",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        10
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "4477.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4477"
+    },
+    "50950": {
+      "bricklink_ids": [
+        "50950"
+      ],
+      "bricklink_name": "Slope, Curved 3 x 1",
+      "bricklink_packing_dimensions_cm": [
+        2.4,
+        0.8,
+        0.96
+      ],
+      "bricklink_stud_dimensions": [
+        3,
+        1,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        3
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "50950.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=50950"
+    },
+    "54200": {
+      "bricklink_ids": [
+        "54200"
+      ],
+      "bricklink_name": "Slope 30 1 x 1 x 2/3",
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        0.8,
+        0.64
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        1,
+        0.67
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        1
+      ],
+      "height_ldu": 15.6,
+      "ldraw_part_id": "54200.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=54200"
+    },
+    "60474": {
+      "bricklink_ids": [
+        "60474"
+      ],
+      "bricklink_name": "Plate, Round 4 x 4 with Hole",
+      "bricklink_packing_dimensions_cm": [
+        3.2,
+        3.2,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        4,
+        4
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        4,
+        4
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "60474.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=60474"
+    },
+    "60479": {
+      "bricklink_ids": [
+        "60479"
+      ],
+      "bricklink_name": "Plate 1 x 12",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        12
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "60479.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=60479"
+    },
+    "6111": {
+      "bricklink_ids": [
+        "6111"
+      ],
+      "bricklink_name": "Brick 1 x 10",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        10
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "6111.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=6111"
+    },
+    "6112": {
+      "bricklink_ids": [
+        "6112"
+      ],
+      "bricklink_name": "Brick 1 x 12",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        12
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "6112.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=6112"
+    },
+    "61678": {
+      "bricklink_ids": [
+        "61678"
+      ],
+      "bricklink_name": "Slope, Curved 4 x 1",
+      "bricklink_packing_dimensions_cm": [
+        3.3,
+        0.8,
+        0.75
+      ],
+      "bricklink_stud_dimensions": [
+        4,
+        1,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        4
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "61678.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=61678"
+    },
+    "63864": {
+      "bricklink_ids": [
+        "63864"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        2.4,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        3
+      ],
+      "dimensions_studs": [
+        1,
+        3
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "63864.dat",
+      "mold_review": "Catalog standard rectangular part; no distinct incompatible mold described in its notes.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=63864"
+    },
+    "6636": {
+      "bricklink_ids": [
+        "6636"
+      ],
+      "bricklink_name": "Tile 1 x 6",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        6
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "6636.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=6636"
+    },
+    "67095": {
+      "bricklink_ids": [
+        "67095"
+      ],
+      "bricklink_name": "Tile, Round 3 x 3",
+      "bricklink_packing_dimensions_cm": [
+        2.4,
+        2.4,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        3,
+        3
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        3,
+        3
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "67095.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=67095"
+    },
+    "69729": {
+      "bricklink_ids": [
+        "69729"
+      ],
+      "bricklink_name": "Tile 2 x 6",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        6
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "69729.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=69729"
+    },
+    "78329": {
+      "bricklink_ids": [
+        "78329"
+      ],
+      "bricklink_name": "Plate 1 x 5",
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        5
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "78329.dat",
+      "mold_review": "Official BrickLink catalog item heading and Item No. individually verified against this exact undecorated Rebrickable design and official LDraw model; alternate numbers are not expanded.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=78329"
+    },
+    "87079": {
+      "bricklink_ids": [
+        "87079"
+      ],
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        3.2,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        4
+      ],
+      "dimensions_studs": [
+        2,
+        4
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "87079.dat",
+      "mold_review": "Catalog standard rectangular part; no distinct incompatible mold described in its notes.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=87079"
+    },
+    "87580": {
+      "bricklink_ids": [
+        "87580"
+      ],
+      "bricklink_name": "Plate, Modified 2 x 2 with Groove and 1 Stud in Center (Jumper)",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        0.5
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "87580.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=87580"
+    },
+    "88930": {
+      "bricklink_ids": [
+        "88930"
+      ],
+      "bricklink_name": "Slope, Curved 2 x 4 x 2/3 with Bottom Tubes",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        3.2,
+        0.64
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        4,
+        0.67
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        4,
+        2
+      ],
+      "height_ldu": 16,
+      "ldraw_part_id": "88930.dat",
+      "mold_review": "Preserve the bottom tubes mold; catalog 61068 without bottom tubes remains separate.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=88930"
+    },
+    "98138": {
+      "bricklink_ids": [
+        "98138"
+      ],
+      "bricklink_name": "Tile, Round 1 x 1",
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        0.8,
+        0.32
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        1
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "98138.dat",
+      "mold_review": "Reviewed catalog item description, dimensions and selected official LDraw model identify this exact undecorated part.",
+      "top_connection": "flat",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=98138"
+    }
+  },
+  "reviewed_at": "2026-11-17"
+}

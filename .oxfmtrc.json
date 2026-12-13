@@ -1,0 +1,9 @@
+{
+  "printWidth": 100,
+  "ignorePatterns": [
+    "**/routeTree.gen.ts",
+    "apps/web/src/features/mosaic/**",
+    "apps/web/scripts/benchmark-build-guide.mjs",
+    "apps/api/src/domains/bricklink/data/**/*.json"
+  ]
+}

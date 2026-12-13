@@ -1,0 +1,80 @@
+import { expect, test } from "bun:test";
+import { buildApp } from "@api/app/build-app";
+import { type LogEvent, addEventFields } from "@api/app/request-event";
+
+const events: LogEvent[] = [];
+const app = buildApp({
+  version: "1.2.3",
+  log: (event) => {
+    events.push(event);
+  },
+})
+  .get("/fields", (c) => {
+    addEventFields(c, { piece_count: 7 });
+    return c.text("ok");
+  })
+  .get("/crash", () => {
+    throw new TypeError("secret detail");
+  });
+
+const eventFor = (requestId: string) => events.find((event) => event.request_id === requestId);
+
+test("a request logs one event with its fields and echoes the given X-Request-ID", async () => {
+  const response = await app.request("/fields", { headers: { "x-request-id": "abc" } });
+
+  expect(response.headers.get("x-request-id")).toBe("abc");
+  expect(events.filter((event) => event.request_id === "abc")).toEqual([
+    {
+      level: "info",
+      event: "request",
+      method: "GET",
+      path: "/fields",
+      status: 200,
+      duration_ms: expect.any(Number),
+      request_id: "abc",
+      piece_count: 7,
+    },
+  ]);
+});
+
+test.each([
+  {},
+  { "x-request-id": "" },
+  { "x-request-id": "x".repeat(129) },
+  { "x-request-id": "a,b" },
+  { "x-request-id": "a b" },
+])("the X-Request-ID in %p is replaced by a generated one", async (headers) => {
+  const response = await app.request("/fields", { headers });
+
+  const requestId = String(response.headers.get("x-request-id"));
+  expect(requestId).toMatch(/^[0-9a-f-]{36}$/u);
+  expect(eventFor(requestId)).toBeDefined();
+});
+
+test("an unexpected error is a bare 500 with the request ID, logged by class, never its message", async () => {
+  const response = await app.request("/crash", { headers: { "x-request-id": "crash" } });
+
+  expect(response.status).toBe(500);
+  expect(response.headers.get("x-request-id")).toBe("crash");
+  expect(await response.json()).toEqual({ detail: "Internal Server Error" });
+  const event = eventFor("crash");
+  expect(event).toMatchObject({ level: "error", status: 500, error: "TypeError" });
+  expect(JSON.stringify(event)).not.toContain("secret");
+});
+
+test.each([
+  ["GET", "/api/nope"],
+  ["DELETE", "/fields"],
+])("%s %s is a JSON 404", async (method, path) => {
+  const response = await app.request(path, { method });
+
+  expect(response.status).toBe(404);
+  expect(await response.json()).toEqual({ detail: "Not Found" });
+});
+
+test("health answers with the version and logs no event", async () => {
+  const response = await app.request("/api/health", { headers: { "x-request-id": "health" } });
+
+  expect(await response.json()).toEqual({ status: "ok", version: "1.2.3" });
+  expect(eventFor("health")).toBeUndefined();
+});

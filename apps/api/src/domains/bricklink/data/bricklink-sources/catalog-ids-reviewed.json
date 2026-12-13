@@ -1,0 +1,196 @@
+{
+  "method": "Exact official BrickLink catalog Item No. and printed design checked against the selected official LDraw file and local Rebrickable snapshot. These are individual identity reviews, never a padding rule. Catalog identity does not guarantee inventory or availability. Four undecorated shape identities with explicit official LDraw BrickLink keywords were independently confirmed against exact official catalog items on 2026-11-17.",
+  "parts": {
+    "2431pr0075": {
+      "bricklink_ids": [
+        "2431pb0366"
+      ],
+      "checked_at": "2026-11-16",
+      "path": "parts/2431p03.dat",
+      "printed_design": "Wood grain in medium nougat",
+      "source_bricklink_ids": [
+        "2431pb366"
+      ],
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2431pb0366"
+    },
+    "2431pr0081": {
+      "bricklink_ids": [
+        "2431pb0415"
+      ],
+      "checked_at": "2026-11-16",
+      "path": "parts/2431p05.dat",
+      "printed_design": "Wood grain and three silver nails",
+      "source_bricklink_ids": [
+        "2431pb415"
+      ],
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2431pb0415"
+    },
+    "2431pr0104": {
+      "bricklink_ids": [
+        "2431pb0490"
+      ],
+      "checked_at": "2026-11-16",
+      "path": "parts/2431pzc.dat",
+      "printed_design": "Silver Stormtrooper utility belt",
+      "source_bricklink_ids": [
+        "2431pb490"
+      ],
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2431pb0490"
+    },
+    "2431pr0133": {
+      "bricklink_ids": [
+        "2431pb0537"
+      ],
+      "checked_at": "2026-11-16",
+      "path": "parts/2431pzn.dat",
+      "printed_design": "Black eyelashes",
+      "source_bricklink_ids": [
+        "2431pb537"
+      ],
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2431pb0537"
+    },
+    "2431pr0142": {
+      "bricklink_ids": [
+        "2431pb0593"
+      ],
+      "checked_at": "2026-11-16",
+      "path": "parts/2431px0.dat",
+      "printed_design": "Black and white piano keys",
+      "source_bricklink_ids": [
+        "2431pb593"
+      ],
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2431pb0593"
+    },
+    "2431pr9998": {
+      "bricklink_ids": [
+        "2431pb0502"
+      ],
+      "checked_at": "2026-11-16",
+      "path": "parts/2431pt3.dat",
+      "printed_design": "Silver MACK on black background",
+      "source_bricklink_ids": [
+        "2431pb502"
+      ],
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=2431pb0502"
+    },
+    "3040b": {
+      "bricklink_ids": [
+        "3040"
+      ],
+      "bricklink_name": "Slope 45 2 x 1",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        0.8,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        1,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        2
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "3040b.dat",
+      "mold_review": "Official LDraw explicitly identifies BrickLink 3040; bottom tube mold remains separate from 3040old.",
+      "path": "parts/3040b.dat",
+      "source_bricklink_ids": [
+        "3040"
+      ],
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3040"
+    },
+    "3941": {
+      "bricklink_ids": [
+        "3941"
+      ],
+      "bricklink_name": "Brick, Round 2 x 2 with Axle Hole",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        1.15
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 24,
+      "ldraw_part_id": "6143.dat",
+      "mold_review": "Catalog includes underside supports, cutouts and ring variants; 6143 is an explicit alternate number.",
+      "path": "parts/6143.dat",
+      "source_bricklink_ids": [
+        "3941"
+      ],
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=3941"
+    },
+    "4032a": {
+      "bricklink_ids": [
+        "4032"
+      ],
+      "bricklink_name": "Plate, Round 2 x 2 with Axle Hole",
+      "bricklink_packing_dimensions_cm": [
+        1.6,
+        1.6,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        2,
+        2
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        2,
+        2
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "4032a.dat",
+      "mold_review": "Official LDraw explicitly identifies BrickLink 4032; catalog groups differing axle holes and undersides under 4032.",
+      "path": "parts/4032a.dat",
+      "source_bricklink_ids": [
+        "4032"
+      ],
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4032"
+    },
+    "6141": {
+      "bricklink_ids": [
+        "4073"
+      ],
+      "bricklink_name": "Plate, Round 1 x 1",
+      "bricklink_packing_dimensions_cm": [
+        0.8,
+        0.8,
+        0.51
+      ],
+      "bricklink_stud_dimensions": [
+        1,
+        1
+      ],
+      "checked_at": "2026-11-17",
+      "dimensions_studs": [
+        1,
+        1
+      ],
+      "height_ldu": 8,
+      "ldraw_part_id": "6141.dat",
+      "mold_review": "6141 is an explicit alternate number for catalog 4073; open-stud 85861 remains separate.",
+      "path": "parts/6141.dat",
+      "source_bricklink_ids": [
+        "4073"
+      ],
+      "top_connection": "stud",
+      "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?P=4073"
+    }
+  },
+  "reviewed_at": "2026-11-17"
+}
