@@ -1464,6 +1464,34 @@ describe("Mosaic flow", () => {
     },
   );
 
+  it("keeps the 16-megapixel photo and its mosaic when a replacement exceeds the pixel limit", async () => {
+    renderWithQuery(<MosaicCreator />);
+    await choosePieces();
+    const selectPhoto = (name: string) =>
+      fireEvent.change(imageInput(), {
+        target: { files: [new File(["photo"], name, { type: "image/jpeg" })] },
+      });
+    selectPhoto("accepted.jpg");
+    await loadSource(4000, 4000);
+    fireEvent.click(screen.getByRole("tab", { name: "Mosaic" }));
+    await screen.findByRole("group", { name: /stud mosaic/ });
+
+    selectPhoto("oversized.jpg");
+    await loadSource(4001, 4000);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Choose an image with 16 megapixels or fewer.",
+    );
+    expect(screen.getByRole("img", { name: "Source image" })).toHaveAttribute(
+      "src",
+      "blob:accepted.jpg",
+    );
+    fireEvent.click(screen.getByRole("tab", { name: "Mosaic" }));
+    expect(screen.getByRole("group", { name: /stud mosaic/ })).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Build guide PDF" }),
+    ).toBeEnabled();
+  });
+
   it("bounds and retains the experimental grid, atomically crops automatic requests and keeps a stale preview while layouts change", async () => {
     renderWithQuery(<MosaicCreator />);
     expect(screen.queryByLabelText("Columns (X)")).not.toBeInTheDocument();
