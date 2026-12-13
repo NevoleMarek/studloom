@@ -1,0 +1,43 @@
+{
+  "categories": {
+    "correctness": "off"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.{test,spec}.{ts,tsx,js,jsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "vitest",
+                "importNames": ["test", "it", "describe", "suite"],
+                "message": "Bun discovers this file. Put Vitest suites in a .vitest.ts or .vitest.tsx file.",
+                "allowTypeImports": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.vitest.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "bun:test",
+                "importNames": ["test", "it", "describe"],
+                "message": "Vitest discovers this file. Put Bun suites in a .test.ts or .test.tsx file.",
+                "allowTypeImports": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
