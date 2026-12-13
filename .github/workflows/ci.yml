@@ -88,13 +88,20 @@ jobs:
                .github/workflows/ci.yml .github/actions/setup-bun/action.yml e2e/compose.smoke.ts; then
             exit 0
           fi
+          set -o pipefail
           catalog_fixture=$(mktemp)
+          authored=$(bun -p 'JSON.stringify(require("./compose.catalog.yaml"))')
           LEGO_ART_CATALOG_DB="$catalog_fixture" docker compose -f compose.yaml -f compose.catalog.yaml config --format json |
-            jq -e --arg source "$catalog_fixture" --arg target /catalog/catalog.sqlite '
+            jq -e --arg source "$catalog_fixture" --arg target /catalog/catalog.sqlite --argjson authored "$authored" '
+              # Compose v2.38 omits an explicitly false create_host_path in its JSON.
+              def no_host_creation:
+                if .bind | has("create_host_path") then .bind.create_host_path == false
+                else (.bind | type == "object") and any($authored.services.app.volumes[];
+                  .type == "bind" and .target == $target and .bind.create_host_path == false) end;
               .services.app |
               .environment.LEGO_ART_CATALOG_DB == $target and
               any(.volumes[]; .type == "bind" and .source == $source and .target == $target and
-                  .read_only == true and .bind.create_host_path == false)
+                  .read_only == true and no_host_creation) or error("Unexpected catalog mount or database path")
             ' >/dev/null
           trap 'docker compose down' EXIT
           docker compose up --build --detach
