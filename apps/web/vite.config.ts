@@ -13,17 +13,19 @@ const fontDirectories = ["@fontsource-variable/geist", "@fontsource-variable/gei
 
 const galleryDirectory = `${normalizePath(path.join(import.meta.dirname, "src/components/ui/gallery"))}/`;
 
-const excludeComponentGallery: Plugin = {
-  name: "exclude-component-gallery",
+const apiDirectory = `${normalizePath(path.join(import.meta.dirname, "../api"))}/`;
+
+const checkBrowserModules: Plugin = {
+  name: "check-browser-modules",
   apply: "build",
   generateBundle(_options, bundle) {
     for (const output of Object.values(bundle)) {
       if (output.type === "chunk") {
-        const source = output.moduleIds.find((id) =>
-          normalizePath(id).startsWith(galleryDirectory),
-        );
+        const source = output.moduleIds
+          .map(normalizePath)
+          .find((id) => id.startsWith(galleryDirectory) || id.startsWith(apiDirectory));
         if (source !== undefined) {
-          this.error(`Development component gallery module in ${output.fileName}: ${source}`);
+          this.error(`Server or development-only module in ${output.fileName}: ${source}`);
         }
       }
     }
@@ -37,7 +39,7 @@ export default defineConfig({
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     react(),
     tailwindcss(),
-    excludeComponentGallery,
+    checkBrowserModules,
   ],
   resolve: { tsconfigPaths: true },
   server: {

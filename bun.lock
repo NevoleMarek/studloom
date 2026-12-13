@@ -5,6 +5,7 @@
     "": {
       "name": "studloom",
       "devDependencies": {
+        "@lego-art/shared": "workspace:*",
         "@playwright/test": "1.65.1",
         "@shadcn/lint": "0.2.5",
         "@types/bun": "1.4.5",

@@ -16,7 +16,7 @@
     "fix": "bun lint --no-script --no-inline-config --fix && bun fmt --no-script && bun run --cwd apps/web lint:editor --fix && bun run --cwd apps/web format:editor --write",
     "lint": "bun run --parallel --no-exit-on-error lint-format lint-code",
     "lint-format": "bun fmt --no-script --check && bun run --cwd apps/web format:editor --check",
-    "lint-code": "bun lint --no-script --no-inline-config --max-warnings=0 && bun run --cwd apps/web lint:editor",
+    "lint-code": "sh scripts/check-tracked-files.sh && bun lint --no-script --no-inline-config --max-warnings=0 && bun run --cwd apps/web lint:editor",
     "typecheck": "bun check --no-script",
     "build": "bun run --filter '*' build",
     "test": "bun run --parallel --no-exit-on-error test-bun test-web",
@@ -28,6 +28,7 @@
     "benchmark": "bun run --cwd apps/api benchmark-generation --entries-json scripts/benchmark-palette.json --size 32 --runs 5 --expect-signature e55a13e468304b0de03982353afa08a0dbee74966bebe0864aab9798802ea850"
   },
   "devDependencies": {
+    "@lego-art/shared": "workspace:*",
     "@playwright/test": "1.65.1",
     "@shadcn/lint": "0.2.5",
     "@types/bun": "1.4.5",

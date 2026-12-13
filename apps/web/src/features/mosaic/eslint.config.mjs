@@ -7,6 +7,7 @@ import hooks from "eslint-plugin-react-hooks";
 import ts from "typescript-eslint";
 
 export default defineConfig([
+  { linterOptions: { noInlineConfig: true } },
   ...ts.configs.recommended,
   {
     files: ["src/features/mosaic/**/*.{ts,tsx}", "scripts/*.mjs"],
