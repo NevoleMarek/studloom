@@ -10,7 +10,9 @@ import { createMosaicRepository } from "@api/domains/mosaics/memory-repository";
 import { demoMosaic } from "@api/domains/mosaics/demo";
 import { createApp } from "@api/main";
 
+const mosaicCache = createMosaicRepository();
 const app = createApp({
+  mosaics: mosaicCache,
   version: "test",
   log: () => {},
   assetBaseUrl: "/assets",
@@ -92,7 +94,7 @@ function paintedImage() {
   return form;
 }
 
-test("a painted red photo uses red starter tiles after excluding three tile designs", async () => {
+test("a painted red photo caches only the generated mosaic using the remaining red tile design", async () => {
   const selected = await jsonPost(`${mosaicPath}/selections`, {
     collections: ["basic"],
     all_supported: true,
@@ -115,7 +117,10 @@ test("a painted red photo uses red starter tiles after excluding three tile desi
     asset_base_url: "/assets",
   });
   expect(new Set(mosaic.cells.map((cell) => `${cell.p}:${cell.c}`))).toEqual(new Set(["3069b:4"]));
-  expect(await responseJson(app.request(`${mosaicPath}/${mosaic.id}`))).toEqual(mosaic);
+  expect({
+    retrieved: await responseJson(app.request(`${mosaicPath}/${mosaic.id}`)),
+    cached: mosaicCache.getMosaic(mosaic.id),
+  }).toEqual({ retrieved: mosaic, cached: mosaic });
 });
 
 test("an uploaded build restores with a fresh exportable ID and identical placed pieces", async () => {
