@@ -89,7 +89,13 @@ jobs:
             exit 0
           fi
           catalog_fixture=$(mktemp)
-          LEGO_ART_CATALOG_DB="$catalog_fixture" docker compose -f compose.yaml -f compose.catalog.yaml config --quiet
+          LEGO_ART_CATALOG_DB="$catalog_fixture" docker compose -f compose.yaml -f compose.catalog.yaml config --format json |
+            jq -e --arg source "$catalog_fixture" --arg target /catalog/catalog.sqlite '
+              .services.app |
+              .environment.LEGO_ART_CATALOG_DB == $target and
+              any(.volumes[]; .type == "bind" and .source == $source and .target == $target and
+                  .read_only == true and .bind.create_host_path == false)
+            ' >/dev/null
           trap 'docker compose down' EXIT
           docker compose up --build --detach
           curl --silent --show-error --fail --connect-timeout 2 --max-time 4 --retry 15 --retry-all-errors --retry-delay 1 --retry-max-time 30 "http://127.0.0.1:$PORT/api/health" >/dev/null
