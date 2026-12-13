@@ -224,20 +224,23 @@ test("a painted seam keeps tiles and bricks on their own sides as their black su
   );
 });
 
-test("painted dominos reserve every stud in a rotated envelope", async () => {
-  const mosaic = await generateMosaic(
-    await blackPhoto(),
-    { width: 2, height: 2, piece_type_mask: { width: 2, height: 2, cells: "1212" } },
-    [
-      part("plate", [2, 1], { brick_family: "plates" }),
-      part("tile", [2, 1], { brick_family: "tiles" }),
-    ],
-  );
-  expect(mosaic.placements.map((piece) => [piece.p, piece.rotation])).toEqual([
-    ["tile", 90],
-    ["plate", 90],
-  ]);
-});
+test.each(["1212", "1200"])(
+  "mask %s places vertical dominos over compatible painted or Any studs",
+  async (cells) => {
+    const mosaic = await generateMosaic(
+      await blackPhoto(),
+      { width: 2, height: 2, piece_type_mask: { width: 2, height: 2, cells } },
+      [
+        part("plate", [2, 1], { brick_family: "plates" }),
+        part("tile", [2, 1], { brick_family: "tiles" }),
+      ],
+    );
+    expect(mosaic.placements.map((piece) => [piece.p, piece.rotation])).toEqual([
+      ["tile", 90],
+      ["plate", 90],
+    ]);
+  },
+);
 
 function cutawayPalette() {
   return [
