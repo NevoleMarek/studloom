@@ -5,7 +5,7 @@ if command -v bun >/dev/null 2>&1 && [ -d node_modules ]; then
   bun apps/api/src/domains/ingest/install-cli.ts
   result=$?
 else
-  echo "Complete the native app setup in README.md, then open this installer again."
+  echo "Install the Bun version in package.json and run bun run setup in the project folder, then open this installer again."
   result=1
 fi
 if [ -t 0 ]; then

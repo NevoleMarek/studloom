@@ -36,10 +36,6 @@ Rebrickable’s public `colors.csv` no longer includes `LDraw_ColorID`. The fetc
 
 3. **Render** (see below) with `--jobs-csv data/render-jobs.csv`.
 
-Run both steps after installing dependencies:
-
-`bun fetch-rebrickable-tiles.ts -o data/tiles.parquet && bun build-render-jobs-csv.ts --from-parquet data/tiles.parquet -o data/jobs.csv`
-
 ### Hand-written jobs CSV
 
 LeoCAD needs **LDraw** colour codes on the type-1 line.
@@ -97,7 +93,7 @@ docker run --rm \
 
 Arguments after the image name are passed to **`render-tiles.ts`** only (e.g. `--width 256 --viewpoint top`).
 
-### Demo (same parts/colors as the web stub)
+### Render the four-job demo
 
 ```bash
 docker run --rm \
@@ -122,7 +118,7 @@ docker run --rm \
 
 ## Ingest catalog (API)
 
-Follow [Import and use a catalog snapshot](../api/README.md) for the bulk download, LDraw geometry, SQLite catalog, provenance, and API configuration. The catalog accepts measured horizontal envelopes up to 4×4 studs; generated baseplates are square 32×32 or 48×48. Existing snapshots can use the API geometry refresh command to preserve inventory, theme evidence and verified artwork. Keep generated data outside Git. The existing renderer is a tile thumbnail batch; catalog inclusion does not imply a thumbnail exists or that a part is supported by the mosaic mapper.
+Follow [Import and use a catalog snapshot](../api/README.md) for the bulk download, LDraw geometry, SQLite catalog, provenance, and API configuration. Existing snapshots can use the API geometry refresh command to preserve inventory, theme evidence and verified artwork. Keep generated data outside Git. The existing renderer is a tile thumbnail batch; catalog inclusion does not imply a thumbnail exists or that a part is supported by the mosaic mapper.
 
 ## Environment
 

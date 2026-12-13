@@ -8,7 +8,7 @@ bun apps\api\src\domains\ingest\install-cli.ts
 set "result=%ERRORLEVEL%"
 goto finish
 :setup
-echo Complete the native app setup in README.md, then open this installer again.
+echo Install the Bun version in package.json and run bun run setup in the project folder, then open this installer again.
 set "result=1"
 :finish
 pause

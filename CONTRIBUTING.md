@@ -16,22 +16,10 @@ Open [the workspace](http://localhost:3000) or [the API docs](http://localhost:8
 
 For a second checkout, set `APP_PORT=3100` and `PORT=8100` in its `.env`. For Docker, also set `COMPOSE_PROJECT_NAME=studloom-preview`. See [the catalog guide](apps/api/README.md#install-the-full-catalog) for a larger palette.
 
-## Find the code
+## Check your change
 
-| To change                                           | Start here                             |
-| --------------------------------------------------- | -------------------------------------- |
-| Mosaic workspace, project files and browser exports | [Web app](apps/web)                    |
-| HTTP endpoints, catalog and generation              | [API](apps/api)                        |
-| Request and response types                          | [Shared contracts](packages/shared)    |
-| Offline part thumbnails                             | [Pipeline](apps/pipeline)              |
-| Placement, palette and buying-list rules            | [Domain specification](spec/domain.md) |
+From the repository root, `bun run check` checks formatting, lint, types, the build and affected tests. Use `bun run e2e` to exercise the app in Chromium. With the development server running, open the [component gallery](http://localhost:3000/gallery) to inspect shared components in both themes.
 
-Read the [repository instructions](AGENTS.md) and [architecture](spec/architecture.md) for the affected layer.
+For generator performance comparisons, run `bun run benchmark` in each checkout on the same machine. The benchmark checks a frozen placement signature and reports median generation time. Run `bun run --cwd apps/api benchmark-generation --help` for custom inputs or timing budgets. For PDF planning, see the [build guide benchmark](apps/web/README.md#build-guide-benchmark).
 
-## Submit a pull request
-
-1. Keep the change focused on one user-visible outcome. Include a small reproduction for a bug and cover the behavior where it can fail.
-2. Run `bun run test-changed` while iterating. Before opening the PR, run `bun run check` and `bun run e2e`. See [verification](VERIFICATION.md) for UI, route and Docker checks.
-3. Describe what changed and how you checked it. For UI changes, show the result using a photo you can share.
-
-Use the [private reporting instructions](SECURITY.md) for security issues.
+If a dependency cache has been cleared, rerun `bun run setup`. If changed-test selection needs a different base, pass it to `bun run test-changed <ref>`. For security issues, use [private reporting](SECURITY.md).

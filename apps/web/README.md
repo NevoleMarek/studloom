@@ -1,24 +1,6 @@
 # Studloom web
 
-React and TypeScript frontend with Vite, TanStack Router and TanStack Query.
-
-Choose a JPEG, PNG or WebP photo, choose a square 32×32 or 48×48 stud baseplate, and select allowed part/color combinations. The editor generates the mosaic automatically. In Collections, choose a Basic family and check a size to select its available regular colors. Browse generation-ready part/color combinations by collection and search the paginated catalog. Selection persists across searches and pages; clear it to build an explicit palette. Selection tokens keep large palettes out of upload URLs. Supported rectangular pieces can span up to 4×4 studs. Copies are unlimited by default; enable the repetition cap to limit each exact part/color across the whole mosaic.
-
-Settings live in the desktop sidebar or the mobile Settings drawer. The main workspace starts with Image for upload and crop, followed by Brush, Mosaic and Buying List for the board and exact physical quantities. Collections contains Browse and Selected; Selected lists the collections you picked from and can clear each collection’s original picks across filters and pages. Copy XML copies the prepared server XML. Incomplete lists open a confirmation dialog and require explicit consent before copying. The separate BrickLink link opens its upload page for manual paste.
-
-The whole mosaic fits the viewer without panning or zooming. Each rectangle represents one physical placement. Select a piece to inspect its footprint, rotation, color, plate or brick height, and unique part/color count. The view shows one baseplate layer with flat tiles and studded plates or bricks. Changing the image clears the result. Dimension, baseplate color, repetition cap, crop, and palette edits keep the previous preview while a new request waits or runs, and invalidate exports until the current result arrives; catalog browsing keeps the result. Uploads are limited to 25 MiB and 16 million pixels; the page result disappears on reload. Server retrieval is temporary and ends on cache eviction or restart.
-
-## Development
-
-Run `bun run setup` and `bun run dev` from the repository root. Vite serves the editor and proxies API requests to the local Bun server. The production server serves both the editor and API from one origin.
-
-## Verify
-
-Run `bun run check` and `bun run e2e` from the repository root. To work on the editor alone, use `bun run test`, `bun run lint:editor`, and `bun run format:editor --check` from this directory.
-
-## Build
-
-Run `bun run build` from the repository root. From `apps/api`, run `WEB_DIST=../web/dist bun dist/index.js` to serve the built application.
+For local development, follow the [contributor setup](../../CONTRIBUTING.md#run-the-development-app). To serve a built workspace, run `bun run build` from the repository root, then `WEB_DIST=../web/dist bun dist/index.js` from `apps/api`.
 
 ## Environment
 
@@ -38,7 +20,7 @@ From this directory, run the following command to measure five built-in mosaics.
 bun scripts/benchmark-build-guide.mjs --top-left
 ```
 
-The JSON lines report planned PDF pages, including covers, paginated inventories, multi-window previews, optional source photo and paginated artwork credits. The table uses `--top-left` to start every comparison at (0, 0). Omit this flag to use a saved starting stud or the center, as in the app. Planner timings are medians of five calls with an immediate scheduling callback. They exclude loading, audit checks and PDF rendering. The audit uses shared stud edges to count disconnected groups and checks that each step starts against installed work. To compare revisions, run each checkout's script from its `apps/web` directory.
+The JSON lines report planned PDF pages, including covers, paginated inventories, multi-window previews, optional source photo and paginated artwork credits. The table uses `--top-left` to start every comparison at (0, 0). Omit this flag to use the benchmark’s default or a project’s saved starting stud. Planner timings are medians of five calls with an immediate scheduling callback. They exclude loading, audit checks and PDF rendering. The audit uses shared stud edges to count disconnected groups and checks that each step starts against installed work. To compare revisions, run each checkout's script from its `apps/web` directory.
 
 | Mosaic                                | Physical pieces | Exact pairs | Earlier guide pages | Connected guide pages | Lower bound |
 | ------------------------------------- | --------------: | ----------: | ------------------: | --------------------: | ----------: |
@@ -55,7 +37,7 @@ The JSON lines report planned PDF pages, including covers, paginated inventories
 
 The last five examples use saved results from the local catalog. The 32×32 Basic + Printed mosaic kept its page count while removing 27 disconnected steps. The large Printed mosaic dropped from 491 to 446 numbered steps, with 12 previews, five inventory pages, 25 credit pages and two covers in both plans. A separate 144×144 Basic + Printed mosaic contained a piece covering a four-plate junction. Both measured revisions rejected it. The current planner gives each junction piece a dedicated four-plate step.
 
-With the default center start, the 48×48 Big Sur guide went from 95 to 88 planned pages and the large Printed guide from 536 to 482. Every connected-guide row passed the independent connectivity and starting-piece checks at both origins.
+In the historical center-start comparison, the 48×48 Big Sur guide went from 95 to 88 planned pages and the large Printed guide from 536 to 482. Every connected-guide row passed the independent connectivity and starting-piece checks at both origins.
 
 On an Apple M5 with Bun 1.4.4, median planner time over five consecutive calls with the top-left start was 3→4 ms for the photograph, 76→108 ms for the large Printed mosaic and 52→38 ms for the repeated 144×144 tiles. These measurements exclude browser scheduling and rendering.
 
