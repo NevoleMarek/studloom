@@ -22,7 +22,8 @@ if ! base=$(git merge-base HEAD "$ref"); then
   run_all "$@"
 fi
 if { git diff --name-only --relative "$base"; git ls-files --others --exclude-standard; } |
-  grep -qE '(^|/)(bun\.lock|package\.json|bunfig\.toml|tsconfig[^/]*\.json)$|^packages/|^spec/palette-audit-v1\.csv$|\.gen\.ts$|^scripts/test-changed\.sh$|^\.github/|^apps/api/(tests/fixtures/|src/domains/(bricklink/data/|generation/worker-entry\.ts$))'; then
+  grep -qE -e '^apps/api/scripts/(benchmark-(generation|options)\.ts|generation-fixture\.png|benchmark-palette\.json)$' \
+    -e '(^|/)(bun\.lock|package\.json|bunfig\.toml|tsconfig[^/]*\.json)$|^packages/|^spec/palette-audit-v1\.csv$|\.gen\.ts$|^scripts/test-changed\.sh$|^\.github/|^apps/api/(tests/fixtures/|src/domains/(bricklink/data/|generation/worker-entry\.ts$))'; then
   echo "test-changed: a file outside the import graph changed; running every test"
   run_all "$@"
 fi
