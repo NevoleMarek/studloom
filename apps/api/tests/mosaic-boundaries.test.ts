@@ -96,3 +96,20 @@ async function expectInsufficient(server: MosaicServer, url: string) {
     detail: expect.stringContaining("insufficient coverage capacity"),
   });
 }
+
+test("the API accepts 16 million decoded pixels and rejects one additional pixel with 413", async () => {
+  await using server = serveMosaics(null);
+  const url = `${mosaics}?width=32&height=32&allowed=3070b:0`;
+  const atLimit = await Bun.file(new URL("fixtures/4000x4000.png", import.meta.url)).bytes();
+  const overLimit = await Bun.file(new URL("fixtures/24961x641.png", import.meta.url)).bytes();
+  const ok = await server.request(
+    `${url}&crop_x=0&crop_y=0&crop_width=0.008&crop_height=0.008`,
+    postPng(Buffer.from(atLimit)),
+  );
+  expect(ok.status).toBe(201);
+  const oversized = await server.request(url, postPng(Buffer.from(overLimit)));
+  expect(oversized.status).toBe(413);
+  expect(await oversized.json()).toEqual({
+    detail: "Image must contain at most 16 million pixels.",
+  });
+});

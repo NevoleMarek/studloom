@@ -12,7 +12,10 @@ const app = withWeb(
       events.push(event);
     },
   }).post("/crash/:id", async (c) => {
-    throw new TypeError(await c.req.text(), { cause: new Error("SELECT secret FROM table") });
+    const cause = Object.assign(new Error("SELECT secret FROM records WHERE id = ?"), {
+      params: ["private-bound-value"],
+    });
+    throw new TypeError(await c.req.text(), { cause });
   }),
 );
 
@@ -61,15 +64,16 @@ test("an unexpected error is a bare 500 with the request ID, logged by class, ne
   expect(await response.json()).toEqual({ detail: "Internal Server Error" });
   const matching = events.filter((event) => event.request_id === "crash");
   expect(matching).toHaveLength(1);
-  const [event] = matching;
-  expect(event).toMatchObject({
+  expect(matching[0]).toMatchObject({
     level: "error",
     status: 500,
     path: "/crash/:id",
     error: "TypeError",
     cause: "Error",
   });
-  expect(JSON.stringify(event)).not.toContain("secret");
+  const serialized = JSON.stringify(matching[0]);
+  expect(serialized).not.toContain("secret");
+  expect(serialized).not.toContain("private-bound-value");
 });
 
 test.each([
