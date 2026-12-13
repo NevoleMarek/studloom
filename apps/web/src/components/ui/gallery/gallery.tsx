@@ -5,16 +5,17 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { List, ListItem } from "@/components/ui/list";
+import { Page } from "@/components/ui/page";
 import { Spinner } from "@/components/ui/spinner";
 import { Heading, Text } from "@/components/ui/text";
 import { TextLink } from "@/components/ui/text-link";
 
 export function Gallery() {
   return (
-    <div className="grid lg:grid-cols-2">
+    <Page className="grid max-w-none lg:grid-cols-2">
       <Panel mode="light" />
       <Panel mode="dark" />
-    </div>
+    </Page>
   );
 }
 
