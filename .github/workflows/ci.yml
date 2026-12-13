@@ -88,9 +88,11 @@ jobs:
                .github/workflows/ci.yml .github/actions/setup-bun/action.yml e2e/compose.smoke.ts; then
             exit 0
           fi
+          catalog_fixture=$(mktemp)
+          LEGO_ART_CATALOG_DB="$catalog_fixture" docker compose -f compose.yaml -f compose.catalog.yaml config --quiet
           trap 'docker compose down' EXIT
           docker compose up --build --detach
-          curl --silent --show-error --fail --retry 15 --retry-all-errors --retry-delay 1 "http://127.0.0.1:$PORT/api/health" >/dev/null
+          curl --silent --show-error --fail --connect-timeout 2 --max-time 4 --retry 15 --retry-all-errors --retry-delay 1 --retry-max-time 30 "http://127.0.0.1:$PORT/api/health" >/dev/null
           bun test ./e2e/compose.smoke.ts
 
   e2e:
