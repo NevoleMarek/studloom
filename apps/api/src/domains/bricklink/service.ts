@@ -2,9 +2,11 @@ import {
   type BrickLinkExport,
   type BrickLinkItem,
   type BrickLinkMappings,
+  type BuyingListResponse,
   type ExtraPieceQuantity,
   type MosaicResponse,
   brickLinkMappingsSchema,
+  buildBuyingList,
 } from "@lego-art/shared";
 import rawMappings from "./data/bricklink-mappings.json";
 
@@ -13,6 +15,13 @@ let cachedMappings: BrickLinkMappings | undefined;
 function getMappings() {
   cachedMappings ??= brickLinkMappingsSchema.parse(rawMappings);
   return cachedMappings;
+}
+
+function compareExportRows(left: BrickLinkItem, right: BrickLinkItem) {
+  if (left.part_id === right.part_id) {
+    return left.color_id - right.color_id;
+  }
+  return left.part_id < right.part_id ? -1 : 1;
 }
 
 class Quantities {
@@ -31,12 +40,7 @@ class Quantities {
   }
 
   public sorted() {
-    return [...this.rows.values()].toSorted((left, right) => {
-      if (left.part_id === right.part_id) {
-        return left.color_id - right.color_id;
-      }
-      return left.part_id < right.part_id ? -1 : 1;
-    });
+    return [...this.rows.values()].toSorted(compareExportRows);
   }
 }
 
@@ -50,24 +54,10 @@ function candidates<T>(entries: T[] | undefined, name: string, reasons: string[]
   return null;
 }
 
-function countPieces(
-  placements: MosaicResponse["placements"],
-  extras: readonly ExtraPieceQuantity[],
-) {
-  const physical = new Quantities();
-  for (const piece of placements) {
-    physical.add(piece.p, piece.c, 1);
-  }
-  for (const row of extras) {
-    physical.add(row.part_id, row.color_id, row.quantity);
-  }
-  return physical;
-}
-
-function mapQuantities(physical: Quantities, mappings: BrickLinkMappings) {
+function mapQuantities(physical: BuyingListResponse, mappings: BrickLinkMappings) {
   const mapped = new Quantities();
   const omissions: BrickLinkExport["omissions"] = [];
-  for (const row of physical.sorted()) {
+  for (const row of physical.rows) {
     const reasons: string[] = [];
     const part = candidates(mappings.parts[row.part_id], "part", reasons);
     const color = candidates(mappings.colors[String(row.color_id)], "color", reasons);
@@ -77,7 +67,7 @@ function mapQuantities(physical: Quantities, mappings: BrickLinkMappings) {
       mapped.add(part, color, row.quantity);
     }
   }
-  return { mapped, omissions };
+  return { mapped, omissions: omissions.toSorted(compareExportRows) };
 }
 
 export function buildBrickLinkExport(
@@ -85,16 +75,16 @@ export function buildBrickLinkExport(
   extras: readonly ExtraPieceQuantity[] = [],
   mappings = getMappings(),
 ): BrickLinkExport {
-  const physical = countPieces(mosaic.placements, extras);
+  const physical = buildBuyingList(mosaic.placements, { extras });
   const { mapped, omissions } = mapQuantities(physical, mappings);
   return {
     mosaic_id: mosaic.id,
     mapping_version: mappings.version,
     sources: mappings.sources,
-    total_pieces: physical.total,
+    total_pieces: physical.total_pieces,
     mapped_pieces: mapped.total,
-    total_rows: physical.rows.size,
-    mapped_rows: physical.rows.size - omissions.length,
+    total_rows: physical.rows.length,
+    mapped_rows: physical.rows.length - omissions.length,
     items: mapped.sorted(),
     omissions,
   };

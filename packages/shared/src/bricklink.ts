@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { buyingListRowSchema } from "./buying-list";
 
 export const brickLinkPartIdSchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]*$/u);
 export const brickLinkColorIdSchema = z.int().nonnegative();
@@ -22,11 +23,7 @@ export const extraPieceQuantitySchema = z.object({
   quantity: z.int().min(1).max(99_999),
 });
 export const brickLinkExportRequestSchema = z.object({ extras: z.array(extraPieceQuantitySchema) });
-export const brickLinkItemSchema = z.object({
-  part_id: z.string(),
-  color_id: z.int(),
-  quantity: z.int().positive(),
-});
+export const brickLinkItemSchema = buyingListRowSchema;
 export const brickLinkOmissionSchema = brickLinkItemSchema.extend({ reasons: z.array(z.string()) });
 export const brickLinkExportSchema = z.object({
   mosaic_id: z.string(),

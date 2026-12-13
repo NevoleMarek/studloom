@@ -188,11 +188,23 @@ test("an XML download with omissions requires explicit partial consent", async (
   expect(await partial.text()).toContain("<MINQTY>130</MINQTY>");
 });
 
-test("an extra quantity above 99999 returns 422", async () => {
+test.each([null, "{}", '{"extras":null}'])(
+  "a BrickLink POST with %p instead of an extras array returns 422",
+  async (body) => {
+    const response = await app.request(exportPath, { method: "POST", body });
+    expect(response.status).toBe(422);
+  },
+);
+
+test("a BrickLink POST with an empty extras array returns the placed inventory", async () => {
+  const response = await jsonPost(exportPath, { extras: [] });
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual(await responseJson(app.request(exportPath)));
+});
+
+test.each([-1, 0.5, 100_000])("an invalid extra quantity %d returns 422", async (quantity) => {
   expect(
-    await status(
-      jsonPost(exportPath, { extras: [{ part_id: "3070b", color_id: 0, quantity: 100_000 }] }),
-    ),
+    await status(jsonPost(exportPath, { extras: [{ part_id: "3070b", color_id: 0, quantity }] })),
   ).toBe(422);
 });
 

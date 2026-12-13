@@ -1,3 +1,4 @@
+import { buildBuyingList } from "@lego-art/shared";
 import { EditorToolbar } from "./editor-toolbar";
 import { useMemo, useState, type ReactNode } from "react";
 import type {
@@ -20,68 +21,56 @@ function summarizeInventory(
   { placements, extras = [], catalogByKey }: Props,
   sortByColor: boolean,
 ) {
-  const quantities = new Map<
-    string,
-    {
-      partId: string;
-      colorId: number;
-      quantity: number;
-      extra: number;
-      entry?: TileCatalogEntry;
-    }
-  >();
-  function add(
-    partId: string,
-    colorId: number,
-    quantity: number,
-    extraEntry?: TileCatalogEntry,
-  ) {
-    const key = `${partId}:${colorId}`;
-    const row = quantities.get(key) ?? {
-      partId,
-      colorId,
-      quantity: 0,
-      extra: 0,
-      entry: catalogByKey.get(key) ?? extraEntry,
+  const manual = new Map<string, ExtraPiece>();
+  const extraRows = extras.map(({ entry, quantity }) => {
+    const { part_id, color_id } = entry;
+    const key = `${part_id}:${color_id}`;
+    const previous = manual.get(key);
+    manual.set(key, {
+      entry: previous?.entry ?? entry,
+      quantity: (previous?.quantity ?? 0) + quantity,
+    });
+    return { part_id, color_id, quantity };
+  });
+  const inventory = buildBuyingList(placements, { extras: extraRows });
+  const rows = inventory.rows.map(({ part_id, color_id, quantity }) => {
+    const key = `${part_id}:${color_id}`;
+    const extra = manual.get(key);
+    return {
+      key,
+      partId: part_id,
+      colorId: color_id,
+      quantity,
+      extra: extra?.quantity ?? 0,
+      entry: catalogByKey.get(key) ?? extra?.entry,
     };
-    row.quantity += quantity;
-    if (extraEntry) {
-      row.extra += quantity;
-      row.entry ??= extraEntry;
-    }
-    quantities.set(key, row);
-  }
-  for (const placement of placements) add(placement.p, placement.c, 1);
-  for (const { entry, quantity } of extras)
-    add(entry.part_id, entry.color_id, quantity, entry);
-  const total =
-    placements.length + extras.reduce((sum, row) => sum + row.quantity, 0);
-  const rows = [...quantities.entries()];
+  });
   const colorNames = new Map<number, string>();
   if (sortByColor) {
-    for (const [, row] of rows) {
-      const name = row.entry?.color_name?.trim();
-      if (name) colorNames.set(row.colorId, name);
+    const keys = new Set(placements.map((piece) => `${piece.p}:${piece.c}`));
+    for (const key of manual.keys()) keys.add(key);
+    for (const key of keys) {
+      const entry = catalogByKey.get(key) ?? manual.get(key)?.entry;
+      const name = entry?.color_name?.trim();
+      if (entry && name) colorNames.set(entry.color_id, name);
     }
+    rows.sort((a, b) => {
+      const nameA = colorNames.get(a.colorId);
+      const nameB = colorNames.get(b.colorId);
+      return (
+        Number(!nameA) - Number(!nameB) ||
+        partOrder.compare(nameA ?? "", nameB ?? "") ||
+        a.colorId - b.colorId ||
+        partOrder.compare(
+          a.entry?.part_name ?? a.partId,
+          b.entry?.part_name ?? b.partId,
+        ) ||
+        partOrder.compare(a.partId, b.partId) ||
+        a.partId.localeCompare(b.partId, "en")
+      );
+    });
   }
-  rows.sort(([, a], [, b]) => {
-    if (!sortByColor)
-      return partOrder.compare(a.partId, b.partId) || a.colorId - b.colorId;
-    const nameA = colorNames.get(a.colorId);
-    const nameB = colorNames.get(b.colorId);
-    return (
-      Number(!nameA) - Number(!nameB) ||
-      partOrder.compare(nameA ?? "", nameB ?? "") ||
-      a.colorId - b.colorId ||
-      partOrder.compare(
-        a.entry?.part_name ?? a.partId,
-        b.entry?.part_name ?? b.partId,
-      ) ||
-      partOrder.compare(a.partId, b.partId) ||
-      a.partId.localeCompare(b.partId, "en")
-    );
-  });
-  return { rows, total, colorNames };
+  return { rows, total: inventory.total_pieces, colorNames };
 }
 
 export function MosaicPartsList({
@@ -192,13 +181,13 @@ export function MosaicPartsList({
             </tr>
           </thead>
           <tbody>
-            {visible.map(([key, row]) => {
+            {visible.map((row) => {
               const entry = row.entry;
               const colorName = sortByColor
                 ? colorNames.get(row.colorId)
                 : entry?.color_name;
               return (
-                <tr key={key}>
+                <tr key={row.key}>
                   <td>{artwork(entry)}</td>
                   <th scope="row" className="part-id">
                     {row.partId}

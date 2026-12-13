@@ -212,3 +212,18 @@ test("six reviewed prints use canonical numbers and the unreviewed shortened pri
     ["2431pb0593", 2],
   ]);
 });
+
+test("mapped items and omissions retain lexical export order for numbered variants", () => {
+  const mosaic = physical([
+    ["print2", 0],
+    ["print10", 0],
+    ["extra2", 0],
+    ["extra10", 0],
+  ]);
+  const report = buildBrickLinkExport(mosaic, [], {
+    ...mappings,
+    parts: { print2: ["mapped2"], print10: ["mapped10"] },
+  });
+  expect(report.items.map((row) => row.part_id)).toEqual(["mapped10", "mapped2"]);
+  expect(report.omissions.map((row) => row.part_id)).toEqual(["extra10", "extra2"]);
+});
