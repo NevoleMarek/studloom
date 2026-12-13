@@ -3270,10 +3270,12 @@ describe("Mosaic flow", () => {
     "mobile to desktop",
     "nested mobile",
     "touch mobile",
+    "wide touch",
   ])(
     "declares a modal and restores visible focus after %s dismissal",
     async (route) => {
-      let desktop = route === "desktop to mobile";
+      let desktop = route === "desktop to mobile" || route === "wide touch";
+      const coarse = route === "touch mobile" || route === "wide touch";
       const listeners = new Set<() => void>();
       const media = {
         get matches() {
@@ -3284,14 +3286,15 @@ describe("Mosaic flow", () => {
         removeEventListener: (_event: string, listener: () => void) =>
           listeners.delete(listener),
       };
-      vi.stubGlobal("matchMedia", (query: string) =>
-        query === "(min-width: 60rem)"
-          ? media
-          : {
-              matches:
-                query === "(pointer: coarse)" && route === "touch mobile",
-            },
-      );
+      vi.stubGlobal("matchMedia", (query: string) => {
+        if (query === "(min-width: 60rem)") return media;
+        const alternatives = query.split(",").map((feature) => feature.trim());
+        return {
+          matches:
+            (coarse && alternatives.includes("(pointer: coarse)")) ||
+            (!desktop && alternatives.includes("(width < 60rem)")),
+        };
+      });
       const original = vi.mocked(fetch).getMockImplementation()!;
       vi.mocked(fetch).mockImplementation(async (input, options) =>
         new URL(String(input)).pathname === "/v1/catalog/parts"
@@ -3311,12 +3314,13 @@ describe("Mosaic flow", () => {
       fireEvent.click(screen.getByRole("button", { name: /^Collections/ }));
       const dialog = await screen.findByRole("dialog", { name: "Collections" });
       expect(dialog).toHaveAttribute("aria-modal", "true");
-      if (route === "touch mobile")
-        await waitFor(() =>
-          expect(
-            within(dialog).getByRole("heading", { name: "Collections" }),
-          ).toHaveFocus(),
-        );
+      const initialFocus =
+        route === "desktop to mobile"
+          ? within(dialog).getByRole("searchbox", {
+              name: "Search theme collections",
+            })
+          : within(dialog).getByRole("heading", { name: "Collections" });
+      await waitFor(() => expect(initialFocus).toHaveFocus());
       if (route === "desktop to mobile" || route === "mobile to desktop")
         act(() => {
           desktop = !desktop;
