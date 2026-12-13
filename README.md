@@ -45,7 +45,7 @@ docker compose -f compose.yaml -f compose.catalog.yaml up --build
 
 If the generator cannot cover the board, include a 1×1 piece in the required family or loosen the repetition cap. If an upload fails, check that the photo fits the 25 MiB and 16 megapixel limits.
 
-[Report a bug or suggest an improvement](https://github.com/NevoleMarek/studloom/issues/new/choose). For security issues, use [private reporting](SECURITY.md). See [how photos and projects are stored](docs/PRIVACY.md) or [how to contribute](CONTRIBUTING.md).
+[Report a bug or suggest an improvement](https://github.com/NevoleMarek/studloom/issues/new). For security issues, use [private reporting](SECURITY.md). See [how photos and projects are stored](docs/PRIVACY.md) or [how to contribute](CONTRIBUTING.md).
 
 ## License
 
