@@ -1,26 +1,25 @@
 import { expect, test } from "bun:test";
-import { buildApp } from "@api/app/build-app";
-import { type LogEvent, addEventCount } from "@api/app/request-event";
+import { createApp } from "@api/main";
+import { withWeb } from "@api/app/web";
+import type { LogEvent } from "@api/app/request-event";
 
 const events: LogEvent[] = [];
-const app = buildApp({
-  version: "1.2.3",
-  log: (event) => {
-    events.push(event);
-  },
-})
-  .get("/fields", (c) => {
-    addEventCount(c, "piece_count", 7);
-    return c.text("ok");
-  })
-  .post("/crash/:id", async (c) => {
+const app = withWeb(
+  createApp({
+    version: "1.2.3",
+    catalogPath: null,
+    log: (event) => {
+      events.push(event);
+    },
+  }).post("/crash/:id", async (c) => {
     throw new TypeError(await c.req.text(), { cause: new Error("SELECT secret FROM table") });
-  });
+  }),
+);
 
 const eventFor = (requestId: string) => events.find((event) => event.request_id === requestId);
 
-test("a request logs one event with its fields and echoes the given X-Request-ID", async () => {
-  const response = await app.request("/fields", { headers: { "x-request-id": "abc" } });
+test("a request logs one event with the responding route and echoes the given X-Request-ID", async () => {
+  const response = await app.request("/v1/mosaics/demo", { headers: { "x-request-id": "abc" } });
 
   expect(response.headers.get("x-request-id")).toBe("abc");
   expect(events.filter((event) => event.request_id === "abc")).toEqual([
@@ -28,11 +27,10 @@ test("a request logs one event with its fields and echoes the given X-Request-ID
       level: "info",
       event: "request",
       method: "GET",
-      path: "/fields",
+      path: "/v1/mosaics/:id",
       status: 200,
       duration_ms: expect.any(Number),
       request_id: "abc",
-      piece_count: 7,
     },
   ]);
 });
@@ -44,7 +42,7 @@ test.each([
   { "x-request-id": "a,b" },
   { "x-request-id": "a b" },
 ])("the X-Request-ID in %p is replaced by a generated one", async (headers) => {
-  const response = await app.request("/fields", { headers });
+  const response = await app.request("/v1/mosaics/demo", { headers });
 
   const requestId = String(response.headers.get("x-request-id"));
   expect(requestId).toMatch(/^[0-9a-f-]{36}$/u);
@@ -61,7 +59,9 @@ test("an unexpected error is a bare 500 with the request ID, logged by class, ne
   expect(response.status).toBe(500);
   expect(response.headers.get("x-request-id")).toBe("crash");
   expect(await response.json()).toEqual({ detail: "Internal Server Error" });
-  const event = eventFor("crash");
+  const matching = events.filter((event) => event.request_id === "crash");
+  expect(matching).toHaveLength(1);
+  const [event] = matching;
   expect(event).toMatchObject({
     level: "error",
     status: 500,
@@ -74,9 +74,12 @@ test("an unexpected error is a bare 500 with the request ID, logged by class, ne
 
 test.each([
   ["GET", "/api/nope"],
-  ["DELETE", "/fields"],
+  ["DELETE", "/unknown-secret-id"],
 ])("%s %s is a JSON 404", async (method, path) => {
   const response = await app.request(path, { method });
+  const log = eventFor(String(response.headers.get("x-request-id")));
+  expect(log).toBeDefined();
+  expect(log?.path).not.toContain(path);
 
   expect(response.status).toBe(404);
   expect(await response.json()).toEqual({ detail: "Not Found" });
