@@ -2,9 +2,10 @@ import { z } from "zod";
 import { profile } from "bun:jsc";
 import { type TileCatalogEntry, tileCatalogEntrySchema } from "@lego-art/shared";
 import { AppError } from "@api/app/errors";
-import { getSupportedCatalogEntries } from "@api/domains/catalog/repository";
+import { getCatalogEntries, getSupportedCatalogEntries } from "@api/domains/catalog/repository";
 import { generateMosaic } from "@api/domains/generation";
 import { createApp } from "@api/main";
+import { type BenchmarkWorkload, medianDuration, readBaseline } from "./benchmark-baseline";
 import { benchmarkJson } from "./benchmark-json";
 import { type BenchmarkOptions, help, readOptions } from "./benchmark-options";
 
@@ -20,6 +21,7 @@ async function loadEntries(options: BenchmarkOptions) {
 }
 
 interface Workload {
+  baselineMedian: number | undefined;
   options: BenchmarkOptions;
   photo: Uint8Array<ArrayBuffer>;
   entries: TileCatalogEntry[];
@@ -94,7 +96,10 @@ async function timedRun(
     Bun.stdout,
     `${JSON.stringify({ run, seconds: milliseconds / 1000, ...result })}\n`,
   );
-  if (options["max-median-ms"] !== undefined && result.status !== undefined) {
+  if (
+    (options.baseline !== undefined || options["max-median-ms"] !== undefined) &&
+    result.status !== undefined
+  ) {
     throw new Error(`Run ${run} failed with status ${result.status}`);
   }
   const expected = options["expect-signature"];
@@ -103,13 +108,6 @@ async function timedRun(
   }
   return milliseconds;
 }
-function medianDuration(durations: number[]) {
-  const mid = (durations.length - 1) / 2;
-  const middle = durations
-    .toSorted((left, right) => left - right)
-    .slice(Math.floor(mid), Math.ceil(mid) + 1);
-  return middle.reduce((sum, duration) => sum + duration, 0) / middle.length;
-}
 async function timedRuns(work: Workload) {
   const generate = work.options.api ? apiBenchmark(work) : generatorBenchmark(work);
   const durations: number[] = [];
@@ -117,11 +115,44 @@ async function timedRuns(work: Workload) {
     durations.push(await timedRun(run, generate, work.options));
   }
   const median = medianDuration(durations);
-  await Bun.write(Bun.stdout, `${JSON.stringify({ median_ms: median })}\n`);
+  const comparison =
+    work.baselineMedian === undefined
+      ? {}
+      : {
+          baseline_median_ms: work.baselineMedian,
+          median_change_ms: median - work.baselineMedian,
+        };
+  await Bun.write(Bun.stdout, `${JSON.stringify({ median_ms: median, ...comparison })}\n`);
   const budget = work.options["max-median-ms"];
   if (budget !== undefined && median > budget) {
     throw new Error(`Median ${median.toFixed(1)} ms exceeded ${budget} ms`);
   }
+}
+function workloadHeader(
+  { options, entries, photo }: Omit<Workload, "baselineMedian">,
+  serialized: string,
+): BenchmarkWorkload {
+  const paletteHash = sha256(serialized);
+  let apiPaletteHash = options.api ? paletteHash : null;
+  if (options.api && options["entries-json"] !== undefined) {
+    const keys = new Set(entries.map((entry) => `${entry.part_id}:${entry.color_id}`));
+    apiPaletteHash = sha256(benchmarkJson(getCatalogEntries(keys, options.catalog)));
+  }
+  return {
+    report_version: 1,
+    entries: entries.length,
+    palette_sha256: paletteHash,
+    api_palette_sha256: apiPaletteHash,
+    image_sha256: sha256(photo),
+    size: options.size,
+    cap: options.cap ?? null,
+    runs: options.runs,
+    api: options.api,
+    profiled: options.profile !== undefined,
+    bun_revision: Bun.revision,
+    platform: process.platform,
+    arch: process.arch,
+  };
 }
 async function setup(options: BenchmarkOptions): Promise<Workload> {
   // The PNG preserves fixture() from apps/api/scripts/benchmark_generation.py at 22c64f2.
@@ -131,14 +162,26 @@ async function setup(options: BenchmarkOptions): Promise<Workload> {
   const started = performance.now();
   const entries = await loadEntries(options);
   const serialized = benchmarkJson(entries);
+  const workload = {
+    setupSeconds: (performance.now() - started) / 1000,
+    header: workloadHeader({ options, entries, photo }, serialized),
+  };
+  const baselineMedian =
+    options.baseline === undefined
+      ? undefined
+      : readBaseline(
+          await Bun.file(options.baseline).text(),
+          workload.header,
+          options["expect-signature"],
+        );
   if (options["export-entries"] !== undefined) {
     await Bun.write(options["export-entries"], serialized);
   }
   await Bun.write(
     Bun.stdout,
-    `${JSON.stringify({ palette_setup_seconds: (performance.now() - started) / 1000, entries: entries.length, palette_sha256: sha256(serialized), image_sha256: sha256(photo) })}\n`,
+    `${JSON.stringify({ palette_setup_seconds: workload.setupSeconds, ...workload.header })}\n`,
   );
-  return { options, entries, photo };
+  return { options, entries, photo, baselineMedian };
 }
 async function profileRuns(work: Workload, path: string) {
   const result = await profile(timedRuns, 1000, work);
