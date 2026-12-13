@@ -16,12 +16,9 @@
 | Catalog      | Set of LEGO pieces/colors the mapper may use  |
 | Quantization | Reducing image colors to the allowed palette  |
 
-## Verification skills
+## Verification
 
-- **Frontend:** `.cursor/skills/lego-art-frontend/SKILL.md`
-- **Backend:** `.cursor/skills/lego-art-backend/SKILL.md`
-
-Run the full sequence for the side you changed before finishing a task.
+Run the checks for your change in [VERIFICATION.md](../VERIFICATION.md).
 
 ## Runtime
 
