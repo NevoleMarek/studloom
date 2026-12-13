@@ -10,7 +10,9 @@ import { createMosaicRepository } from "@api/domains/mosaics/memory-repository";
 import { demoMosaic } from "@api/domains/mosaics/demo";
 import { createApp } from "@api/main";
 
+const mosaicCache = createMosaicRepository();
 const app = createApp({
+  mosaics: mosaicCache,
   version: "test",
   log: () => {},
   assetBaseUrl: "/assets",
@@ -92,7 +94,7 @@ function paintedImage() {
   return form;
 }
 
-test("a painted red photo uses red starter tiles after excluding three tile designs", async () => {
+test("a painted red photo caches only the generated mosaic using the remaining red tile design", async () => {
   const selected = await jsonPost(`${mosaicPath}/selections`, {
     collections: ["basic"],
     all_supported: true,
@@ -115,7 +117,10 @@ test("a painted red photo uses red starter tiles after excluding three tile desi
     asset_base_url: "/assets",
   });
   expect(new Set(mosaic.cells.map((cell) => `${cell.p}:${cell.c}`))).toEqual(new Set(["3069b:4"]));
-  expect(await responseJson(app.request(`${mosaicPath}/${mosaic.id}`))).toEqual(mosaic);
+  expect({
+    retrieved: await responseJson(app.request(`${mosaicPath}/${mosaic.id}`)),
+    cached: mosaicCache.getMosaic(mosaic.id),
+  }).toEqual({ retrieved: mosaic, cached: mosaic });
 });
 
 test("an uploaded build restores with a fresh exportable ID and identical placed pieces", async () => {
@@ -183,11 +188,23 @@ test("an XML download with omissions requires explicit partial consent", async (
   expect(await partial.text()).toContain("<MINQTY>130</MINQTY>");
 });
 
-test("an extra quantity above 99999 returns 422", async () => {
+test.each([null, "{}", '{"extras":null}'])(
+  "a BrickLink POST with %p instead of an extras array returns 422",
+  async (body) => {
+    const response = await app.request(exportPath, { method: "POST", body });
+    expect(response.status).toBe(422);
+  },
+);
+
+test("a BrickLink POST with an empty extras array returns the placed inventory", async () => {
+  const response = await jsonPost(exportPath, { extras: [] });
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual(await responseJson(app.request(exportPath)));
+});
+
+test.each([-1, 0.5, 100_000])("an invalid extra quantity %d returns 422", async (quantity) => {
   expect(
-    await status(
-      jsonPost(exportPath, { extras: [{ part_id: "3070b", color_id: 0, quantity: 100_000 }] }),
-    ),
+    await status(jsonPost(exportPath, { extras: [{ part_id: "3070b", color_id: 0, quantity }] })),
   ).toBe(422);
 });
 

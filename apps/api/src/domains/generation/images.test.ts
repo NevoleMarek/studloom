@@ -89,7 +89,7 @@ test("transparency composites over white before matching on a green baseplate", 
 });
 
 test.each([0, 90, 180, 270] as const)(
-  "distinguishes a printed face rotated %i degrees from a solid color with the same mean",
+  "matches the rotated %i-degree print to plate paint by family despite its 24-LDU height",
   async (rotation) => {
     const samples = [
       "FF0000",
@@ -110,6 +110,9 @@ test.each([0, 90, 180, 270] as const)(
       "FFFFFF",
     ];
     const print = part("z-print", [1, 1], {
+      decorated: true,
+      brick_family: "plates",
+      height_ldu: 24,
       artwork: {
         image_url: "data:image/png;base64,AA==",
         width: 1,
@@ -124,8 +127,8 @@ test.each([0, 90, 180, 270] as const)(
     });
     const mosaic = await generateMosaic(
       await photo(4, 4, samples).rotate(rotation).png().toBuffer(),
-      { width: 1, height: 1 },
-      [part("solid", [1, 1], { rgb: "808080" }), print],
+      { width: 1, height: 1, piece_type_mask: { width: 1, height: 1, cells: "2" } },
+      [part("solid", [1, 1], { brick_family: "plates", rgb: "808080" }), print],
     );
     expect(mosaic.placements.map((piece) => [piece.p, piece.rotation])).toEqual([
       ["z-print", rotation],

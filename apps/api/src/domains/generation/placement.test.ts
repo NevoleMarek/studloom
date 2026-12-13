@@ -116,20 +116,43 @@ test.each([
   },
 );
 
-test("packing rejects a shorter layout that erases a dark endpoint", async () => {
-  const bytes = await photo(5, 1, ["050505", "141414", "141414", "141414", "000000"])
-    .png()
-    .toBuffer();
+test.each([
+  ["060206", 300, ["three", "two"]],
+  ["060205", 300.4, ["one", "three", "one"]],
+] as const)(
+  "fewer pieces with first pixel %s and board-wide error increase %d",
+  async (first, _increase, expected) => {
+    // Balanced matches the three middle studs exactly and uses black at both ends.
+    // Two larger pieces make every stud 1E0701: only the endpoint errors change.
+    const longPieceRgb = "1E0701";
+    const bytes = await photo(5, 1, [first, longPieceRgb, longPieceRgb, longPieceRgb, "000000"])
+      .png()
+      .toBuffer();
+    const mosaic = await generateMosaic(
+      bytes,
+      { width: 5, height: 1, fill_strategy: "fewer_pieces" },
+      [
+        part("one", [1, 1]),
+        part("two", [2, 1], { rgb: longPieceRgb }),
+        part("three", [3, 1], { rgb: longPieceRgb }),
+      ],
+    );
+    expect(mosaic.placements.map((piece) => piece.p)).toEqual([...expected]);
+  },
+);
+
+test("an equally short packing keeps the balanced layout's more accurate first stud", async () => {
+  const bytes = await photo(3, 1, ["000000", "050505", "050505"]).png().toBuffer();
   const mosaic = await generateMosaic(
     bytes,
-    { width: 5, height: 1, fill_strategy: "fewer_pieces" },
+    { width: 3, height: 1, fill_strategy: "fewer_pieces" },
     [
       part("one", [1, 1]),
-      part("two", [2, 1], { rgb: "141414" }),
-      part("three", [3, 1], { rgb: "141414" }),
+      part("two", [2, 1], { rgb: "050505" }),
+      part("three", [3, 1], { rgb: "FFFFFF" }),
     ],
   );
-  expect(mosaic.placements.map((piece) => piece.p)).toEqual(["one", "three", "one"]);
+  expect(mosaic.placements.map((piece) => piece.p)).toEqual(["one", "two"]);
 });
 
 test.each([
@@ -201,20 +224,90 @@ test("a painted seam keeps tiles and bricks on their own sides as their black su
   );
 });
 
-test("painted dominos reserve every stud in a rotated envelope", async () => {
-  const mosaic = await generateMosaic(
-    await blackPhoto(),
-    { width: 2, height: 2, piece_type_mask: { width: 2, height: 2, cells: "1212" } },
-    [
-      part("plate", [2, 1], { brick_family: "plates" }),
-      part("tile", [2, 1], { brick_family: "tiles" }),
-    ],
+test.each(["1212", "1200"])(
+  "mask %s places vertical dominos over compatible painted or Any studs",
+  async (cells) => {
+    const mosaic = await generateMosaic(
+      await blackPhoto(),
+      { width: 2, height: 2, piece_type_mask: { width: 2, height: 2, cells } },
+      [
+        part("plate", [2, 1], { brick_family: "plates" }),
+        part("tile", [2, 1], { brick_family: "tiles" }),
+      ],
+    );
+    expect(mosaic.placements.map((piece) => [piece.p, piece.rotation])).toEqual([
+      ["tile", 90],
+      ["plate", 90],
+    ]);
+  },
+);
+
+function cutawayPalette() {
+  return [
+    part("cutaway", [3, 3], {
+      brick_family: "tiles",
+      shape_profile: {
+        outline: [
+          [0, 0],
+          [3, 0],
+          [3, 2],
+          [2, 2],
+          [2, 3],
+          [0, 3],
+        ],
+        holes: [
+          [
+            [1, 1],
+            [2, 1],
+            [2, 2],
+            [1, 2],
+          ],
+        ],
+        studs: [],
+        surface: "flat",
+        slope_axis: null,
+        low_height_ldu: null,
+      },
+    }),
+    part("plate", [1, 1], { brick_family: "plates" }),
+  ];
+}
+
+test("all-Any paint preserves the unmasked cutaway tile's complete placement", async () => {
+  const bytes = await blackPhoto();
+  const options = { width: 3, height: 3, baseplate_rgb: "000000" };
+  const entries = cutawayPalette();
+  const plain = await generateMosaic(bytes, options, entries);
+  const any = await generateMosaic(
+    bytes,
+    { ...options, piece_type_mask: { width: 3, height: 3, cells: "000000000" } },
+    entries,
   );
-  expect(mosaic.placements.map((piece) => [piece.p, piece.rotation])).toEqual([
-    ["tile", 90],
-    ["plate", 90],
-  ]);
+  expect(plain.placements.map((piece) => piece.p)).toEqual(["cutaway"]);
+  expect(any.placements).toEqual(plain.placements);
 });
+
+test.each([
+  ["center hole", "000020000"],
+  ["exposed corner", "000000002"],
+])(
+  "painting a plate in the %s rules out the tile's entire attachment envelope",
+  async (_detail, cells) => {
+    const mosaic = await generateMosaic(
+      await blackPhoto(),
+      {
+        width: 3,
+        height: 3,
+        baseplate_rgb: "000000",
+        piece_type_mask: { width: 3, height: 3, cells },
+      },
+      cutawayPalette(),
+    );
+    expect(mosaic.placements.map((piece) => piece.p)).toEqual(
+      Array.from({ length: 9 }, () => "plate"),
+    );
+  },
+);
 
 test("missing painted families report a mask-specific recovery", async () => {
   const pending = generateMosaic(

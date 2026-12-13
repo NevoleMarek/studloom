@@ -52,3 +52,32 @@ for (const tab of ["Brush", "Mosaic", "Buying List"]) {
     await expect(page.getByLabel("Choose image", { exact: true })).toBeFocused();
   });
 }
+
+async function checkOrientedMosaic(page: Page) {
+  const board = page.getByRole("group", { name: "32 by 32 stud mosaic" });
+  const piece = board.getByRole("button");
+  await expect(piece).toHaveAccessibleName(/column 1, row 1, .*Blue$/u);
+  await piece.press("End");
+  await expect(piece).toHaveAccessibleName(/column 32, row 32, .*Red$/u);
+}
+
+test("an EXIF-rotated portrait centers the crop in the displayed orientation", async ({ page }) => {
+  await page.goto("/");
+  // The 80×40 JPEG rotates clockwise: the white end bands sit above and below its blue-left/red-right center.
+  await page.locator('input[accept*="image"]').setInputFiles("e2e/fixtures/oriented-portrait.jpg");
+  const source = page.getByRole("img", { name: "Source image" });
+  expect(await source.evaluate((image) => image.clientHeight / image.clientWidth)).toBeCloseTo(2);
+  const generated = page.waitForRequest(
+    (request) => new URL(request.url()).pathname === "/v1/mosaics",
+  );
+  await page.getByRole("button", { name: "Use 1×1 tiles" }).click();
+  const request = await generated;
+  const query = new URL(request.url()).searchParams;
+  expect(["crop_x", "crop_y", "crop_width", "crop_height"].map((key) => query.get(key))).toEqual([
+    "0",
+    "0.25",
+    "1",
+    "0.5",
+  ]);
+  await checkOrientedMosaic(page);
+});

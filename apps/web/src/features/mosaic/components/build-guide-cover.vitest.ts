@@ -11,6 +11,8 @@ import {
 import { afterEach, expect, it, vi } from "vitest";
 import { ANCHOR_INK, drawGuideEdges } from "./build-guide-anchor";
 import { prepareCoverTitle } from "./build-guide-cover";
+import { createGuideLocators } from "./build-guide-pdf-locator";
+import { createGuidePage } from "./build-guide-pdf-page";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -133,7 +135,7 @@ it.each([
 ])(
   "fits long names within the cover and marks truncation only when necessary ($complete)",
   async ({ title, complete }) => {
-    const { runs, layout } = await printTitle(title);
+    const { page, runs, layout } = await printTitle(title);
     const printed = runs.map(([text]) => text).join("");
     if (complete) expect(printed).toBe(title.toUpperCase());
     else expect(printed).toMatch(/…$/u);
@@ -141,12 +143,58 @@ it.each([
     expect(layout!.height).toBeLessThanOrEqual((30 * 72) / 25.4);
     for (const [text, options] of runs) {
       expect(options!.size).toBeGreaterThanOrEqual(21);
-      expect(
-        options!.font!.widthOfTextAtSize(text, options!.size!),
-      ).toBeLessThan((252 * 72) / 25.4);
+      const width = options!.font!.widthOfTextAtSize(text, options!.size!);
+      expect(width).toBeLessThan((252 * 72) / 25.4);
+      const left = options!.x!;
+      const right = page.getWidth() - left - width;
+      // The title centers its ink, so the advance box can differ by a glyph's side bearing.
+      expect(Math.abs(left - right)).toBeLessThan(options!.size! / 5);
     }
   },
 );
+
+it("locates an enlarged step within the whole mosaic without printing labels", async () => {
+  const pdf = await PDFDocument.create();
+  const font = await pdf.embedFont("Helvetica");
+  const layout = createGuidePage(pdf, font, font, font, () => {});
+  const page = pdf.addPage();
+  const rectangles = vi.spyOn(page, "drawRectangle");
+  const { drawStepLocator } = createGuideLocators(
+    layout,
+    { x: 0, y: 0, width: 96, height: 64 },
+    32,
+  );
+  drawStepLocator(
+    page,
+    { x: 32, y: 0, width: 64, height: 32 },
+    { x: 48, y: 8, width: 24, height: 16 },
+    [],
+  );
+  const boxes = rectangles.mock.calls.map(([box]) => box!);
+  const whole = boxes.reduce((largest, box) =>
+    box.width! > largest.width! ? box : largest,
+  );
+  const relativeBoxes = boxes.map((box) => [
+    (box.x! - whole.x!) / whole.width!,
+    (box.y! - whole.y!) / whole.height!,
+    box.width! / whole.width!,
+    box.height! / whole.height!,
+  ]);
+  expect(relativeBoxes).toContainEqual([
+    expect.closeTo(1 / 3),
+    expect.closeTo(0.5),
+    expect.closeTo(2 / 3),
+    expect.closeTo(0.5),
+  ]);
+  expect(relativeBoxes).toContainEqual([
+    expect.closeTo(0.5),
+    expect.closeTo(5 / 8),
+    expect.closeTo(0.25),
+    expect.closeTo(0.25),
+  ]);
+  const [printed] = (await PDFDocument.load(await pdf.save())).getPages();
+  expect(printedText(printed)).toEqual([]);
+});
 
 it("marks every stud on real edges, highlights the starter across a seam and leaves cropped sides unmarked", async () => {
   const pdf = await PDFDocument.create();

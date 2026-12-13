@@ -73,6 +73,40 @@ jobs:
           else
             bun run test
           fi
+      - name: Smoke-test Compose for packaging changes
+        env:
+          BASE_REV: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GIT_SHA: ${{ github.sha }}
+          COMPOSE_PROJECT_NAME: studloom-smoke
+          APP_PORT: "4387"
+          PORT: "4388"
+        run: |
+          if git rev-parse --verify --quiet "$BASE_REV^{commit}" >/dev/null &&
+             git diff --quiet "$BASE_REV" HEAD -- Dockerfile .dockerignore 'compose*.yaml' \
+               ':(glob)**/package.json' bun.lock bunfig.toml ':(glob)**/tsconfig*.json' \
+               apps/web/vite.config.ts apps/web/index.html apps/api/src/index.ts apps/api/src/app/web.ts \
+               .github/workflows/ci.yml .github/actions/setup-bun/action.yml e2e/compose.smoke.ts; then
+            exit 0
+          fi
+          set -o pipefail
+          catalog_fixture=$(mktemp)
+          authored=$(bun -p 'JSON.stringify(require("./compose.catalog.yaml"))')
+          LEGO_ART_CATALOG_DB="$catalog_fixture" docker compose -f compose.yaml -f compose.catalog.yaml config --format json |
+            jq -e --arg source "$catalog_fixture" --arg target /catalog/catalog.sqlite --argjson authored "$authored" '
+              # Compose v2.38 omits an explicitly false create_host_path in its JSON.
+              def no_host_creation:
+                if .bind | has("create_host_path") then .bind.create_host_path == false
+                else (.bind | type == "object") and any($authored.services.app.volumes[];
+                  .type == "bind" and .target == $target and .bind.create_host_path == false) end;
+              .services.app |
+              .environment.LEGO_ART_CATALOG_DB == $target and
+              any(.volumes[]; .type == "bind" and .source == $source and .target == $target and
+                  .read_only == true and no_host_creation) or error("Unexpected catalog mount or database path")
+            ' >/dev/null
+          trap 'docker compose down' EXIT
+          docker compose up --build --detach
+          curl --silent --show-error --fail --connect-timeout 2 --max-time 4 --retry 15 --retry-all-errors --retry-delay 1 --retry-max-time 30 "http://127.0.0.1:$PORT/api/health" >/dev/null
+          bun test ./e2e/compose.smoke.ts
 
   e2e:
     runs-on: ubuntu-24.04

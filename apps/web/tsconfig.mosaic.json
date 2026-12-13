@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "./tsconfig.browser.json",
   "compilerOptions": {
     "strict": true,
     "composite": true,
@@ -10,12 +10,7 @@
     "noUncheckedIndexedAccess": false,
     "exactOptionalPropertyTypes": false,
     "noImplicitOverride": false,
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "jsx": "react-jsx",
-    "types": ["vite/client", "bun"],
-    "paths": {
-      "vitest": ["./node_modules/vitest"]
-    }
+    "lib": ["ESNext", "DOM", "DOM.Iterable"]
   },
   "include": ["src/features/mosaic"]
 }

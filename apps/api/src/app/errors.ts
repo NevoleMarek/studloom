@@ -1,7 +1,6 @@
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
-import { addEventFields, errorFields } from "@api/app/request-event";
 
 export class AppError extends Error {
   public readonly status: ContentfulStatusCode;
@@ -35,7 +34,6 @@ export function queryError(
 }
 
 export function handleError(error: Error, c: Context) {
-  addEventFields(c, errorFields(error));
   if (error instanceof AppError) {
     return c.json({ detail: error.detail }, error.status);
   }

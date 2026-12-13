@@ -1,3 +1,4 @@
+import { buildBuyingList, buyingListResponseSchema } from "./buying-list";
 import { expect, test } from "bun:test";
 import { mosaicPlacementSchema, mosaicResponseSchema } from "./mosaic";
 import { seamCoverage } from "./seam-coverage";
@@ -104,4 +105,52 @@ test("single baseplates and legacy mosaics with unknown plate size omit the join
     seamCoverage({ baseplate_size: 32, width: 32, height: 32, cells: [], catalog_entries: [] }),
   ).toBeNull();
   expect(seamCoverage({ width: 16, height: 16, cells: [], catalog_entries: [] })).toBeNull();
+});
+
+const placements = [
+  { ...first, p: "tile10", c: 1, width: 2 },
+  { ...first, p: "tile02", c: 9 },
+  { ...first, p: "tile2", c: 9 },
+  { ...first, p: "tile10", c: 1, rotation: 90, height: 2 },
+  { ...first, p: "tile2", c: 2 },
+];
+
+const baseline = {
+  total_pieces: 5,
+  rows: [
+    { part_id: "tile2", color_id: 2, quantity: 1 },
+    { part_id: "tile02", color_id: 9, quantity: 1 },
+    { part_id: "tile2", color_id: 9, quantity: 1 },
+    { part_id: "tile10", color_id: 1, quantity: 2 },
+  ],
+};
+
+test.each([undefined, {}, { extras: [] }])(
+  "without extras (%j), rotations combine and natural part/color ties retain insertion order",
+  (options) => {
+    expect(buildBuyingList(placements, options)).toEqual(baseline);
+  },
+);
+
+test("repeated extras combine with placements beyond the per-extra limit and an extra-only print keeps its own row", () => {
+  const options = {
+    extras: [
+      { part_id: "tile02", color_id: 9, quantity: 99_999 },
+      { part_id: "tile02", color_id: 9, quantity: 2 },
+      { part_id: "tile2pr3", color_id: 2, quantity: 7 },
+    ],
+  };
+  const expected = {
+    total_pieces: 100_013,
+    rows: [
+      { part_id: "tile2", color_id: 2, quantity: 1 },
+      { part_id: "tile02", color_id: 9, quantity: 100_002 },
+      { part_id: "tile2", color_id: 9, quantity: 1 },
+      { part_id: "tile2pr3", color_id: 2, quantity: 7 },
+      { part_id: "tile10", color_id: 1, quantity: 2 },
+    ],
+  };
+  expect(buyingListResponseSchema.parse(buildBuyingList(placements, options))).toEqual(expected);
+  expect(buildBuyingList(placements, options)).toEqual(expected);
+  expect(buildBuyingList(placements)).toEqual(baseline);
 });

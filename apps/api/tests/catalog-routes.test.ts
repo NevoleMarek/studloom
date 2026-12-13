@@ -1,8 +1,8 @@
 import { Database } from "bun:sqlite";
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { buildCatalog } from "@api/domains/ingest/ingest";
-import { copyFile, mkdir, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { type Fixture, workspace } from "@api/domains/ingest/fixture.test-support";
+import { copyFile } from "node:fs/promises";
 import paths from "node:path";
 import {
   PALETTE_REVISION,
@@ -14,35 +14,36 @@ import { buildApp } from "@api/app/build-app";
 import { getCatalogEntries, getSupportedCatalogEntries } from "@api/domains/catalog/repository";
 import { createCatalogRoutes } from "@api/domains/catalog/routes";
 
-const directory = paths.join(tmpdir(), `lego-catalog-${crypto.randomUUID()}`);
-const path = paths.join(directory, "catalog.sqlite");
+let fixture: Fixture;
 const bytes = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9WLjmHEAAAAASUVORK5CYII=",
   "base64",
 );
 const digest = new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
-const app = buildApp({ version: "test", log: () => {} }).route(
-  "/catalog",
-  createCatalogRoutes(path),
-);
+const app = buildApp({ version: "test", log: () => {} });
 const stub = buildApp({ version: "test", log: () => {} }).route(
   "/catalog",
   createCatalogRoutes(null),
 );
 
-const csv = (name: string) => paths.join(import.meta.dir, "fixtures/rebrickable", `${name}.csv`);
-
 beforeAll(async () => {
-  await mkdir(directory);
+  fixture = await workspace();
+  app.route("/catalog", createCatalogRoutes(fixture.options.outputDb));
   await buildCatalog({
-    partCategoriesCsv: csv("part_categories"),
-    partsCsv: csv("parts"),
-    colorsCsv: csv("colors"),
-    elementsCsv: csv("elements"),
-    outputDb: path,
+    ...fixture.options,
+    themesCsv: await fixture.write("themes", "id,name,parent_id\n1,Parent,\n2,Child,1\n3,Other,"),
+    setsCsv: await fixture.write("sets", "set_num,year,theme_id\nfirst,2020,2\nsecond,2021,2"),
+    inventoriesCsv: await fixture.write(
+      "inventories",
+      "id,set_num,version\n11,first,1\n12,second,1",
+    ),
+    inventoryPartsCsv: await fixture.write(
+      "inventory_parts",
+      "inventory_id,part_num,color_id\n11,98138pb01,0\n12,98138pb01,0\n12,3070b,0",
+    ),
     revision: "catalog-test",
   });
-  using db = new Database(path);
+  using db = new Database(fixture.options.outputDb);
   const face = {
     image_sha256: digest,
     image_url: `data:image/png;base64,${bytes.toString("base64")}`,
@@ -67,18 +68,10 @@ beforeAll(async () => {
     JSON.stringify({ ...geometry, decorated: true, artwork_by_color: { "0": face } }),
     "98138pb01",
   );
-  db.run(`UPDATE colors SET rgb='invalid' WHERE color_id=4;
-    CREATE TABLE themes(theme_id INTEGER PRIMARY KEY, name TEXT, parent_id INTEGER);
-    CREATE TABLE theme_sets(set_num TEXT, theme_id INTEGER);
-    CREATE TABLE theme_inventories(inventory_id INTEGER,set_num TEXT);
-    CREATE TABLE theme_inventory_parts(inventory_id INTEGER,part_id TEXT,color_id INTEGER);
-    INSERT INTO themes VALUES(1,'Parent',NULL),(2,'Child',1),(3,'Other',NULL);
-    INSERT INTO theme_sets VALUES('first',2),('second',2);
-    INSERT INTO theme_inventories VALUES(11,'first'),(12,'second');
-    INSERT INTO theme_inventory_parts VALUES(11,'98138pb01',0),(12,'98138pb01',0),(12,'3070b',0);`);
+  db.run("UPDATE colors SET rgb='invalid' WHERE color_id=4");
 });
 afterAll(async () => {
-  await rm(directory, { recursive: true, force: true });
+  await fixture?.[Symbol.asyncDispose]();
 });
 
 test("the offline tile browser offers square and round tiles with their physical profiles", async () => {
@@ -123,16 +116,37 @@ test("search paginates observed pairs, including a color excluded from image map
   const literal = await app.request("/catalog/parts?q=%25");
   expect(partCatalogResponseSchema.parse(await literal.json()).total).toBe(0);
   expect(
-    getSupportedCatalogEntries(new Set(["98138pb01:0"]), undefined, path).map((value) => [
-      value.part_id,
-      value.color_id,
-    ]),
+    getSupportedCatalogEntries(new Set(["98138pb01:0"]), undefined, fixture.options.outputDb).map(
+      (value) => [value.part_id, value.color_id],
+    ),
   ).toEqual([["3070b", 0]]);
 });
 
+test("decorated search ranks verified prints first and returns no matches within Basic", async () => {
+  const copy = paths.join(fixture.dir, "decorated.sqlite");
+  await copyFile(fixture.options.outputDb, copy);
+  using db = new Database(copy);
+  // Only the higher color ID has verified artwork, so sorting by color alone would put it last.
+  db.run(`UPDATE colors SET rgb='C91A09' WHERE color_id=4;
+    UPDATE parts SET geometry=json_remove(json_set(geometry,'$.artwork_by_color.4',
+      json_extract(geometry,'$.artwork_by_color.0')),'$.artwork_by_color.0') WHERE part_id='98138pb01'`);
+  const routes = createCatalogRoutes(copy);
+  const decorated = await routes.request("/parts?decorated=true");
+  const page = partCatalogResponseSchema.parse(await decorated.json());
+  expect(page.entries.map(({ part_id, color_id }) => [part_id, color_id])).toEqual([
+    ["98138pb01", 4],
+    ["98138pb01", 0],
+  ]);
+  const basic = await routes.request("/parts?collections=basic&decorated=true");
+  expect(partCatalogResponseSchema.parse(await basic.json())).toMatchObject({
+    total: 0,
+    entries: [],
+  });
+});
+
 test("a revised SQLite palette resolves the same selection key to its new color", async () => {
-  const revised = paths.join(directory, "revised.sqlite");
-  await copyFile(path, revised);
+  const revised = paths.join(fixture.dir, "revised.sqlite");
+  await copyFile(fixture.options.outputDb, revised);
   const keys = new Set(["3070b:0"]);
   expect(getCatalogEntries(keys, revised)[0]?.rgb).toBe("05131D");
   using db = new Database(revised);
@@ -156,7 +170,11 @@ test("parent theme counts its descendant print once across inventories and colle
   const page = partCatalogResponseSchema.parse(await parts.json());
   expect(page.total).toBe(1);
   expect(page.entries).toMatchObject([{ part_id: "98138pb01", color_id: 0 }]);
-  const selected = getSupportedCatalogEntries(new Set(), ["basic", "theme:1"], path);
+  const selected = getSupportedCatalogEntries(
+    new Set(),
+    ["basic", "theme:1"],
+    fixture.options.outputDb,
+  );
   expect(selected.map((value) => [value.part_id, value.color_id])).toEqual([
     ["3070b", 0],
     ["98138pb01", 0],

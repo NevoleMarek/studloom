@@ -1,17 +1,9 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "./tsconfig.browser.json",
   "compilerOptions": {
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "jsx": "react-jsx",
-    "types": ["vite/client", "bun"],
-    "paths": {
-      "@/*": ["./src/*"],
-      "@api/*": ["../api/src/*"],
-      "@lego-art/api": ["../api/src/main.ts"],
-      "@lego-art/shared": ["../../packages/shared/src/index.ts"]
-    }
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
   },
-  "include": ["src", "vite.config.ts", "vitest.config.ts"],
+  "include": ["src", "scripts/api-type-contract.ts", "vite.config.ts", "vitest.config.ts"],
   "exclude": ["src/features/mosaic"],
   "references": [
     {

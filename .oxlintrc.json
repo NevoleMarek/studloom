@@ -25,8 +25,7 @@
   },
   "settings": {
     "shadcn": {
-      "ui": "@/components/ui",
-      "note": "See apps/web/design-system.md."
+      "ui": "@/components/ui"
     }
   },
   "rules": {
@@ -217,7 +216,7 @@
               },
               {
                 "group": ["*.css", "**/*.css"],
-                "message": "Only the entry files (main.tsx and the gallery's main.tsx) import CSS, and only src/index.css; style with the components in components/ui."
+                "message": "Import stylesheets from the app or gallery entry point."
               }
             ]
           }
@@ -242,7 +241,7 @@
               },
               {
                 "group": ["*.css", "**/*.css"],
-                "message": "Only the entry files (main.tsx and the gallery's main.tsx) import CSS, and only src/index.css; style with the components in components/ui."
+                "message": "Import stylesheets from the app or gallery entry point."
               }
             ]
           }
@@ -272,7 +271,7 @@
               },
               {
                 "group": ["*.css", "**/*.css"],
-                "message": "Only the entry files (main.tsx and the gallery's main.tsx) import CSS, and only src/index.css; style with the components in components/ui."
+                "message": "Import stylesheets from the app or gallery entry point."
               }
             ]
           }

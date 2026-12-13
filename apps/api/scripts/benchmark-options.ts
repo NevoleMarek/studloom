@@ -2,6 +2,7 @@ import { parseArgs } from "node:util";
 import { z } from "zod";
 
 const options = {
+  baseline: { type: "string" },
   catalog: { type: "string" },
   "expect-signature": { type: "string" },
   "max-median-ms": { type: "string" },
@@ -29,6 +30,7 @@ export const help = `Usage: bun scripts/benchmark-generation.ts [options]
   --runs N                Number of timed runs (default: 2)
   --expect-signature HEX  Fail if a placement signature differs in any timed run
   --max-median-ms MS      Fail if the median timed run exceeds this budget
+  --baseline PATH         Compare with a matching unprofiled JSONL report
   --profile PATH          Save a JavaScriptCore sampling profile and report hotspots
   --api                   Include in-process selection, generation and serialization`;
 
@@ -37,23 +39,29 @@ const integer = z
   .regex(/^[+-]?\d+$/u)
   .transform(Number)
   .pipe(z.int());
-const settings = z.object({
-  catalog: z.string().default(""),
-  "expect-signature": z
-    .string()
-    .regex(/^[a-f0-9]{64}$/u)
-    .optional(),
-  "max-median-ms": z.coerce.number().positive().optional(),
-  "export-entries": z.string().optional(),
-  "entries-json": z.string().optional(),
-  image: z.string().optional(),
-  size: integer.pipe(z.literal([32, 48, 64, 96, 144])).default(32),
-  palette: z.enum(["solid", "printed", "mixed"]).default("mixed"),
-  cap: integer.optional(),
-  runs: integer.pipe(z.number().positive()).default(2),
-  profile: z.string().optional(),
-  api: z.boolean().default(false),
-});
+const settings = z
+  .object({
+    baseline: z.string().min(1).optional(),
+    catalog: z.string().default(""),
+    "expect-signature": z
+      .string()
+      .regex(/^[a-f0-9]{64}$/u)
+      .optional(),
+    "max-median-ms": z.coerce.number().positive().optional(),
+    "export-entries": z.string().optional(),
+    "entries-json": z.string().optional(),
+    image: z.string().optional(),
+    size: integer.pipe(z.literal([32, 48, 64, 96, 144])).default(32),
+    palette: z.enum(["solid", "printed", "mixed"]).default("mixed"),
+    cap: integer.optional(),
+    runs: integer.pipe(z.number().positive()).default(2),
+    profile: z.string().optional(),
+    api: z.boolean().default(false),
+  })
+  .refine(
+    (value) => value.baseline === undefined || value.profile === undefined,
+    "Baseline comparison requires unprofiled JSONL runs",
+  );
 export type BenchmarkOptions = z.output<typeof settings>;
 export function readOptions() {
   const { values } = parseArgs({ args: Bun.argv.slice(2), options });

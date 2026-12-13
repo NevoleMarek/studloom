@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["vite/client", "bun"],
+    "paths": {
+      "@api/*": ["../api/src/*"],
+      "@/*": ["./src/*"],
+      "vitest": ["./node_modules/vitest"]
+    }
+  }
+}

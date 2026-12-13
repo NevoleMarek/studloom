@@ -1,15 +1,8 @@
 import { type Locator, type Page, expect, test } from "@playwright/test";
-import {
-  PDFArray,
-  PDFDict,
-  PDFDocument,
-  PDFName,
-  PDFRawStream,
-  PDFRef,
-  decodePDFRawStream,
-} from "pdf-lib";
+import { PDFDict, PDFDocument, PDFName, PDFRef } from "pdf-lib";
 
-import { paintTile, uploadPhoto } from "./mosaic-actions";
+import { coverImage, pageImageColor, pageOperators } from "./pdf-artifact";
+import { addGreenExtra, paintTile, saveHistoricalSwatch, uploadPhoto } from "./mosaic-actions";
 import { mosaicResponseSchema } from "@lego-art/shared";
 
 async function checkInventory(page: Page) {
@@ -36,6 +29,10 @@ async function checkSavedProject(page: Page, path: string) {
   await openBuildGuide(page);
   await page.getByRole("spinbutton", { name: "Column" }).fill("12");
   expect(await download(page, "Save", path)).toBe("red.legoart");
+  return saveHistoricalSwatch(path);
+}
+
+async function reopenPaintedProject(page: Page, path: string) {
   await page.reload();
   await page.getByRole("radio", { name: "Green" }).check();
   await openOverUnsavedChanges(page, path);
@@ -70,20 +67,6 @@ async function checkXml(page: Page) {
   expect(xml).toContain("<MINQTY>1024</MINQTY>");
 }
 
-function pageOperators(pdf: PDFDocument, index: number) {
-  const contents = pdf.getPage(index).node.lookup(PDFName.of("Contents"));
-  const streams = contents instanceof PDFArray ? contents.asArray() : [contents];
-  return streams
-    .map((ref) => {
-      const stream = pdf.context.lookup(ref);
-      if (!(stream instanceof PDFRawStream)) {
-        throw new Error("Missing PDF page content stream");
-      }
-      return new TextDecoder().decode(decodePDFRawStream(stream).decode());
-    })
-    .join("\n");
-}
-
 function coverResource(resources: PDFDict, kind: string, alias = "") {
   const ref = resources.lookup(PDFName.of(kind), PDFDict).get(PDFName.of(alias));
   expect(ref).toBeInstanceOf(PDFRef);
@@ -108,15 +91,6 @@ function titleDrawing(resources: PDFDict, title: string, imageBottom: number) {
   };
 }
 
-function coverImage(resources: PDFDict, alias = "") {
-  const xObjects = resources.lookup(PDFName.of("XObject"), PDFDict);
-  const image = xObjects.lookup(PDFName.of(alias));
-  if (!(image instanceof PDFRawStream)) {
-    throw new Error("Missing PDF cover image");
-  }
-  return Bun.hash(image.getContents());
-}
-
 function coverDrawing(pdf: PDFDocument, index: number) {
   const page = pdf.getPage(index);
   const resources = page.node.lookup(PDFName.of("Resources"), PDFDict);
@@ -129,13 +103,21 @@ function coverDrawing(pdf: PDFDocument, index: number) {
   return {
     pageSize: page.getSize(),
     background: art.match(/^.* (?:rg|m|l)$/gmu),
-    image: coverImage(resources, images[0]?.groups?.image),
+    image: Bun.hash(coverImage(resources, images[0]?.groups?.image).getContents()),
     // The image scale matrix gives its printed width in PDF points.
     width: Number(
       /^(?<width>\d{2,}(?:\.\d+)?) 0 0 [\d.]+ 0 0 cm$/mu.exec(imageState)?.groups?.width,
     ),
     title: titleDrawing(resources, title, imageBottom),
   };
+}
+
+function checkCreamPaper(background: string[] | null) {
+  const paper = background?.find((operator) => operator.endsWith(" rg"));
+  const [red = 0, green = 0, blue = 0] = (paper ?? "").split(" ").map(Number);
+  expect(blue).toBeGreaterThan(0.8);
+  expect(green).toBeGreaterThan(blue);
+  expect(red).toBeGreaterThan(green);
 }
 
 function checkCoverDetail(pdf: PDFDocument) {
@@ -146,6 +128,7 @@ function checkCoverDetail(pdf: PDFDocument) {
     ...backStyle
   } = coverDrawing(pdf, pdf.getPageCount() - 1);
   expect(backStyle).toEqual(frontStyle);
+  checkCreamPaper(frontStyle.background);
   expect(detailImage).not.toBe(frontImage);
   const subject: unknown = JSON.parse(pdf.getSubject() ?? "{}");
   const widthInStuds = detailWidth / ((frontWidth / 32) * 4);
@@ -176,8 +159,22 @@ async function checkPdf(page: Page, path: string) {
   const pdf = await PDFDocument.load(await Bun.file(path).arrayBuffer());
   expect(pdf.getTitle()).toBe("Kia ora kiwis");
   checkCoverDetail(pdf);
-  // This single-plate build has a cover and one inventory page before the first step.
-  const labels = pageOperators(pdf, 2).match(/^.*\sT[Jj]$/gmu) ?? [];
+  checkGuidePages(pdf);
+}
+
+function checkGuidePages(pdf: PDFDocument) {
+  // Page 1 shows the saved blue mosaic. Its inventory comes immediately before the green extra.
+  for (const index of [0, 1]) {
+    const [red, green, blue] = pageImageColor(pdf, index);
+    // The exported face includes lighting, so allow a small difference from #1818E0.
+    expect(
+      Math.max(Math.abs(red - 24), Math.abs(green - 24), Math.abs(blue - 224)),
+      `Saved swatch on guide page ${index + 1}`,
+    ).toBeLessThan(20);
+  }
+  const [red, green, blueChannel] = pageImageColor(pdf, 2);
+  expect(green).toBeGreaterThan(2 * Math.max(red, blueChannel));
+  const labels = pageOperators(pdf, 3).match(/^.*\sT[Jj]$/gmu) ?? [];
   expect(labels, "Only the tray quantity, step number and footer appear on the step").toHaveLength(
     3,
   );
@@ -187,15 +184,31 @@ test("a painted photo reopens with its brush marks, buying list and downloadable
   page,
 }, testInfo) => {
   test.setTimeout(90_000);
+  await preparePaintedBuild(page);
+  const path = testInfo.outputPath("red.legoart");
+  const currentRed = await checkSavedProject(page, path);
+  await reopenPaintedProject(page, path);
+  await checkXml(page);
+  await checkPdf(page, testInfo.outputPath("build-guide.pdf"));
+  await checkRegeneratedColor(page, currentRed);
+});
+
+async function preparePaintedBuild(page: Page) {
   await uploadPhoto(page);
   await checkInventory(page);
   await checkBuildSummary(page);
   await paintTile(page);
   await checkInventory(page);
-  await checkSavedProject(page, testInfo.outputPath("red.legoart"));
-  await checkXml(page);
-  await checkPdf(page, testInfo.outputPath("build-guide.pdf"));
-});
+  await addGreenExtra(page);
+}
+
+async function checkRegeneratedColor(page: Page, currentRed: string) {
+  const regenerated = page.waitForResponse("**/v1/mosaics?*");
+  await page.getByRole("combobox", { name: "Fill strategy" }).selectOption("fewer_pieces");
+  const response = await regenerated;
+  const current = mosaicResponseSchema.parse(await response.json());
+  expect(current.catalog_entries.find((entry) => entry.color_id === 4)?.rgb).toBe(currentRed);
+}
 
 async function textInsets(control: Locator) {
   return control.evaluate((button) => {
