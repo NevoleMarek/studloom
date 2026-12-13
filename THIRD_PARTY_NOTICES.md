@@ -28,4 +28,4 @@ The production image includes its runtime notices at `/app/third-party/README.md
 
 ## Example artwork
 
-Studloom's five example images are original pixel art. The documentation's kingfisher portrait was generated with OpenAI ImageGen. The gallery, demo video and sample build guide show Studloom output. The sample PDF embeds Archivo Black and Liberation fonts credited above. [Example images](apps/web/public/examples/) · [Documentation media](docs/media/)
+Studloom's five example images are original pixel art. The documentation's kingfisher portrait was generated with OpenAI ImageGen. The gallery and sample build guide show Studloom output. The sample PDF embeds Archivo Black and Liberation fonts credited above. [Example images](apps/web/public/examples/) · [Documentation media](docs/media/)

@@ -4,7 +4,7 @@ Turn a photo into a mosaic you can build with LEGO pieces. Choose the pieces and
 
 ![A photo-style kingfisher image beside top and isometric views of its 48 × 48-stud mosaic](docs/media/hero.webp)
 
-[Watch the demo](docs/media/demo.mp4) · [See the gallery](docs/media/gallery.webp) · [Open the Kingfisher build guide (PDF)](docs/media/example-guide.pdf)
+[See the gallery](docs/media/gallery.webp) · [Open the Kingfisher build guide (PDF)](docs/media/example-guide.pdf)
 
 Studloom is an independent fan project. LEGO is a trademark of the LEGO Group, which does not sponsor or endorse this project. Clone it to make your own builds, or explore how the [mosaic generator](apps/api/src/domains/generation) fits real pieces to a photo.
 
@@ -45,7 +45,7 @@ docker compose -f compose.yaml -f compose.catalog.yaml up --build
 
 If the generator cannot cover the board, include a 1×1 piece in the required family or loosen the repetition cap. If an upload fails, check that the photo fits the 25 MiB and 16 megapixel limits.
 
-[Report a bug or suggest an improvement](https://github.com/NevoleMarek/studloom/issues/new). For security issues, use [private reporting](SECURITY.md). See [how photos and projects are stored](docs/PRIVACY.md) or [how to contribute](CONTRIBUTING.md).
+[Report a bug or suggest an improvement](https://github.com/NevoleMarek/studloom/issues/new). For security issues, use [private reporting](SECURITY.md). See [how to contribute](CONTRIBUTING.md).
 
 ## License
 
