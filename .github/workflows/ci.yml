@@ -73,6 +73,25 @@ jobs:
           else
             bun run test
           fi
+      - name: Smoke-test Compose for packaging changes
+        env:
+          BASE_REV: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GIT_SHA: ${{ github.sha }}
+          COMPOSE_PROJECT_NAME: studloom-smoke
+          APP_PORT: "4387"
+          PORT: "4388"
+        run: |
+          if git rev-parse --verify --quiet "$BASE_REV^{commit}" >/dev/null &&
+             git diff --quiet "$BASE_REV" HEAD -- Dockerfile .dockerignore 'compose*.yaml' \
+               ':(glob)**/package.json' bun.lock bunfig.toml ':(glob)**/tsconfig*.json' \
+               apps/web/vite.config.ts apps/web/index.html apps/api/src/index.ts apps/api/src/app/web.ts \
+               .github/workflows/ci.yml .github/actions/setup-bun/action.yml e2e/compose.smoke.ts; then
+            exit 0
+          fi
+          trap 'docker compose down' EXIT
+          docker compose up --build --detach
+          curl --silent --show-error --fail --retry 15 --retry-all-errors --retry-delay 1 "http://127.0.0.1:$PORT/api/health" >/dev/null
+          bun test ./e2e/compose.smoke.ts
 
   e2e:
     runs-on: ubuntu-24.04
