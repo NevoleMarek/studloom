@@ -1,7 +1,12 @@
 import { Database } from "bun:sqlite";
-import { expect, test } from "bun:test";
+import { beforeAll, expect, test } from "bun:test";
 import path from "node:path";
 import { type Fixture, workspace } from "./fixture.test-support";
+
+// Bun follows this dependency when selecting tests for the spawned CLI.
+beforeAll(async () => {
+  await import("./ingest-cli");
+});
 
 async function writeMappedCatalog(fixture: Fixture) {
   await fixture.write("part_categories", "id,name\n11,Bricks");
