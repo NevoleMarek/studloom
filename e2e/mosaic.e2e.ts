@@ -1,14 +1,7 @@
 import { type Locator, type Page, expect, test } from "@playwright/test";
-import {
-  PDFArray,
-  PDFDict,
-  PDFDocument,
-  PDFName,
-  PDFRawStream,
-  PDFRef,
-  decodePDFRawStream,
-} from "pdf-lib";
+import { PDFDict, PDFDocument, PDFName, PDFRef } from "pdf-lib";
 
+import { coverImage, pageOperators } from "./pdf-artifact";
 import { paintTile, uploadPhoto } from "./mosaic-actions";
 import { mosaicResponseSchema } from "@lego-art/shared";
 
@@ -70,20 +63,6 @@ async function checkXml(page: Page) {
   expect(xml).toContain("<MINQTY>1024</MINQTY>");
 }
 
-function pageOperators(pdf: PDFDocument, index: number) {
-  const contents = pdf.getPage(index).node.lookup(PDFName.of("Contents"));
-  const streams = contents instanceof PDFArray ? contents.asArray() : [contents];
-  return streams
-    .map((ref) => {
-      const stream = pdf.context.lookup(ref);
-      if (!(stream instanceof PDFRawStream)) {
-        throw new Error("Missing PDF page content stream");
-      }
-      return new TextDecoder().decode(decodePDFRawStream(stream).decode());
-    })
-    .join("\n");
-}
-
 function coverResource(resources: PDFDict, kind: string, alias = "") {
   const ref = resources.lookup(PDFName.of(kind), PDFDict).get(PDFName.of(alias));
   expect(ref).toBeInstanceOf(PDFRef);
@@ -108,15 +87,6 @@ function titleDrawing(resources: PDFDict, title: string, imageBottom: number) {
   };
 }
 
-function coverImage(resources: PDFDict, alias = "") {
-  const xObjects = resources.lookup(PDFName.of("XObject"), PDFDict);
-  const image = xObjects.lookup(PDFName.of(alias));
-  if (!(image instanceof PDFRawStream)) {
-    throw new Error("Missing PDF cover image");
-  }
-  return Bun.hash(image.getContents());
-}
-
 function coverDrawing(pdf: PDFDocument, index: number) {
   const page = pdf.getPage(index);
   const resources = page.node.lookup(PDFName.of("Resources"), PDFDict);
@@ -129,13 +99,21 @@ function coverDrawing(pdf: PDFDocument, index: number) {
   return {
     pageSize: page.getSize(),
     background: art.match(/^.* (?:rg|m|l)$/gmu),
-    image: coverImage(resources, images[0]?.groups?.image),
+    image: Bun.hash(coverImage(resources, images[0]?.groups?.image).getContents()),
     // The image scale matrix gives its printed width in PDF points.
     width: Number(
       /^(?<width>\d{2,}(?:\.\d+)?) 0 0 [\d.]+ 0 0 cm$/mu.exec(imageState)?.groups?.width,
     ),
     title: titleDrawing(resources, title, imageBottom),
   };
+}
+
+function checkCreamPaper(background: string[] | null) {
+  const paper = background?.find((operator) => operator.endsWith(" rg"));
+  const [red = 0, green = 0, blue = 0] = (paper ?? "").split(" ").map(Number);
+  expect(blue).toBeGreaterThan(0.8);
+  expect(green).toBeGreaterThan(blue);
+  expect(red).toBeGreaterThan(green);
 }
 
 function checkCoverDetail(pdf: PDFDocument) {
@@ -146,6 +124,7 @@ function checkCoverDetail(pdf: PDFDocument) {
     ...backStyle
   } = coverDrawing(pdf, pdf.getPageCount() - 1);
   expect(backStyle).toEqual(frontStyle);
+  checkCreamPaper(frontStyle.background);
   expect(detailImage).not.toBe(frontImage);
   const subject: unknown = JSON.parse(pdf.getSubject() ?? "{}");
   const widthInStuds = detailWidth / ((frontWidth / 32) * 4);
