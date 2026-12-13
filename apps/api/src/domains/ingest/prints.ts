@@ -184,13 +184,13 @@ async function updatePrint(row: PrintRow, context: PrintContext) {
 }
 export async function refreshPrints(db: Database, options: PrintOptions) {
   const rows = db
-    .query<
-      PrintRow,
-      []
-    >(`SELECT r.child_part_id child,r.parent_part_id parent,p.geometry,c.geometry own,
-    COUNT(*) OVER (PARTITION BY r.child_part_id) base_count
-    FROM relationships r JOIN parts p ON p.part_id=r.parent_part_id JOIN parts c ON c.part_id=r.child_part_id
-    WHERE r.rel_type='P' ORDER BY r.child_part_id,r.parent_part_id`)
+    .query<PrintRow, []>(`WITH print_parents AS (
+      SELECT child_part_id,parent_part_id,COUNT(*) OVER (PARTITION BY child_part_id) base_count
+      FROM relationships WHERE rel_type='P'
+    )
+    SELECT r.child_part_id child,r.parent_part_id parent,p.geometry,c.geometry own,r.base_count
+    FROM print_parents r JOIN parts p ON p.part_id=r.parent_part_id JOIN parts c ON c.part_id=r.child_part_id
+    ORDER BY r.child_part_id,r.parent_part_id`)
     .all();
   const renderer =
     options.ldrawDir === undefined || options.ldrawDir === ""

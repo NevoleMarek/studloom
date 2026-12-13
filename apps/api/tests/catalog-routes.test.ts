@@ -32,6 +32,12 @@ const stub = buildApp({ version: "test", log: () => {} }).route(
 
 const csv = (name: string) => paths.join(import.meta.dir, "fixtures/rebrickable", `${name}.csv`);
 
+async function writeCsv(name: string, rows: string) {
+  const file = paths.join(directory, `${name}.csv`);
+  await Bun.write(file, rows);
+  return file;
+}
+
 beforeAll(async () => {
   await mkdir(directory);
   await buildCatalog({
@@ -39,6 +45,13 @@ beforeAll(async () => {
     partsCsv: csv("parts"),
     colorsCsv: csv("colors"),
     elementsCsv: csv("elements"),
+    themesCsv: await writeCsv("themes", "id,name,parent_id\n1,Parent,\n2,Child,1\n3,Other,"),
+    setsCsv: await writeCsv("sets", "set_num,year,theme_id\nfirst,2020,2\nsecond,2021,2"),
+    inventoriesCsv: await writeCsv("inventories", "id,set_num,version\n11,first,1\n12,second,1"),
+    inventoryPartsCsv: await writeCsv(
+      "inventory_parts",
+      "inventory_id,part_num,color_id\n11,98138pb01,0\n12,98138pb01,0\n12,3070b,0",
+    ),
     outputDb: path,
     revision: "catalog-test",
   });
@@ -67,15 +80,7 @@ beforeAll(async () => {
     JSON.stringify({ ...geometry, decorated: true, artwork_by_color: { "0": face } }),
     "98138pb01",
   );
-  db.run(`UPDATE colors SET rgb='invalid' WHERE color_id=4;
-    CREATE TABLE themes(theme_id INTEGER PRIMARY KEY, name TEXT, parent_id INTEGER);
-    CREATE TABLE theme_sets(set_num TEXT, theme_id INTEGER);
-    CREATE TABLE theme_inventories(inventory_id INTEGER,set_num TEXT);
-    CREATE TABLE theme_inventory_parts(inventory_id INTEGER,part_id TEXT,color_id INTEGER);
-    INSERT INTO themes VALUES(1,'Parent',NULL),(2,'Child',1),(3,'Other',NULL);
-    INSERT INTO theme_sets VALUES('first',2),('second',2);
-    INSERT INTO theme_inventories VALUES(11,'first'),(12,'second');
-    INSERT INTO theme_inventory_parts VALUES(11,'98138pb01',0),(12,'98138pb01',0),(12,'3070b',0);`);
+  db.run("UPDATE colors SET rgb='invalid' WHERE color_id=4");
 });
 afterAll(async () => {
   await rm(directory, { recursive: true, force: true });
@@ -128,6 +133,28 @@ test("search paginates observed pairs, including a color excluded from image map
       value.color_id,
     ]),
   ).toEqual([["3070b", 0]]);
+});
+
+test("decorated search ranks verified prints first and returns no matches within Basic", async () => {
+  const copy = paths.join(directory, "decorated.sqlite");
+  await copyFile(path, copy);
+  using db = new Database(copy);
+  // Only the higher color ID has verified artwork, so sorting by color alone would put it last.
+  db.run(`UPDATE colors SET rgb='C91A09' WHERE color_id=4;
+    UPDATE parts SET geometry=json_remove(json_set(geometry,'$.artwork_by_color.4',
+      json_extract(geometry,'$.artwork_by_color.0')),'$.artwork_by_color.0') WHERE part_id='98138pb01'`);
+  const routes = createCatalogRoutes(copy);
+  const decorated = await routes.request("/parts?decorated=true");
+  const page = partCatalogResponseSchema.parse(await decorated.json());
+  expect(page.entries.map(({ part_id, color_id }) => [part_id, color_id])).toEqual([
+    ["98138pb01", 4],
+    ["98138pb01", 0],
+  ]);
+  const basic = await routes.request("/parts?collections=basic&decorated=true");
+  expect(partCatalogResponseSchema.parse(await basic.json())).toMatchObject({
+    total: 0,
+    entries: [],
+  });
 });
 
 test("a revised SQLite palette resolves the same selection key to its new color", async () => {

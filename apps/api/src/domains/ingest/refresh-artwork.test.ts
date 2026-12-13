@@ -8,7 +8,7 @@ import { refreshCatalogGeometry } from "./refresh";
 
 const license = "0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt\n";
 const oldPrint = "3069bpr0165";
-async function sourceCatalog(fx: Fixture) {
+async function sourceCatalog(fx: Fixture, printParents = ["3069b"]) {
   const ldrawDir = paths.join(fx.dir, "ldraw");
   await cp(fx.library, ldrawDir, { recursive: true });
   await Bun.write(
@@ -33,7 +33,11 @@ async function sourceCatalog(fx: Fixture) {
     ),
     partRelationshipsCsv: await fx.write(
       "relationships",
-      `rel_type,child_part_num,parent_part_num\nP,${oldPrint},3069b\nP,widePrint,2431`,
+      [
+        "rel_type,child_part_num,parent_part_num",
+        ...printParents.map((parent) => `P,${oldPrint},${parent}`),
+        "P,widePrint,2431",
+      ].join("\n"),
     ),
   });
   return {
@@ -70,6 +74,18 @@ async function addWideModel(dir: string) {
     `0 Synthetic wide print\n0 Author: Test Author\n${license}0 !KEYWORDS Rebrickable widePrint\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 2431.dat\n4 4 -10 0 -40 0 0 -40 0 0 0 -10 0 0\n`,
   );
 }
+test("a print stays unsupported when its second recorded parent is absent from the catalog", async () => {
+  await using fx = await workspace();
+  const { sourceDb } = await sourceCatalog(fx, ["3069b", "missing-parent"]);
+  using db = new Database(sourceDb, { readonly: true });
+  expect(
+    db
+      .query(
+        "SELECT compatibility,json_extract(geometry,'$.artwork_reason') FROM parts WHERE part_id=?",
+      )
+      .values(oldPrint),
+  ).toEqual([["unsupported", "Ambiguous print base relationship"]]);
+});
 test("geometry refresh preserves original serialized artwork while rendering a newly verified print only for observed opaque colors", async () => {
   await using fx = await workspace();
   const options = await sourceCatalog(fx);
