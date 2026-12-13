@@ -133,8 +133,8 @@ function workloadHeader(
   serialized: string,
 ): BenchmarkWorkload {
   const paletteHash = sha256(serialized);
-  let apiPaletteHash = options.api ? paletteHash : null;
-  if (options.api && options["entries-json"] !== undefined) {
+  let apiPaletteHash: string | null = null;
+  if (options.api) {
     const keys = new Set(entries.map((entry) => `${entry.part_id}:${entry.color_id}`));
     apiPaletteHash = sha256(benchmarkJson(getCatalogEntries(keys, options.catalog)));
   }
