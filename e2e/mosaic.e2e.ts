@@ -1,8 +1,8 @@
 import { type Locator, type Page, expect, test } from "@playwright/test";
 import { PDFDict, PDFDocument, PDFName, PDFRef } from "pdf-lib";
 
-import { coverImage, pageOperators } from "./pdf-artifact";
-import { paintTile, uploadPhoto } from "./mosaic-actions";
+import { coverImage, pageImageColor, pageOperators } from "./pdf-artifact";
+import { addGreenExtra, paintTile, saveHistoricalSwatch, uploadPhoto } from "./mosaic-actions";
 import { mosaicResponseSchema } from "@lego-art/shared";
 
 async function checkInventory(page: Page) {
@@ -29,6 +29,10 @@ async function checkSavedProject(page: Page, path: string) {
   await openBuildGuide(page);
   await page.getByRole("spinbutton", { name: "Column" }).fill("12");
   expect(await download(page, "Save", path)).toBe("red.legoart");
+  return saveHistoricalSwatch(path);
+}
+
+async function reopenPaintedProject(page: Page, path: string) {
   await page.reload();
   await page.getByRole("radio", { name: "Green" }).check();
   await openOverUnsavedChanges(page, path);
@@ -155,8 +159,22 @@ async function checkPdf(page: Page, path: string) {
   const pdf = await PDFDocument.load(await Bun.file(path).arrayBuffer());
   expect(pdf.getTitle()).toBe("Kia ora kiwis");
   checkCoverDetail(pdf);
-  // This single-plate build has a cover and one inventory page before the first step.
-  const labels = pageOperators(pdf, 2).match(/^.*\sT[Jj]$/gmu) ?? [];
+  checkGuidePages(pdf);
+}
+
+function checkGuidePages(pdf: PDFDocument) {
+  // Page 1 shows the saved blue mosaic. Its inventory comes immediately before the green extra.
+  for (const index of [0, 1]) {
+    const [red, green, blue] = pageImageColor(pdf, index);
+    // The exported face includes lighting, so allow a small difference from #1818E0.
+    expect(
+      Math.max(Math.abs(red - 24), Math.abs(green - 24), Math.abs(blue - 224)),
+      `Saved swatch on guide page ${index + 1}`,
+    ).toBeLessThan(20);
+  }
+  const [red, green, blueChannel] = pageImageColor(pdf, 2);
+  expect(green).toBeGreaterThan(2 * Math.max(red, blueChannel));
+  const labels = pageOperators(pdf, 3).match(/^.*\sT[Jj]$/gmu) ?? [];
   expect(labels, "Only the tray quantity, step number and footer appear on the step").toHaveLength(
     3,
   );
@@ -166,15 +184,31 @@ test("a painted photo reopens with its brush marks, buying list and downloadable
   page,
 }, testInfo) => {
   test.setTimeout(90_000);
+  await preparePaintedBuild(page);
+  const path = testInfo.outputPath("red.legoart");
+  const currentRed = await checkSavedProject(page, path);
+  await reopenPaintedProject(page, path);
+  await checkXml(page);
+  await checkPdf(page, testInfo.outputPath("build-guide.pdf"));
+  await checkRegeneratedColor(page, currentRed);
+});
+
+async function preparePaintedBuild(page: Page) {
   await uploadPhoto(page);
   await checkInventory(page);
   await checkBuildSummary(page);
   await paintTile(page);
   await checkInventory(page);
-  await checkSavedProject(page, testInfo.outputPath("red.legoart"));
-  await checkXml(page);
-  await checkPdf(page, testInfo.outputPath("build-guide.pdf"));
-});
+  await addGreenExtra(page);
+}
+
+async function checkRegeneratedColor(page: Page, currentRed: string) {
+  const regenerated = page.waitForResponse("**/v1/mosaics?*");
+  await page.getByRole("combobox", { name: "Fill strategy" }).selectOption("fewer_pieces");
+  const response = await regenerated;
+  const current = mosaicResponseSchema.parse(await response.json());
+  expect(current.catalog_entries.find((entry) => entry.color_id === 4)?.rgb).toBe(currentRed);
+}
 
 async function textInsets(control: Locator) {
   return control.evaluate((button) => {
