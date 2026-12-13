@@ -8,6 +8,7 @@ import {
   cleanup,
   fireEvent,
   render,
+  renderHook,
   screen,
   waitFor,
   within,
@@ -189,6 +190,44 @@ afterEach(() => {
   cleanup();
   onlineManager.setOnline(true);
   vi.unstubAllGlobals();
+});
+
+it("restores only the last 50 collection edits with their tile selections and color preferences", () => {
+  const tileColors = Array.from({ length: 51 }, (_, color) =>
+    entry("t", "tiles", [1, 1], color),
+  );
+  const { result } = renderHook(function useTileSelection() {
+    const [selection, setSelection] = useState<SelectedEntry[]>([]);
+    const revision = useRef(0);
+    const basic = useBasicSelection(setSelection, revision, {}, selection);
+    return { basic, selection };
+  });
+  for (const tile of tileColors) {
+    act(() =>
+      result.current.basic.update("tiles", tileColors, {
+        sizes: ["1x1"],
+        colors: [tile.color_id],
+      }),
+    );
+  }
+
+  function expectTile(tile: SelectedEntry) {
+    expect(result.current.selection).toEqual([tile]);
+    expect(result.current.basic.preferences.tiles).toEqual({
+      sizes: ["1x1"],
+      colors: [tile.color_id],
+    });
+  }
+  for (const tile of tileColors.slice(0, -1).reverse()) {
+    act(() => result.current.basic.travel("undo"));
+    expectTile(tile);
+  }
+  expect(result.current.basic.canUndo).toBe(false);
+  for (const tile of tileColors.slice(1)) {
+    act(() => result.current.basic.travel("redo"));
+    expectTile(tile);
+  }
+  expect(result.current.basic.canRedo).toBe(false);
 });
 
 it("starts with no Basic sizes and valid regular colors checked, then selects only observed size/color combinations", async () => {
